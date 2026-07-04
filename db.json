@@ -1,0 +1,4769 @@
+{
+  "meta": {
+    "company": {
+      "name": "Petra Products",
+      "address": "House No#90, Main Road, Nolvog, Nishat Nagar, Turag, Dhaka",
+      "currency": "BDT",
+      "vatRegNo": "BIN-000123456-0101"
+    },
+    "period": "2026-05",
+    "generatedAt": "2026-07-04T05:20:35.151Z",
+    "note": "Derived collections (trialBalance, profitAndLoss, …) are computed from journals/glLines — recompute them yourself from the raw endpoints; the numbers must match.",
+    "howTo": "npx json-server prototype/db.json --port 3001  → then GET /journals, /glLines?acct=1100, /customerLedgers/CUST-001, /trialBalance …"
+  },
+  "periods": [
+    {
+      "id": "2026-05",
+      "label": "May 2026",
+      "start": "2026-05-01",
+      "end": "2026-05-31",
+      "status": "closed"
+    },
+    {
+      "id": "2026-06",
+      "label": "Jun 2026",
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "status": "open"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "1010",
+      "name": "City Bank - Operating Account",
+      "type": "asset",
+      "group": "Bank Accounts",
+      "normalSide": "dr",
+      "subledger": "bank",
+      "balance": 490800,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "1020",
+      "name": "Cash in Hand - HO",
+      "type": "asset",
+      "group": "Cash-in-hand",
+      "normalSide": "dr",
+      "subledger": "bank",
+      "balance": 50000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "1100",
+      "name": "Accounts Receivable - Trade",
+      "type": "asset",
+      "group": "Sundry Debtors",
+      "normalSide": "dr",
+      "subledger": "customer",
+      "balance": 23500,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "1200",
+      "name": "Inventory Asset - Stationery FG",
+      "type": "asset",
+      "group": "Current Assets",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 356000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "1210",
+      "name": "Inventory Asset - Food FG",
+      "type": "asset",
+      "group": "Current Assets",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 145000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "1410",
+      "name": "VAT Input Receivable",
+      "type": "asset",
+      "group": "VAT Current Account",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 0,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "2000",
+      "name": "Accounts Payable - Vendors",
+      "type": "liability",
+      "group": "Sundry Creditors",
+      "normalSide": "cr",
+      "subledger": "vendor",
+      "balance": 56500,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "2110",
+      "name": "VAT Output Payable",
+      "type": "liability",
+      "group": "VAT Current Account",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 0,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "2120",
+      "name": "Net VAT Payable",
+      "type": "liability",
+      "group": "Current Liabilities",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 9000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "2210",
+      "name": "Salary Payable",
+      "type": "liability",
+      "group": "Liabilities For Expenses",
+      "normalSide": "cr",
+      "subledger": "employee",
+      "balance": 0,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "2220",
+      "name": "Provident Fund Payable",
+      "type": "liability",
+      "group": "Provident Fund",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 12000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "2230",
+      "name": "Income Tax Employees Payable",
+      "type": "liability",
+      "group": "Income Tax - Employees",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 4000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "2240",
+      "name": "Gratuity Payable",
+      "type": "liability",
+      "group": "Liabilities For Expenses",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 3000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "3000",
+      "name": "Owner Capital / Opening Equity",
+      "type": "equity",
+      "group": "Capital Account",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 1050000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "4010",
+      "name": "Sales Revenue - Stationery",
+      "type": "revenue",
+      "group": "Sales Accounts",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 100000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "4020",
+      "name": "Sales Revenue - Food",
+      "type": "revenue",
+      "group": "Sales Accounts",
+      "normalSide": "cr",
+      "subledger": null,
+      "balance": 80000,
+      "meaning": "balance = Σcr − Σdr of its glLines"
+    },
+    {
+      "id": "4090",
+      "name": "Sales Return",
+      "type": "contra",
+      "group": "Sales Return",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 10000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "5010",
+      "name": "COGS - Stationery",
+      "type": "expense",
+      "group": "Direct Expenses",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 54000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "5020",
+      "name": "COGS - Food",
+      "type": "expense",
+      "group": "Direct Expenses",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 50000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "6010",
+      "name": "Salary & Wages Expense",
+      "type": "expense",
+      "group": "Indirect Expenses",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 120000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "6020",
+      "name": "PF Employer Expense",
+      "type": "expense",
+      "group": "Indirect Expenses",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 6000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "6030",
+      "name": "Gratuity Expense",
+      "type": "expense",
+      "group": "Indirect Expenses",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 3000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "6040",
+      "name": "Bank Charge Expense",
+      "type": "expense",
+      "group": "Bank Charges",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 1200,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    },
+    {
+      "id": "6050",
+      "name": "Damage Product - Food",
+      "type": "expense",
+      "group": "Indirect Expenses",
+      "normalSide": "dr",
+      "subledger": null,
+      "balance": 5000,
+      "meaning": "balance = Σdr − Σcr of its glLines"
+    }
+  ],
+  "costCenters": [
+    {
+      "id": "CC-ACC",
+      "name": "Accounts Department",
+      "type": "dept"
+    },
+    {
+      "id": "CC-SALES-RTL",
+      "name": "Retail Sales Team",
+      "type": "dept"
+    },
+    {
+      "id": "CC-WH-DHK",
+      "name": "Dhaka Warehouse",
+      "type": "warehouse"
+    },
+    {
+      "id": "CC-HR",
+      "name": "HR & Admin",
+      "type": "dept"
+    }
+  ],
+  "territories": [
+    {
+      "id": "TERR-DHK-NORTH",
+      "name": "Dhaka North Territory"
+    },
+    {
+      "id": "TERR-COMILLA",
+      "name": "Comilla Territory"
+    }
+  ],
+  "customers": [
+    {
+      "id": "CUST-001",
+      "name": "Rahim Distributor House",
+      "territory": "TERR-DHK-NORTH",
+      "creditLimit": 200000,
+      "terms": "Net 30",
+      "segment": "Stationery"
+    },
+    {
+      "id": "CUST-002",
+      "name": "Mishu Enterprise",
+      "territory": "TERR-COMILLA",
+      "creditLimit": 150000,
+      "terms": "Net 30",
+      "segment": "Food"
+    }
+  ],
+  "vendors": [
+    {
+      "id": "VEND-001",
+      "name": "Paper World Supplies",
+      "terms": "Net 30",
+      "category": "Stationery raw/FG"
+    }
+  ],
+  "products": [
+    {
+      "id": "PROD-STN-PEN",
+      "name": "Petra Classic Pen",
+      "category": "Stationery",
+      "price": 100,
+      "cost": 60,
+      "openQty": 5000,
+      "openValue": 300000,
+      "vatRate": 15,
+      "account": "1200"
+    },
+    {
+      "id": "PROD-FOOD-BIS",
+      "name": "Petra Food Biscuit Carton",
+      "category": "Food",
+      "price": 160,
+      "cost": 100,
+      "openQty": 2000,
+      "openValue": 200000,
+      "vatRate": 15,
+      "account": "1210"
+    }
+  ],
+  "banks": [
+    {
+      "id": "BANK-CBL-001",
+      "name": "City Bank - Operating Account",
+      "account": "1010",
+      "kind": "bank",
+      "opening": 500000,
+      "accountNo": "CBL-1254907434001"
+    },
+    {
+      "id": "CASH-HO",
+      "name": "Cash in Hand - HO",
+      "account": "1020",
+      "kind": "cash",
+      "opening": 50000
+    }
+  ],
+  "employees": [
+    {
+      "id": "EMP-001",
+      "name": "Nusrat Jahan",
+      "designation": "Accounts Officer",
+      "costCenter": "CC-ACC",
+      "gross": 40000,
+      "pfEmployee": 2000,
+      "tax": 1500,
+      "net": 36500,
+      "pfEmployer": 2000,
+      "gratuity": 1000
+    },
+    {
+      "id": "EMP-002",
+      "name": "Arif Hossain",
+      "designation": "Sales Executive",
+      "costCenter": "CC-SALES-RTL",
+      "gross": 45000,
+      "pfEmployee": 2250,
+      "tax": 1500,
+      "net": 41250,
+      "pfEmployer": 2250,
+      "gratuity": 1125
+    },
+    {
+      "id": "EMP-003",
+      "name": "Salma Akter",
+      "designation": "Warehouse Keeper",
+      "costCenter": "CC-WH-DHK",
+      "gross": 35000,
+      "pfEmployee": 1750,
+      "tax": 1000,
+      "net": 32250,
+      "pfEmployer": 1750,
+      "gratuity": 875
+    }
+  ],
+  "vatConfig": [
+    {
+      "id": "VATCFG-1",
+      "category": "Stationery",
+      "txnType": "Sales",
+      "rate": 15
+    },
+    {
+      "id": "VATCFG-2",
+      "category": "Stationery",
+      "txnType": "Purchase",
+      "rate": 15
+    },
+    {
+      "id": "VATCFG-3",
+      "category": "Food",
+      "txnType": "Sales",
+      "rate": 15
+    },
+    {
+      "id": "VATCFG-4",
+      "category": "Food",
+      "txnType": "Purchase",
+      "rate": 15
+    }
+  ],
+  "budgets": [
+    {
+      "id": "BUD-1",
+      "version": "Original",
+      "period": "2026-05",
+      "lines": [
+        {
+          "acct": "4010",
+          "amount": 120000
+        },
+        {
+          "acct": "4020",
+          "amount": 90000
+        },
+        {
+          "acct": "5010",
+          "amount": 65000
+        },
+        {
+          "acct": "5020",
+          "amount": 55000
+        },
+        {
+          "acct": "6010",
+          "cc": "CC-HR",
+          "amount": 125000
+        },
+        {
+          "acct": "6020",
+          "cc": "CC-HR",
+          "amount": 6500
+        },
+        {
+          "acct": "6030",
+          "cc": "CC-HR",
+          "amount": 3200
+        },
+        {
+          "acct": "6040",
+          "amount": 1500
+        },
+        {
+          "acct": "6050",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "BUD-2",
+      "version": "Revised",
+      "period": "2026-05",
+      "lines": [
+        {
+          "acct": "4010",
+          "amount": 105000
+        },
+        {
+          "acct": "4020",
+          "amount": 82000
+        },
+        {
+          "acct": "5010",
+          "amount": 58000
+        },
+        {
+          "acct": "5020",
+          "amount": 52000
+        },
+        {
+          "acct": "6010",
+          "cc": "CC-HR",
+          "amount": 121000
+        },
+        {
+          "acct": "6020",
+          "cc": "CC-HR",
+          "amount": 6200
+        },
+        {
+          "acct": "6030",
+          "cc": "CC-HR",
+          "amount": 3100
+        },
+        {
+          "acct": "6040",
+          "amount": 1300
+        },
+        {
+          "acct": "6050",
+          "amount": 5000
+        }
+      ]
+    }
+  ],
+  "sourceDocs": [
+    {
+      "id": "OPEN-2026-05",
+      "type": "opening",
+      "module": "Accounting",
+      "date": "2026-05-01",
+      "title": "Opening balances as at 01-May-2026",
+      "description": "Opening bank, cash, and finished-goods inventory carried into May 2026.",
+      "journals": [
+        "JE-000"
+      ],
+      "links": []
+    },
+    {
+      "id": "DEM-001",
+      "type": "demand",
+      "module": "Sales",
+      "date": "2026-05-01",
+      "title": "Sales demand — Rahim Distributor House",
+      "description": "Normal sales demand: 1,000 Petra Classic Pens. Credit invoice within limit.",
+      "party": "CUST-001",
+      "territory": "TERR-DHK-NORTH",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 1000,
+          "price": 100
+        }
+      ],
+      "approvals": [
+        {
+          "role": "Sales Coordinator",
+          "user": "coordinator1",
+          "action": "Approved",
+          "at": "2026-05-01 11:20"
+        },
+        {
+          "role": "Accounts",
+          "user": "accounts1",
+          "action": "Approved (credit limit OK, VAT config OK)",
+          "at": "2026-05-01 15:05"
+        },
+        {
+          "role": "Warehouse",
+          "user": "wh_dhk",
+          "action": "Stock reserved",
+          "at": "2026-05-01 16:40"
+        }
+      ],
+      "journals": [],
+      "links": [
+        "GP-001",
+        "INV-001"
+      ]
+    },
+    {
+      "id": "GP-001",
+      "type": "gatepass",
+      "module": "Inventory",
+      "date": "2026-05-02",
+      "title": "Gate pass — delivery of 1,000 pens",
+      "description": "Stock issue from Dhaka Warehouse against DEM-001. Triggers COGS posting.",
+      "party": "CUST-001",
+      "costCenter": "CC-WH-DHK",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 1000,
+          "cost": 60
+        }
+      ],
+      "journals": [
+        "JE-002"
+      ],
+      "links": [
+        "DEM-001",
+        "INV-001"
+      ]
+    },
+    {
+      "id": "INV-001",
+      "type": "invoice",
+      "module": "Sales",
+      "date": "2026-05-02",
+      "title": "Sales invoice — Rahim Distributor House",
+      "description": "Stationery credit sale: 1,000 pens @ 100. VAT 15%.",
+      "party": "CUST-001",
+      "territory": "TERR-DHK-NORTH",
+      "costCenter": "CC-SALES-RTL",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 1000,
+          "price": 100
+        }
+      ],
+      "subtotal": 100000,
+      "vat": 15000,
+      "gross": 115000,
+      "dueDate": "2026-06-01",
+      "vatType": "output",
+      "journals": [
+        "JE-001",
+        "JE-002"
+      ],
+      "links": [
+        "DEM-001",
+        "GP-001",
+        "RCPT-001",
+        "CN-001"
+      ]
+    },
+    {
+      "id": "RCPT-001",
+      "type": "receipt",
+      "module": "AR",
+      "date": "2026-05-05",
+      "title": "Customer receipt — Rahim (partial)",
+      "description": "Bank transfer received against INV-001. Releases credit limit.",
+      "party": "CUST-001",
+      "bank": "BANK-CBL-001",
+      "amount": 80000,
+      "allocations": [
+        {
+          "doc": "INV-001",
+          "amount": 80000
+        }
+      ],
+      "journals": [
+        "JE-003"
+      ],
+      "links": [
+        "INV-001"
+      ]
+    },
+    {
+      "id": "PO-001",
+      "type": "po",
+      "module": "Purchase",
+      "date": "2026-05-04",
+      "title": "Purchase order — Paper World Supplies",
+      "description": "2,000 Petra Classic Pens @ 55 + VAT. Credit PO, Net 30.",
+      "party": "VEND-001",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 2000,
+          "price": 55
+        }
+      ],
+      "subtotal": 110000,
+      "vat": 16500,
+      "gross": 126500,
+      "journals": [],
+      "links": [
+        "GRN-001",
+        "BILL-001"
+      ]
+    },
+    {
+      "id": "GRN-001",
+      "type": "grn",
+      "module": "Purchase",
+      "date": "2026-05-06",
+      "title": "Goods receipt note — 2,000 pens",
+      "description": "Received into Dhaka Warehouse against PO-001. Accepted 2,000 / rejected 0.",
+      "party": "VEND-001",
+      "costCenter": "CC-WH-DHK",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qtyReceived": 2000,
+          "qtyAccepted": 2000,
+          "qtyRejected": 0
+        }
+      ],
+      "journals": [],
+      "links": [
+        "PO-001",
+        "BILL-001"
+      ]
+    },
+    {
+      "id": "BILL-001",
+      "type": "bill",
+      "module": "Purchase",
+      "date": "2026-05-07",
+      "title": "Vendor bill — Paper World Supplies",
+      "description": "Posted after three-way match (PO-001 / GRN-001 / bill).",
+      "party": "VEND-001",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 2000,
+          "price": 55
+        }
+      ],
+      "subtotal": 110000,
+      "vat": 16500,
+      "gross": 126500,
+      "dueDate": "2026-06-06",
+      "vatType": "input",
+      "threeWayMatch": {
+        "status": "Matched",
+        "po": {
+          "doc": "PO-001",
+          "qty": 2000,
+          "amount": 110000
+        },
+        "grn": {
+          "doc": "GRN-001",
+          "qty": 2000
+        },
+        "bill": {
+          "qty": 2000,
+          "amount": 110000
+        }
+      },
+      "journals": [
+        "JE-004"
+      ],
+      "links": [
+        "PO-001",
+        "GRN-001",
+        "APPAY-001"
+      ]
+    },
+    {
+      "id": "APPAY-001",
+      "type": "ap-payment",
+      "module": "AP",
+      "date": "2026-05-09",
+      "title": "Vendor payment — Paper World Supplies (partial)",
+      "description": "Bank payment against BILL-001. Approved per payment schedule.",
+      "party": "VEND-001",
+      "bank": "BANK-CBL-001",
+      "amount": 70000,
+      "allocations": [
+        {
+          "doc": "BILL-001",
+          "amount": 70000
+        }
+      ],
+      "journals": [
+        "JE-005"
+      ],
+      "links": [
+        "BILL-001"
+      ]
+    },
+    {
+      "id": "DEM-002",
+      "type": "demand",
+      "module": "Sales",
+      "date": "2026-05-09",
+      "title": "Sales demand — Mishu Enterprise",
+      "description": "Normal sales demand: 500 biscuit cartons. Advance deposit slip attached.",
+      "party": "CUST-002",
+      "territory": "TERR-COMILLA",
+      "items": [
+        {
+          "product": "PROD-FOOD-BIS",
+          "qty": 500,
+          "price": 160
+        }
+      ],
+      "approvals": [
+        {
+          "role": "Sales Coordinator",
+          "user": "coordinator1",
+          "action": "Approved",
+          "at": "2026-05-09 10:10"
+        },
+        {
+          "role": "Accounts",
+          "user": "accounts1",
+          "action": "Approved (deposit slip verified)",
+          "at": "2026-05-09 12:30"
+        },
+        {
+          "role": "Warehouse",
+          "user": "wh_dhk",
+          "action": "Stock reserved",
+          "at": "2026-05-09 14:00"
+        }
+      ],
+      "journals": [],
+      "links": [
+        "GP-002",
+        "INV-002"
+      ]
+    },
+    {
+      "id": "GP-002",
+      "type": "gatepass",
+      "module": "Inventory",
+      "date": "2026-05-10",
+      "title": "Gate pass — delivery of 500 cartons",
+      "description": "Stock issue from Dhaka Warehouse against DEM-002.",
+      "party": "CUST-002",
+      "costCenter": "CC-WH-DHK",
+      "items": [
+        {
+          "product": "PROD-FOOD-BIS",
+          "qty": 500,
+          "cost": 100
+        }
+      ],
+      "journals": [
+        "JE-007"
+      ],
+      "links": [
+        "DEM-002",
+        "INV-002"
+      ]
+    },
+    {
+      "id": "INV-002",
+      "type": "invoice",
+      "module": "Sales",
+      "date": "2026-05-10",
+      "title": "Sales invoice — Mishu Enterprise",
+      "description": "Food sale: 500 cartons @ 160. VAT 15%.",
+      "party": "CUST-002",
+      "territory": "TERR-COMILLA",
+      "costCenter": "CC-SALES-RTL",
+      "items": [
+        {
+          "product": "PROD-FOOD-BIS",
+          "qty": 500,
+          "price": 160
+        }
+      ],
+      "subtotal": 80000,
+      "vat": 12000,
+      "gross": 92000,
+      "dueDate": "2026-06-09",
+      "vatType": "output",
+      "journals": [
+        "JE-006",
+        "JE-007"
+      ],
+      "links": [
+        "DEM-002",
+        "GP-002",
+        "RCPT-002"
+      ]
+    },
+    {
+      "id": "RCPT-002",
+      "type": "receipt",
+      "module": "AR",
+      "date": "2026-05-11",
+      "title": "Customer receipt — Mishu (full settlement)",
+      "description": "Bank transfer received against INV-002.",
+      "party": "CUST-002",
+      "bank": "BANK-CBL-001",
+      "amount": 92000,
+      "allocations": [
+        {
+          "doc": "INV-002",
+          "amount": 92000
+        }
+      ],
+      "journals": [
+        "JE-008"
+      ],
+      "links": [
+        "INV-002"
+      ]
+    },
+    {
+      "id": "RET-001",
+      "type": "return",
+      "module": "Sales",
+      "date": "2026-05-13",
+      "title": "Sales return request — 100 pens",
+      "description": "Return of 100 reusable pens from INV-001. Approved; goods received back.",
+      "party": "CUST-001",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 100,
+          "price": 100,
+          "cost": 60
+        }
+      ],
+      "journals": [],
+      "links": [
+        "INV-001",
+        "CN-001"
+      ]
+    },
+    {
+      "id": "CN-001",
+      "type": "credit-note",
+      "module": "AR",
+      "date": "2026-05-14",
+      "title": "Credit note — Rahim Distributor House",
+      "description": "Credit note for 100 returned pens: 10,000 + VAT reversal 1,500. Stock restored.",
+      "party": "CUST-001",
+      "items": [
+        {
+          "product": "PROD-STN-PEN",
+          "qty": 100,
+          "price": 100,
+          "cost": 60
+        }
+      ],
+      "subtotal": 10000,
+      "vat": 1500,
+      "gross": 11500,
+      "vatType": "output-reversal",
+      "allocations": [
+        {
+          "doc": "INV-001",
+          "amount": 11500
+        }
+      ],
+      "journals": [
+        "JE-009",
+        "JE-010"
+      ],
+      "links": [
+        "RET-001",
+        "INV-001"
+      ]
+    },
+    {
+      "id": "ADJ-001",
+      "type": "adjustment",
+      "module": "Inventory",
+      "date": "2026-05-15",
+      "title": "Inventory adjustment — food damage write-off",
+      "description": "50 damaged biscuit cartons written off after approval.",
+      "costCenter": "CC-WH-DHK",
+      "items": [
+        {
+          "product": "PROD-FOOD-BIS",
+          "qty": 50,
+          "cost": 100
+        }
+      ],
+      "approvals": [
+        {
+          "role": "Warehouse Manager",
+          "user": "wh_mgr",
+          "action": "Approved write-off",
+          "at": "2026-05-15 10:00"
+        }
+      ],
+      "journals": [
+        "JE-011"
+      ],
+      "links": []
+    },
+    {
+      "id": "PAYRUN-2026-05",
+      "type": "payroll-run",
+      "module": "HRM",
+      "date": "2026-05-18",
+      "title": "Payroll run — May 2026",
+      "description": "Monthly payroll approved by Finance. Gross 120,000; net payable 110,000.",
+      "slips": [
+        {
+          "employee": "EMP-001",
+          "gross": 40000,
+          "pfEmployee": 2000,
+          "tax": 1500,
+          "net": 36500,
+          "pfEmployer": 2000,
+          "gratuity": 1000
+        },
+        {
+          "employee": "EMP-002",
+          "gross": 45000,
+          "pfEmployee": 2250,
+          "tax": 1500,
+          "net": 41250,
+          "pfEmployer": 2250,
+          "gratuity": 1125
+        },
+        {
+          "employee": "EMP-003",
+          "gross": 35000,
+          "pfEmployee": 1750,
+          "tax": 1000,
+          "net": 32250,
+          "pfEmployer": 1750,
+          "gratuity": 875
+        }
+      ],
+      "approvals": [
+        {
+          "role": "Finance",
+          "user": "fin_head",
+          "action": "Payroll approved",
+          "at": "2026-05-18 17:00"
+        }
+      ],
+      "journals": [
+        "JE-012"
+      ],
+      "links": [
+        "SALPAY-2026-05"
+      ]
+    },
+    {
+      "id": "SALPAY-2026-05",
+      "type": "salary-payment",
+      "module": "HRM",
+      "date": "2026-05-25",
+      "title": "Salary disbursement — May 2026",
+      "description": "Net salaries 110,000 disbursed from City Bank.",
+      "bank": "BANK-CBL-001",
+      "amount": 110000,
+      "journals": [
+        "JE-013"
+      ],
+      "links": [
+        "PAYRUN-2026-05"
+      ]
+    },
+    {
+      "id": "BANKCHG-001",
+      "type": "bank-charge",
+      "module": "Bank",
+      "date": "2026-05-31",
+      "title": "Bank service charge — May 2026",
+      "description": "Monthly service charge auto-posted from City Bank.",
+      "bank": "BANK-CBL-001",
+      "amount": 1200,
+      "journals": [
+        "JE-014"
+      ],
+      "links": []
+    },
+    {
+      "id": "VATCLOSE-2026-05",
+      "type": "vat-close",
+      "module": "VAT",
+      "date": "2026-05-31",
+      "title": "VAT close — May 2026",
+      "description": "Output VAT 25,500 less input VAT 16,500 closed to Net VAT Payable 9,000.",
+      "journals": [
+        "JE-015"
+      ],
+      "links": [
+        "INV-001",
+        "INV-002",
+        "CN-001",
+        "BILL-001"
+      ]
+    }
+  ],
+  "journals": [
+    {
+      "id": "JE-000",
+      "date": "2026-05-01",
+      "period": "2026-05",
+      "isOpening": true,
+      "vtype": "Journal",
+      "vno": "JV/26-27/00001",
+      "ref": "OPEN-2026-05",
+      "narration": "Opening balances brought forward as at 01-May-2026",
+      "postedBy": "system",
+      "postedAt": "2026-05-01 09:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1010",
+          "dr": 500000,
+          "cr": 0,
+          "party": "BANK-CBL-001"
+        },
+        {
+          "acct": "1020",
+          "dr": 50000,
+          "cr": 0,
+          "party": "CASH-HO"
+        },
+        {
+          "acct": "1200",
+          "dr": 300000,
+          "cr": 0
+        },
+        {
+          "acct": "1210",
+          "dr": 200000,
+          "cr": 0
+        },
+        {
+          "acct": "3000",
+          "dr": 0,
+          "cr": 1050000
+        }
+      ]
+    },
+    {
+      "id": "JE-001",
+      "date": "2026-05-02",
+      "period": "2026-05",
+      "vtype": "Sales",
+      "vno": "PPT26005001",
+      "ref": "INV-001",
+      "narration": "Stationery credit sale to Rahim Distributor House — 1,000 pens @ 100 + VAT 15%",
+      "postedBy": "system",
+      "postedAt": "2026-05-02 12:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1100",
+          "dr": 115000,
+          "cr": 0,
+          "party": "CUST-001",
+          "cc": "CC-SALES-RTL",
+          "terr": "TERR-DHK-NORTH"
+        },
+        {
+          "acct": "4010",
+          "dr": 0,
+          "cr": 100000,
+          "cc": "CC-SALES-RTL",
+          "terr": "TERR-DHK-NORTH"
+        },
+        {
+          "acct": "2110",
+          "dr": 0,
+          "cr": 15000
+        }
+      ]
+    },
+    {
+      "id": "JE-002",
+      "date": "2026-05-02",
+      "period": "2026-05",
+      "vtype": "Journal",
+      "vno": "JV/26-27/00002",
+      "ref": "INV-001",
+      "narration": "COGS on INV-001 delivery (GP-001): 1,000 pens @ cost 60",
+      "postedBy": "system",
+      "postedAt": "2026-05-02 12:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "5010",
+          "dr": 60000,
+          "cr": 0,
+          "cc": "CC-WH-DHK"
+        },
+        {
+          "acct": "1200",
+          "dr": 0,
+          "cr": 60000
+        }
+      ]
+    },
+    {
+      "id": "JE-003",
+      "date": "2026-05-05",
+      "period": "2026-05",
+      "vtype": "Bank Receipt",
+      "vno": "BRV/26-27/00001",
+      "ref": "RCPT-001",
+      "narration": "Bank receipt from Rahim Distributor House against INV-001",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-05 14:30",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1010",
+          "dr": 80000,
+          "cr": 0,
+          "party": "BANK-CBL-001"
+        },
+        {
+          "acct": "1100",
+          "dr": 0,
+          "cr": 80000,
+          "party": "CUST-001"
+        }
+      ]
+    },
+    {
+      "id": "JE-004",
+      "date": "2026-05-07",
+      "period": "2026-05",
+      "vtype": "Purchase",
+      "vno": "PV/26-27/00001",
+      "ref": "BILL-001",
+      "narration": "Vendor bill Paper World Supplies — 2,000 pens @ 55 + VAT (three-way matched)",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-07 16:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1200",
+          "dr": 110000,
+          "cr": 0,
+          "cc": "CC-WH-DHK"
+        },
+        {
+          "acct": "1410",
+          "dr": 16500,
+          "cr": 0
+        },
+        {
+          "acct": "2000",
+          "dr": 0,
+          "cr": 126500,
+          "party": "VEND-001"
+        }
+      ]
+    },
+    {
+      "id": "JE-005",
+      "date": "2026-05-09",
+      "period": "2026-05",
+      "vtype": "Bank Payment",
+      "vno": "BPV/26-27/00001",
+      "ref": "APPAY-001",
+      "narration": "Part payment to Paper World Supplies against BILL-001",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-09 11:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "2000",
+          "dr": 70000,
+          "cr": 0,
+          "party": "VEND-001"
+        },
+        {
+          "acct": "1010",
+          "dr": 0,
+          "cr": 70000,
+          "party": "BANK-CBL-001"
+        }
+      ]
+    },
+    {
+      "id": "JE-006",
+      "date": "2026-05-10",
+      "period": "2026-05",
+      "vtype": "Sales",
+      "vno": "PPT26005002",
+      "ref": "INV-002",
+      "narration": "Food sale to Mishu Enterprise — 500 cartons @ 160 + VAT 15%",
+      "postedBy": "system",
+      "postedAt": "2026-05-10 12:30",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1100",
+          "dr": 92000,
+          "cr": 0,
+          "party": "CUST-002",
+          "cc": "CC-SALES-RTL",
+          "terr": "TERR-COMILLA"
+        },
+        {
+          "acct": "4020",
+          "dr": 0,
+          "cr": 80000,
+          "cc": "CC-SALES-RTL",
+          "terr": "TERR-COMILLA"
+        },
+        {
+          "acct": "2110",
+          "dr": 0,
+          "cr": 12000
+        }
+      ]
+    },
+    {
+      "id": "JE-007",
+      "date": "2026-05-10",
+      "period": "2026-05",
+      "vtype": "Journal",
+      "vno": "JV/26-27/00003",
+      "ref": "INV-002",
+      "narration": "COGS on INV-002 delivery (GP-002): 500 cartons @ cost 100",
+      "postedBy": "system",
+      "postedAt": "2026-05-10 12:30",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "5020",
+          "dr": 50000,
+          "cr": 0,
+          "cc": "CC-WH-DHK"
+        },
+        {
+          "acct": "1210",
+          "dr": 0,
+          "cr": 50000
+        }
+      ]
+    },
+    {
+      "id": "JE-008",
+      "date": "2026-05-11",
+      "period": "2026-05",
+      "vtype": "Bank Receipt",
+      "vno": "BRV/26-27/00002",
+      "ref": "RCPT-002",
+      "narration": "Bank receipt from Mishu Enterprise settling INV-002 in full",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-11 15:10",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1010",
+          "dr": 92000,
+          "cr": 0,
+          "party": "BANK-CBL-001"
+        },
+        {
+          "acct": "1100",
+          "dr": 0,
+          "cr": 92000,
+          "party": "CUST-002"
+        }
+      ]
+    },
+    {
+      "id": "JE-009",
+      "date": "2026-05-14",
+      "period": "2026-05",
+      "vtype": "Credit Note",
+      "vno": "CN/26-27/00001",
+      "ref": "CN-001",
+      "narration": "Credit note to Rahim — return of 100 pens from INV-001 with VAT reversal",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-14 10:45",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "4090",
+          "dr": 10000,
+          "cr": 0,
+          "cc": "CC-SALES-RTL",
+          "terr": "TERR-DHK-NORTH"
+        },
+        {
+          "acct": "2110",
+          "dr": 1500,
+          "cr": 0
+        },
+        {
+          "acct": "1100",
+          "dr": 0,
+          "cr": 11500,
+          "party": "CUST-001"
+        }
+      ]
+    },
+    {
+      "id": "JE-010",
+      "date": "2026-05-14",
+      "period": "2026-05",
+      "vtype": "Journal",
+      "vno": "JV/26-27/00004",
+      "ref": "CN-001",
+      "narration": "Restock of 100 reusable pens returned on CN-001; COGS reversal @ 60",
+      "postedBy": "system",
+      "postedAt": "2026-05-14 10:45",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "1200",
+          "dr": 6000,
+          "cr": 0
+        },
+        {
+          "acct": "5010",
+          "dr": 0,
+          "cr": 6000,
+          "cc": "CC-WH-DHK"
+        }
+      ]
+    },
+    {
+      "id": "JE-011",
+      "date": "2026-05-15",
+      "period": "2026-05",
+      "vtype": "Journal",
+      "vno": "JV/26-27/00005",
+      "ref": "ADJ-001",
+      "narration": "Write-off of 50 damaged food cartons per approved adjustment ADJ-001",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-15 11:30",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "6050",
+          "dr": 5000,
+          "cr": 0,
+          "cc": "CC-WH-DHK"
+        },
+        {
+          "acct": "1210",
+          "dr": 0,
+          "cr": 5000
+        }
+      ]
+    },
+    {
+      "id": "JE-012",
+      "date": "2026-05-18",
+      "period": "2026-05",
+      "vtype": "Payroll",
+      "vno": "PRV/26-27/00001",
+      "ref": "PAYRUN-2026-05",
+      "narration": "May 2026 payroll approval — salary, employer PF, gratuity and statutory liabilities",
+      "postedBy": "fin_head",
+      "postedAt": "2026-05-18 17:05",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "6010",
+          "dr": 120000,
+          "cr": 0,
+          "cc": "CC-HR"
+        },
+        {
+          "acct": "6020",
+          "dr": 6000,
+          "cr": 0,
+          "cc": "CC-HR"
+        },
+        {
+          "acct": "6030",
+          "dr": 3000,
+          "cr": 0,
+          "cc": "CC-HR"
+        },
+        {
+          "acct": "2210",
+          "dr": 0,
+          "cr": 110000
+        },
+        {
+          "acct": "2220",
+          "dr": 0,
+          "cr": 12000
+        },
+        {
+          "acct": "2230",
+          "dr": 0,
+          "cr": 4000
+        },
+        {
+          "acct": "2240",
+          "dr": 0,
+          "cr": 3000
+        }
+      ]
+    },
+    {
+      "id": "JE-013",
+      "date": "2026-05-25",
+      "period": "2026-05",
+      "vtype": "Bank Payment",
+      "vno": "BPV/26-27/00002",
+      "ref": "SALPAY-2026-05",
+      "narration": "Net salary disbursement for May 2026",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-25 12:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "2210",
+          "dr": 110000,
+          "cr": 0
+        },
+        {
+          "acct": "1010",
+          "dr": 0,
+          "cr": 110000,
+          "party": "BANK-CBL-001"
+        }
+      ]
+    },
+    {
+      "id": "JE-014",
+      "date": "2026-05-31",
+      "period": "2026-05",
+      "vtype": "Bank Payment",
+      "vno": "BPV/26-27/00003",
+      "ref": "BANKCHG-001",
+      "narration": "City Bank monthly service charge (auto-posted)",
+      "postedBy": "system",
+      "postedAt": "2026-05-31 18:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "6040",
+          "dr": 1200,
+          "cr": 0,
+          "cc": "CC-ACC"
+        },
+        {
+          "acct": "1010",
+          "dr": 0,
+          "cr": 1200,
+          "party": "BANK-CBL-001"
+        }
+      ]
+    },
+    {
+      "id": "JE-015",
+      "date": "2026-05-31",
+      "period": "2026-05",
+      "vtype": "Journal",
+      "vno": "JV/26-27/00006",
+      "ref": "VATCLOSE-2026-05",
+      "narration": "VAT close May 2026: output 25,500 less input 16,500 = net payable 9,000",
+      "postedBy": "accounts1",
+      "postedAt": "2026-05-31 19:00",
+      "status": "posted",
+      "lines": [
+        {
+          "acct": "2110",
+          "dr": 25500,
+          "cr": 0
+        },
+        {
+          "acct": "1410",
+          "dr": 0,
+          "cr": 16500
+        },
+        {
+          "acct": "2120",
+          "dr": 0,
+          "cr": 9000
+        }
+      ]
+    }
+  ],
+  "glLines": [
+    {
+      "id": "JE-000-L1",
+      "journalId": "JE-000",
+      "date": "2026-05-01",
+      "sourceDoc": "OPEN-2026-05",
+      "acct": "1010",
+      "account": "City Bank - Operating Account",
+      "dr": 500000,
+      "cr": 0,
+      "party": "BANK-CBL-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-000-L2",
+      "journalId": "JE-000",
+      "date": "2026-05-01",
+      "sourceDoc": "OPEN-2026-05",
+      "acct": "1020",
+      "account": "Cash in Hand - HO",
+      "dr": 50000,
+      "cr": 0,
+      "party": "CASH-HO",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-000-L3",
+      "journalId": "JE-000",
+      "date": "2026-05-01",
+      "sourceDoc": "OPEN-2026-05",
+      "acct": "1200",
+      "account": "Inventory Asset - Stationery FG",
+      "dr": 300000,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-000-L4",
+      "journalId": "JE-000",
+      "date": "2026-05-01",
+      "sourceDoc": "OPEN-2026-05",
+      "acct": "1210",
+      "account": "Inventory Asset - Food FG",
+      "dr": 200000,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-000-L5",
+      "journalId": "JE-000",
+      "date": "2026-05-01",
+      "sourceDoc": "OPEN-2026-05",
+      "acct": "3000",
+      "account": "Owner Capital / Opening Equity",
+      "dr": 0,
+      "cr": 1050000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-001-L1",
+      "journalId": "JE-001",
+      "date": "2026-05-02",
+      "sourceDoc": "INV-001",
+      "acct": "1100",
+      "account": "Accounts Receivable - Trade",
+      "dr": 115000,
+      "cr": 0,
+      "party": "CUST-001",
+      "costCenter": "CC-SALES-RTL",
+      "territory": "TERR-DHK-NORTH"
+    },
+    {
+      "id": "JE-001-L2",
+      "journalId": "JE-001",
+      "date": "2026-05-02",
+      "sourceDoc": "INV-001",
+      "acct": "4010",
+      "account": "Sales Revenue - Stationery",
+      "dr": 0,
+      "cr": 100000,
+      "party": null,
+      "costCenter": "CC-SALES-RTL",
+      "territory": "TERR-DHK-NORTH"
+    },
+    {
+      "id": "JE-001-L3",
+      "journalId": "JE-001",
+      "date": "2026-05-02",
+      "sourceDoc": "INV-001",
+      "acct": "2110",
+      "account": "VAT Output Payable",
+      "dr": 0,
+      "cr": 15000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-002-L1",
+      "journalId": "JE-002",
+      "date": "2026-05-02",
+      "sourceDoc": "INV-001",
+      "acct": "5010",
+      "account": "COGS - Stationery",
+      "dr": 60000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-WH-DHK",
+      "territory": null
+    },
+    {
+      "id": "JE-002-L2",
+      "journalId": "JE-002",
+      "date": "2026-05-02",
+      "sourceDoc": "INV-001",
+      "acct": "1200",
+      "account": "Inventory Asset - Stationery FG",
+      "dr": 0,
+      "cr": 60000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-003-L1",
+      "journalId": "JE-003",
+      "date": "2026-05-05",
+      "sourceDoc": "RCPT-001",
+      "acct": "1010",
+      "account": "City Bank - Operating Account",
+      "dr": 80000,
+      "cr": 0,
+      "party": "BANK-CBL-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-003-L2",
+      "journalId": "JE-003",
+      "date": "2026-05-05",
+      "sourceDoc": "RCPT-001",
+      "acct": "1100",
+      "account": "Accounts Receivable - Trade",
+      "dr": 0,
+      "cr": 80000,
+      "party": "CUST-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-004-L1",
+      "journalId": "JE-004",
+      "date": "2026-05-07",
+      "sourceDoc": "BILL-001",
+      "acct": "1200",
+      "account": "Inventory Asset - Stationery FG",
+      "dr": 110000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-WH-DHK",
+      "territory": null
+    },
+    {
+      "id": "JE-004-L2",
+      "journalId": "JE-004",
+      "date": "2026-05-07",
+      "sourceDoc": "BILL-001",
+      "acct": "1410",
+      "account": "VAT Input Receivable",
+      "dr": 16500,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-004-L3",
+      "journalId": "JE-004",
+      "date": "2026-05-07",
+      "sourceDoc": "BILL-001",
+      "acct": "2000",
+      "account": "Accounts Payable - Vendors",
+      "dr": 0,
+      "cr": 126500,
+      "party": "VEND-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-005-L1",
+      "journalId": "JE-005",
+      "date": "2026-05-09",
+      "sourceDoc": "APPAY-001",
+      "acct": "2000",
+      "account": "Accounts Payable - Vendors",
+      "dr": 70000,
+      "cr": 0,
+      "party": "VEND-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-005-L2",
+      "journalId": "JE-005",
+      "date": "2026-05-09",
+      "sourceDoc": "APPAY-001",
+      "acct": "1010",
+      "account": "City Bank - Operating Account",
+      "dr": 0,
+      "cr": 70000,
+      "party": "BANK-CBL-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-006-L1",
+      "journalId": "JE-006",
+      "date": "2026-05-10",
+      "sourceDoc": "INV-002",
+      "acct": "1100",
+      "account": "Accounts Receivable - Trade",
+      "dr": 92000,
+      "cr": 0,
+      "party": "CUST-002",
+      "costCenter": "CC-SALES-RTL",
+      "territory": "TERR-COMILLA"
+    },
+    {
+      "id": "JE-006-L2",
+      "journalId": "JE-006",
+      "date": "2026-05-10",
+      "sourceDoc": "INV-002",
+      "acct": "4020",
+      "account": "Sales Revenue - Food",
+      "dr": 0,
+      "cr": 80000,
+      "party": null,
+      "costCenter": "CC-SALES-RTL",
+      "territory": "TERR-COMILLA"
+    },
+    {
+      "id": "JE-006-L3",
+      "journalId": "JE-006",
+      "date": "2026-05-10",
+      "sourceDoc": "INV-002",
+      "acct": "2110",
+      "account": "VAT Output Payable",
+      "dr": 0,
+      "cr": 12000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-007-L1",
+      "journalId": "JE-007",
+      "date": "2026-05-10",
+      "sourceDoc": "INV-002",
+      "acct": "5020",
+      "account": "COGS - Food",
+      "dr": 50000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-WH-DHK",
+      "territory": null
+    },
+    {
+      "id": "JE-007-L2",
+      "journalId": "JE-007",
+      "date": "2026-05-10",
+      "sourceDoc": "INV-002",
+      "acct": "1210",
+      "account": "Inventory Asset - Food FG",
+      "dr": 0,
+      "cr": 50000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-008-L1",
+      "journalId": "JE-008",
+      "date": "2026-05-11",
+      "sourceDoc": "RCPT-002",
+      "acct": "1010",
+      "account": "City Bank - Operating Account",
+      "dr": 92000,
+      "cr": 0,
+      "party": "BANK-CBL-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-008-L2",
+      "journalId": "JE-008",
+      "date": "2026-05-11",
+      "sourceDoc": "RCPT-002",
+      "acct": "1100",
+      "account": "Accounts Receivable - Trade",
+      "dr": 0,
+      "cr": 92000,
+      "party": "CUST-002",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-009-L1",
+      "journalId": "JE-009",
+      "date": "2026-05-14",
+      "sourceDoc": "CN-001",
+      "acct": "4090",
+      "account": "Sales Return",
+      "dr": 10000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-SALES-RTL",
+      "territory": "TERR-DHK-NORTH"
+    },
+    {
+      "id": "JE-009-L2",
+      "journalId": "JE-009",
+      "date": "2026-05-14",
+      "sourceDoc": "CN-001",
+      "acct": "2110",
+      "account": "VAT Output Payable",
+      "dr": 1500,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-009-L3",
+      "journalId": "JE-009",
+      "date": "2026-05-14",
+      "sourceDoc": "CN-001",
+      "acct": "1100",
+      "account": "Accounts Receivable - Trade",
+      "dr": 0,
+      "cr": 11500,
+      "party": "CUST-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-010-L1",
+      "journalId": "JE-010",
+      "date": "2026-05-14",
+      "sourceDoc": "CN-001",
+      "acct": "1200",
+      "account": "Inventory Asset - Stationery FG",
+      "dr": 6000,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-010-L2",
+      "journalId": "JE-010",
+      "date": "2026-05-14",
+      "sourceDoc": "CN-001",
+      "acct": "5010",
+      "account": "COGS - Stationery",
+      "dr": 0,
+      "cr": 6000,
+      "party": null,
+      "costCenter": "CC-WH-DHK",
+      "territory": null
+    },
+    {
+      "id": "JE-011-L1",
+      "journalId": "JE-011",
+      "date": "2026-05-15",
+      "sourceDoc": "ADJ-001",
+      "acct": "6050",
+      "account": "Damage Product - Food",
+      "dr": 5000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-WH-DHK",
+      "territory": null
+    },
+    {
+      "id": "JE-011-L2",
+      "journalId": "JE-011",
+      "date": "2026-05-15",
+      "sourceDoc": "ADJ-001",
+      "acct": "1210",
+      "account": "Inventory Asset - Food FG",
+      "dr": 0,
+      "cr": 5000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-012-L1",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "6010",
+      "account": "Salary & Wages Expense",
+      "dr": 120000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-HR",
+      "territory": null
+    },
+    {
+      "id": "JE-012-L2",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "6020",
+      "account": "PF Employer Expense",
+      "dr": 6000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-HR",
+      "territory": null
+    },
+    {
+      "id": "JE-012-L3",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "6030",
+      "account": "Gratuity Expense",
+      "dr": 3000,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-HR",
+      "territory": null
+    },
+    {
+      "id": "JE-012-L4",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "2210",
+      "account": "Salary Payable",
+      "dr": 0,
+      "cr": 110000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-012-L5",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "2220",
+      "account": "Provident Fund Payable",
+      "dr": 0,
+      "cr": 12000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-012-L6",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "2230",
+      "account": "Income Tax Employees Payable",
+      "dr": 0,
+      "cr": 4000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-012-L7",
+      "journalId": "JE-012",
+      "date": "2026-05-18",
+      "sourceDoc": "PAYRUN-2026-05",
+      "acct": "2240",
+      "account": "Gratuity Payable",
+      "dr": 0,
+      "cr": 3000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-013-L1",
+      "journalId": "JE-013",
+      "date": "2026-05-25",
+      "sourceDoc": "SALPAY-2026-05",
+      "acct": "2210",
+      "account": "Salary Payable",
+      "dr": 110000,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-013-L2",
+      "journalId": "JE-013",
+      "date": "2026-05-25",
+      "sourceDoc": "SALPAY-2026-05",
+      "acct": "1010",
+      "account": "City Bank - Operating Account",
+      "dr": 0,
+      "cr": 110000,
+      "party": "BANK-CBL-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-014-L1",
+      "journalId": "JE-014",
+      "date": "2026-05-31",
+      "sourceDoc": "BANKCHG-001",
+      "acct": "6040",
+      "account": "Bank Charge Expense",
+      "dr": 1200,
+      "cr": 0,
+      "party": null,
+      "costCenter": "CC-ACC",
+      "territory": null
+    },
+    {
+      "id": "JE-014-L2",
+      "journalId": "JE-014",
+      "date": "2026-05-31",
+      "sourceDoc": "BANKCHG-001",
+      "acct": "1010",
+      "account": "City Bank - Operating Account",
+      "dr": 0,
+      "cr": 1200,
+      "party": "BANK-CBL-001",
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-015-L1",
+      "journalId": "JE-015",
+      "date": "2026-05-31",
+      "sourceDoc": "VATCLOSE-2026-05",
+      "acct": "2110",
+      "account": "VAT Output Payable",
+      "dr": 25500,
+      "cr": 0,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-015-L2",
+      "journalId": "JE-015",
+      "date": "2026-05-31",
+      "sourceDoc": "VATCLOSE-2026-05",
+      "acct": "1410",
+      "account": "VAT Input Receivable",
+      "dr": 0,
+      "cr": 16500,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    },
+    {
+      "id": "JE-015-L3",
+      "journalId": "JE-015",
+      "date": "2026-05-31",
+      "sourceDoc": "VATCLOSE-2026-05",
+      "acct": "2120",
+      "account": "Net VAT Payable",
+      "dr": 0,
+      "cr": 9000,
+      "party": null,
+      "costCenter": null,
+      "territory": null
+    }
+  ],
+  "customerLedgers": [
+    {
+      "id": "CUST-001",
+      "customer": "Rahim Distributor House",
+      "opening": 0,
+      "closing": 23500,
+      "rows": [
+        {
+          "date": "2026-05-02",
+          "jid": "JE-001",
+          "ref": "INV-001",
+          "vno": "PPT26005001",
+          "narration": "Stationery credit sale to Rahim Distributor House — 1,000 pens @ 100 + VAT 15%",
+          "dr": 115000,
+          "cr": 0,
+          "charge": 115000,
+          "credit": 0,
+          "balance": 115000
+        },
+        {
+          "date": "2026-05-05",
+          "jid": "JE-003",
+          "ref": "RCPT-001",
+          "vno": "BRV/26-27/00001",
+          "narration": "Bank receipt from Rahim Distributor House against INV-001",
+          "dr": 0,
+          "cr": 80000,
+          "charge": 0,
+          "credit": 80000,
+          "balance": 35000
+        },
+        {
+          "date": "2026-05-14",
+          "jid": "JE-009",
+          "ref": "CN-001",
+          "vno": "CN/26-27/00001",
+          "narration": "Credit note to Rahim — return of 100 pens from INV-001 with VAT reversal",
+          "dr": 0,
+          "cr": 11500,
+          "charge": 0,
+          "credit": 11500,
+          "balance": 23500
+        }
+      ]
+    },
+    {
+      "id": "CUST-002",
+      "customer": "Mishu Enterprise",
+      "opening": 0,
+      "closing": 0,
+      "rows": [
+        {
+          "date": "2026-05-10",
+          "jid": "JE-006",
+          "ref": "INV-002",
+          "vno": "PPT26005002",
+          "narration": "Food sale to Mishu Enterprise — 500 cartons @ 160 + VAT 15%",
+          "dr": 92000,
+          "cr": 0,
+          "charge": 92000,
+          "credit": 0,
+          "balance": 92000
+        },
+        {
+          "date": "2026-05-11",
+          "jid": "JE-008",
+          "ref": "RCPT-002",
+          "vno": "BRV/26-27/00002",
+          "narration": "Bank receipt from Mishu Enterprise settling INV-002 in full",
+          "dr": 0,
+          "cr": 92000,
+          "charge": 0,
+          "credit": 92000,
+          "balance": 0
+        }
+      ]
+    }
+  ],
+  "vendorLedgers": [
+    {
+      "id": "VEND-001",
+      "vendor": "Paper World Supplies",
+      "opening": 0,
+      "closing": 56500,
+      "rows": [
+        {
+          "date": "2026-05-07",
+          "jid": "JE-004",
+          "ref": "BILL-001",
+          "vno": "PV/26-27/00001",
+          "narration": "Vendor bill Paper World Supplies — 2,000 pens @ 55 + VAT (three-way matched)",
+          "dr": 0,
+          "cr": 126500,
+          "bill": 126500,
+          "payment": 0,
+          "balance": 126500
+        },
+        {
+          "date": "2026-05-09",
+          "jid": "JE-005",
+          "ref": "APPAY-001",
+          "vno": "BPV/26-27/00001",
+          "narration": "Part payment to Paper World Supplies against BILL-001",
+          "dr": 70000,
+          "cr": 0,
+          "bill": 0,
+          "payment": 70000,
+          "balance": 56500
+        }
+      ]
+    }
+  ],
+  "bankLedgers": [
+    {
+      "id": "BANK-CBL-001",
+      "bank": "City Bank - Operating Account",
+      "opening": 500000,
+      "closing": 490800,
+      "rows": [
+        {
+          "date": "2026-05-05",
+          "jid": "JE-003",
+          "vtype": "Bank Receipt",
+          "vno": "BRV/26-27/00001",
+          "ref": "RCPT-001",
+          "narration": "Bank receipt from Rahim Distributor House against INV-001",
+          "dr": 80000,
+          "cr": 0,
+          "balance": 580000,
+          "inflow": 80000,
+          "outflow": 0
+        },
+        {
+          "date": "2026-05-09",
+          "jid": "JE-005",
+          "vtype": "Bank Payment",
+          "vno": "BPV/26-27/00001",
+          "ref": "APPAY-001",
+          "narration": "Part payment to Paper World Supplies against BILL-001",
+          "dr": 0,
+          "cr": 70000,
+          "balance": 510000,
+          "inflow": 0,
+          "outflow": 70000
+        },
+        {
+          "date": "2026-05-11",
+          "jid": "JE-008",
+          "vtype": "Bank Receipt",
+          "vno": "BRV/26-27/00002",
+          "ref": "RCPT-002",
+          "narration": "Bank receipt from Mishu Enterprise settling INV-002 in full",
+          "dr": 92000,
+          "cr": 0,
+          "balance": 602000,
+          "inflow": 92000,
+          "outflow": 0
+        },
+        {
+          "date": "2026-05-25",
+          "jid": "JE-013",
+          "vtype": "Bank Payment",
+          "vno": "BPV/26-27/00002",
+          "ref": "SALPAY-2026-05",
+          "narration": "Net salary disbursement for May 2026",
+          "dr": 0,
+          "cr": 110000,
+          "balance": 492000,
+          "inflow": 0,
+          "outflow": 110000
+        },
+        {
+          "date": "2026-05-31",
+          "jid": "JE-014",
+          "vtype": "Bank Payment",
+          "vno": "BPV/26-27/00003",
+          "ref": "BANKCHG-001",
+          "narration": "City Bank monthly service charge (auto-posted)",
+          "dr": 0,
+          "cr": 1200,
+          "balance": 490800,
+          "inflow": 0,
+          "outflow": 1200
+        }
+      ]
+    },
+    {
+      "id": "CASH-HO",
+      "bank": "Cash in Hand - HO",
+      "opening": 50000,
+      "closing": 50000,
+      "rows": []
+    }
+  ],
+  "arAging": [
+    {
+      "id": "AR-1",
+      "customer": "Rahim Distributor House",
+      "invoice": "INV-001",
+      "date": "2026-05-02",
+      "dueDate": "2026-06-01",
+      "gross": 115000,
+      "settled": 91500,
+      "outstanding": 23500,
+      "bucket": "Current"
+    },
+    {
+      "id": "AR-2",
+      "customer": "Mishu Enterprise",
+      "invoice": "INV-002",
+      "date": "2026-05-10",
+      "dueDate": "2026-06-09",
+      "gross": 92000,
+      "settled": 92000,
+      "outstanding": 0,
+      "bucket": "Paid"
+    }
+  ],
+  "apAging": [
+    {
+      "id": "AP-1",
+      "vendor": "Paper World Supplies",
+      "bill": "BILL-001",
+      "date": "2026-05-07",
+      "dueDate": "2026-06-06",
+      "gross": 126500,
+      "settled": 70000,
+      "outstanding": 56500,
+      "bucket": "Current"
+    }
+  ],
+  "creditExposure": [
+    {
+      "id": "CUST-001",
+      "customer": "Rahim Distributor House",
+      "creditLimit": 200000,
+      "outstanding": 23500,
+      "available": 176500,
+      "utilization": 0.1175,
+      "blocked": false
+    },
+    {
+      "id": "CUST-002",
+      "customer": "Mishu Enterprise",
+      "creditLimit": 150000,
+      "outstanding": 0,
+      "available": 150000,
+      "utilization": 0,
+      "blocked": false
+    }
+  ],
+  "vatRegister": [
+    {
+      "id": "VAT-1",
+      "date": "2026-05-02",
+      "ref": "INV-001",
+      "party": "CUST-001",
+      "kind": "Sales VAT",
+      "output": 15000,
+      "input": 0
+    },
+    {
+      "id": "VAT-2",
+      "date": "2026-05-07",
+      "ref": "BILL-001",
+      "party": "VEND-001",
+      "kind": "Purchase VAT",
+      "output": 0,
+      "input": 16500
+    },
+    {
+      "id": "VAT-3",
+      "date": "2026-05-10",
+      "ref": "INV-002",
+      "party": "CUST-002",
+      "kind": "Sales VAT",
+      "output": 12000,
+      "input": 0
+    },
+    {
+      "id": "VAT-4",
+      "date": "2026-05-14",
+      "ref": "CN-001",
+      "party": "CUST-001",
+      "kind": "Sales return VAT reversal",
+      "output": -1500,
+      "input": 0
+    }
+  ],
+  "inventoryMovement": [
+    {
+      "id": "PROD-STN-PEN",
+      "product": "Petra Classic Pen",
+      "closingQty": 6100,
+      "closingValue": 356000,
+      "events": [
+        {
+          "ref": "Opening",
+          "date": "2026-05-01",
+          "desc": "Opening stock",
+          "qtyIn": 5000,
+          "qtyOut": 0,
+          "valueIn": 300000,
+          "valueOut": 0,
+          "closingQty": 5000,
+          "closingValue": 300000
+        },
+        {
+          "ref": "GP-001",
+          "date": "2026-05-02",
+          "desc": "Issue to customer (COGS)",
+          "qtyIn": 0,
+          "qtyOut": 1000,
+          "valueIn": 0,
+          "valueOut": 60000,
+          "closingQty": 4000,
+          "closingValue": 240000
+        },
+        {
+          "ref": "BILL-001",
+          "date": "2026-05-07",
+          "desc": "Purchase receipt",
+          "qtyIn": 2000,
+          "qtyOut": 0,
+          "valueIn": 110000,
+          "valueOut": 0,
+          "closingQty": 6000,
+          "closingValue": 350000
+        },
+        {
+          "ref": "CN-001",
+          "date": "2026-05-14",
+          "desc": "Sales return restock",
+          "qtyIn": 100,
+          "qtyOut": 0,
+          "valueIn": 6000,
+          "valueOut": 0,
+          "closingQty": 6100,
+          "closingValue": 356000
+        }
+      ]
+    },
+    {
+      "id": "PROD-FOOD-BIS",
+      "product": "Petra Food Biscuit Carton",
+      "closingQty": 1450,
+      "closingValue": 145000,
+      "events": [
+        {
+          "ref": "Opening",
+          "date": "2026-05-01",
+          "desc": "Opening stock",
+          "qtyIn": 2000,
+          "qtyOut": 0,
+          "valueIn": 200000,
+          "valueOut": 0,
+          "closingQty": 2000,
+          "closingValue": 200000
+        },
+        {
+          "ref": "GP-002",
+          "date": "2026-05-10",
+          "desc": "Issue to customer (COGS)",
+          "qtyIn": 0,
+          "qtyOut": 500,
+          "valueIn": 0,
+          "valueOut": 50000,
+          "closingQty": 1500,
+          "closingValue": 150000
+        },
+        {
+          "ref": "ADJ-001",
+          "date": "2026-05-15",
+          "desc": "Damage write-off",
+          "qtyIn": 0,
+          "qtyOut": 50,
+          "valueIn": 0,
+          "valueOut": 5000,
+          "closingQty": 1450,
+          "closingValue": 145000
+        }
+      ]
+    }
+  ],
+  "trialBalance": {
+    "rows": [
+      {
+        "code": "1010",
+        "name": "City Bank - Operating Account",
+        "group": "Bank Accounts",
+        "drBal": 490800,
+        "crBal": 0
+      },
+      {
+        "code": "1020",
+        "name": "Cash in Hand - HO",
+        "group": "Cash-in-hand",
+        "drBal": 50000,
+        "crBal": 0
+      },
+      {
+        "code": "1100",
+        "name": "Accounts Receivable - Trade",
+        "group": "Sundry Debtors",
+        "drBal": 23500,
+        "crBal": 0
+      },
+      {
+        "code": "1200",
+        "name": "Inventory Asset - Stationery FG",
+        "group": "Current Assets",
+        "drBal": 356000,
+        "crBal": 0
+      },
+      {
+        "code": "1210",
+        "name": "Inventory Asset - Food FG",
+        "group": "Current Assets",
+        "drBal": 145000,
+        "crBal": 0
+      },
+      {
+        "code": "2000",
+        "name": "Accounts Payable - Vendors",
+        "group": "Sundry Creditors",
+        "drBal": 0,
+        "crBal": 56500
+      },
+      {
+        "code": "2120",
+        "name": "Net VAT Payable",
+        "group": "Current Liabilities",
+        "drBal": 0,
+        "crBal": 9000
+      },
+      {
+        "code": "2220",
+        "name": "Provident Fund Payable",
+        "group": "Provident Fund",
+        "drBal": 0,
+        "crBal": 12000
+      },
+      {
+        "code": "2230",
+        "name": "Income Tax Employees Payable",
+        "group": "Income Tax - Employees",
+        "drBal": 0,
+        "crBal": 4000
+      },
+      {
+        "code": "2240",
+        "name": "Gratuity Payable",
+        "group": "Liabilities For Expenses",
+        "drBal": 0,
+        "crBal": 3000
+      },
+      {
+        "code": "3000",
+        "name": "Owner Capital / Opening Equity",
+        "group": "Capital Account",
+        "drBal": 0,
+        "crBal": 1050000
+      },
+      {
+        "code": "4010",
+        "name": "Sales Revenue - Stationery",
+        "group": "Sales Accounts",
+        "drBal": 0,
+        "crBal": 100000
+      },
+      {
+        "code": "4020",
+        "name": "Sales Revenue - Food",
+        "group": "Sales Accounts",
+        "drBal": 0,
+        "crBal": 80000
+      },
+      {
+        "code": "4090",
+        "name": "Sales Return",
+        "group": "Sales Return",
+        "drBal": 10000,
+        "crBal": 0
+      },
+      {
+        "code": "5010",
+        "name": "COGS - Stationery",
+        "group": "Direct Expenses",
+        "drBal": 54000,
+        "crBal": 0
+      },
+      {
+        "code": "5020",
+        "name": "COGS - Food",
+        "group": "Direct Expenses",
+        "drBal": 50000,
+        "crBal": 0
+      },
+      {
+        "code": "6010",
+        "name": "Salary & Wages Expense",
+        "group": "Indirect Expenses",
+        "drBal": 120000,
+        "crBal": 0
+      },
+      {
+        "code": "6020",
+        "name": "PF Employer Expense",
+        "group": "Indirect Expenses",
+        "drBal": 6000,
+        "crBal": 0
+      },
+      {
+        "code": "6030",
+        "name": "Gratuity Expense",
+        "group": "Indirect Expenses",
+        "drBal": 3000,
+        "crBal": 0
+      },
+      {
+        "code": "6040",
+        "name": "Bank Charge Expense",
+        "group": "Bank Charges",
+        "drBal": 1200,
+        "crBal": 0
+      },
+      {
+        "code": "6050",
+        "name": "Damage Product - Food",
+        "group": "Indirect Expenses",
+        "drBal": 5000,
+        "crBal": 0
+      }
+    ],
+    "totDr": 1314500,
+    "totCr": 1314500,
+    "balanced": true
+  },
+  "profitAndLoss": {
+    "revenue": [
+      {
+        "code": "4010",
+        "name": "Sales Revenue - Stationery",
+        "amount": 100000
+      },
+      {
+        "code": "4020",
+        "name": "Sales Revenue - Food",
+        "amount": 80000
+      }
+    ],
+    "salesReturn": [
+      {
+        "code": "4090",
+        "name": "Sales Return",
+        "amount": 10000
+      }
+    ],
+    "cogs": [
+      {
+        "code": "5010",
+        "name": "COGS - Stationery",
+        "amount": 54000
+      },
+      {
+        "code": "5020",
+        "name": "COGS - Food",
+        "amount": 50000
+      }
+    ],
+    "opex": [
+      {
+        "code": "6010",
+        "name": "Salary & Wages Expense",
+        "amount": 120000
+      },
+      {
+        "code": "6020",
+        "name": "PF Employer Expense",
+        "amount": 6000
+      },
+      {
+        "code": "6030",
+        "name": "Gratuity Expense",
+        "amount": 3000
+      },
+      {
+        "code": "6040",
+        "name": "Bank Charge Expense",
+        "amount": 1200
+      },
+      {
+        "code": "6050",
+        "name": "Damage Product - Food",
+        "amount": 5000
+      }
+    ],
+    "grossRevenue": 180000,
+    "returns": 10000,
+    "netSales": 170000,
+    "totalCogs": 104000,
+    "grossProfit": 66000,
+    "totalOpex": 135200,
+    "netProfit": -69200
+  },
+  "balanceSheet": {
+    "assets": [
+      {
+        "code": "1010",
+        "name": "City Bank - Operating Account",
+        "group": "Bank Accounts",
+        "amount": 490800
+      },
+      {
+        "code": "1020",
+        "name": "Cash in Hand - HO",
+        "group": "Cash-in-hand",
+        "amount": 50000
+      },
+      {
+        "code": "1100",
+        "name": "Accounts Receivable - Trade",
+        "group": "Sundry Debtors",
+        "amount": 23500
+      },
+      {
+        "code": "1200",
+        "name": "Inventory Asset - Stationery FG",
+        "group": "Current Assets",
+        "amount": 356000
+      },
+      {
+        "code": "1210",
+        "name": "Inventory Asset - Food FG",
+        "group": "Current Assets",
+        "amount": 145000
+      }
+    ],
+    "liabilities": [
+      {
+        "code": "2000",
+        "name": "Accounts Payable - Vendors",
+        "group": "Sundry Creditors",
+        "amount": 56500
+      },
+      {
+        "code": "2120",
+        "name": "Net VAT Payable",
+        "group": "Current Liabilities",
+        "amount": 9000
+      },
+      {
+        "code": "2220",
+        "name": "Provident Fund Payable",
+        "group": "Provident Fund",
+        "amount": 12000
+      },
+      {
+        "code": "2230",
+        "name": "Income Tax Employees Payable",
+        "group": "Income Tax - Employees",
+        "amount": 4000
+      },
+      {
+        "code": "2240",
+        "name": "Gratuity Payable",
+        "group": "Liabilities For Expenses",
+        "amount": 3000
+      }
+    ],
+    "equityAccts": [
+      {
+        "code": "3000",
+        "name": "Owner Capital / Opening Equity",
+        "group": "Capital Account",
+        "amount": 1050000
+      }
+    ],
+    "earnings": -69200,
+    "totalAssets": 1065300,
+    "totalLiabilities": 84500,
+    "totalEquity": 980800,
+    "balanced": true
+  },
+  "cashFlow": {
+    "opening": 550000,
+    "operating": [
+      {
+        "label": "Customer receipts",
+        "amount": 172000,
+        "refs": [
+          "JE-003",
+          "JE-008"
+        ]
+      },
+      {
+        "label": "Vendor payments",
+        "amount": -70000,
+        "refs": [
+          "JE-005"
+        ]
+      },
+      {
+        "label": "Salary payments",
+        "amount": -110000,
+        "refs": [
+          "JE-013"
+        ]
+      },
+      {
+        "label": "Bank charges paid",
+        "amount": -1200,
+        "refs": [
+          "JE-014"
+        ]
+      }
+    ],
+    "investing": [],
+    "financing": [],
+    "netOperating": -9200,
+    "netInvesting": 0,
+    "netFinancing": 0,
+    "closing": 540800
+  },
+  "ratios": [
+    {
+      "id": "current",
+      "group": "Liquidity",
+      "name": "Current Ratio",
+      "formula": "Current Assets / Current Liabilities",
+      "numerator": 1065300,
+      "denominator": 84500,
+      "value": 12.607100591715977,
+      "fmt": "x"
+    },
+    {
+      "id": "quick",
+      "group": "Liquidity",
+      "name": "Quick Ratio",
+      "formula": "(Current Assets - Inventory) / Current Liabilities",
+      "numerator": 564300,
+      "denominator": 84500,
+      "value": 6.678106508875739,
+      "fmt": "x"
+    },
+    {
+      "id": "cash",
+      "group": "Liquidity",
+      "name": "Cash Ratio",
+      "formula": "Cash & Bank / Current Liabilities",
+      "numerator": 540800,
+      "denominator": 84500,
+      "value": 6.4,
+      "fmt": "x"
+    },
+    {
+      "id": "d2e",
+      "group": "Solvency",
+      "name": "Debt-to-Equity",
+      "formula": "Total Liabilities / Total Equity",
+      "numerator": 84500,
+      "denominator": 980800,
+      "value": 0.08615415986949429,
+      "fmt": "x"
+    },
+    {
+      "id": "debt",
+      "group": "Solvency",
+      "name": "Debt Ratio",
+      "formula": "Total Liabilities / Total Assets",
+      "numerator": 84500,
+      "denominator": 1065300,
+      "value": 0.079320379235896,
+      "fmt": "x"
+    },
+    {
+      "id": "eqr",
+      "group": "Solvency",
+      "name": "Equity Ratio",
+      "formula": "Total Equity / Total Assets",
+      "numerator": 980800,
+      "denominator": 1065300,
+      "value": 0.920679620764104,
+      "fmt": "x"
+    },
+    {
+      "id": "gm",
+      "group": "Efficiency",
+      "name": "Gross Margin %",
+      "formula": "Gross Profit / Net Sales",
+      "numerator": 66000,
+      "denominator": 170000,
+      "value": 0.38823529411764707,
+      "fmt": "pct"
+    },
+    {
+      "id": "nm",
+      "group": "Efficiency",
+      "name": "Net Profit Margin %",
+      "formula": "Net Profit / Net Sales",
+      "numerator": -69200,
+      "denominator": 170000,
+      "value": -0.40705882352941175,
+      "fmt": "pct"
+    },
+    {
+      "id": "dso",
+      "group": "Efficiency",
+      "name": "DSO (days)",
+      "formula": "AR / Net Sales x 31 days",
+      "numerator": 728500,
+      "denominator": 170000,
+      "value": 4.285294117647059,
+      "fmt": "days"
+    },
+    {
+      "id": "dpo",
+      "group": "Efficiency",
+      "name": "DPO (days)",
+      "formula": "AP / COGS x 31 days",
+      "numerator": 1751500,
+      "denominator": 104000,
+      "value": 16.841346153846153,
+      "fmt": "days"
+    },
+    {
+      "id": "invturn",
+      "group": "Efficiency",
+      "name": "Inventory Turnover",
+      "formula": "COGS / Average Inventory",
+      "numerator": 104000,
+      "denominator": 500500,
+      "value": 0.2077922077922078,
+      "fmt": "x"
+    },
+    {
+      "id": "colleff",
+      "group": "Efficiency",
+      "name": "Collection Efficiency %",
+      "formula": "Collections / Gross Billed (before credit notes)",
+      "numerator": 172000,
+      "denominator": 207000,
+      "value": 0.8309178743961353,
+      "fmt": "pct"
+    }
+  ],
+  "reconciliation": [
+    {
+      "id": "journal-balance",
+      "name": "Every journal balances (Dr = Cr)",
+      "expected": "no unbalanced journals",
+      "actual": "all balanced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tb",
+      "name": "Trial Balance balances",
+      "expected": 1314500,
+      "actual": 1314500,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "ar",
+      "name": "AR subledger equals GL control (1100)",
+      "expected": 23500,
+      "actual": 23500,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "ap",
+      "name": "AP subledger equals GL control (2000)",
+      "expected": 56500,
+      "actual": 56500,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory valuation equals GL inventory",
+      "expected": 501000,
+      "actual": 501000,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "vat",
+      "name": "VAT register nets to GL Net VAT Payable (2120)",
+      "expected": 9000,
+      "actual": 9000,
+      "pass": true,
+      "detail": "after close: VAT Output 0, VAT Input 0 (both must be 0)"
+    },
+    {
+      "id": "cashflow",
+      "name": "Cash Flow closing equals bank/cash GL",
+      "expected": 540800,
+      "actual": 540800,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "bs",
+      "name": "Balance Sheet balances (A = L + E)",
+      "expected": 1065300,
+      "actual": 1065300,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "lineage",
+      "name": "Lineage integrity (docs, journals, accounts all resolve)",
+      "expected": "no broken references",
+      "actual": "all references resolve",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenContract": [
+    {
+      "id": "tour",
+      "route": "#/tour",
+      "title": "Guided Data-Flow Tour",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "static TOUR steps",
+        "sourceDocs",
+        "journals"
+      ],
+      "rowDrill": "chips → sourceDoc/journal drawers",
+      "drillTargets": [
+        "#/tb",
+        "#/bs",
+        "#/pnl",
+        "#/cf",
+        "#/custled",
+        "#/araging",
+        "#/vat",
+        "#/challan",
+        "#/inventory",
+        "#/budget",
+        "#/payroll",
+        "#/bank",
+        "#/gl",
+        "#/close",
+        "#/purchase",
+        "#/vendled",
+        "#/apaging",
+        "#/ratios"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "route": "#/dashboard",
+      "title": "Accounting Overview",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "profitAndLoss",
+        "balanceSheet",
+        "cashFlow",
+        "arAging",
+        "apAging",
+        "inventoryMovement",
+        "reconciliationChecks",
+        "budgetVsActual",
+        "creditExposure",
+        "journals"
+      ],
+      "rowDrill": "recent vouchers → journal drawer",
+      "drillTargets": [
+        "#/cf",
+        "#/bank",
+        "#/araging",
+        "#/custled",
+        "#/apaging",
+        "#/vendled",
+        "#/inventory",
+        "#/pnl",
+        "#/vat",
+        "#/close"
+      ]
+    },
+    {
+      "id": "flow",
+      "route": "#/flow",
+      "title": "Source → Report Flow",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "static flow definitions",
+        "sourceDocs"
+      ],
+      "rowDrill": "steps → sourceDoc drawer or navigate",
+      "drillTargets": [
+        "#/custled",
+        "#/araging",
+        "#/pnl",
+        "#/vat",
+        "#/vendled",
+        "#/apaging",
+        "#/inventory",
+        "#/payroll",
+        "#/tb",
+        "#/bs",
+        "#/cf",
+        "#/close"
+      ]
+    },
+    {
+      "id": "coa",
+      "route": "#/coa",
+      "title": "Chart of Accounts",
+      "group": "Masters",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "accounts",
+        "balanceOf"
+      ],
+      "columns": [
+        "Code",
+        "Account",
+        "Group",
+        "Normal",
+        "Balance"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "dims",
+      "route": "#/dims",
+      "title": "Dimensions & VAT Config",
+      "group": "Masters",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "costCenters",
+        "territories",
+        "vatConfig",
+        "banks"
+      ],
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "journals",
+      "route": "#/journals",
+      "title": "Journal Vouchers",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "journals"
+      ],
+      "columns": [
+        "ID",
+        "Date",
+        "Voucher No",
+        "Type",
+        "Source ref",
+        "Narration",
+        "Amount",
+        "Posted by"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true,
+      "actions": [
+        "new manual JV (advanced demo; validated + period-locked)"
+      ]
+    },
+    {
+      "id": "gl",
+      "route": "#/gl?acct={code}",
+      "title": "General Ledger",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "ledger(acct, period)"
+      ],
+      "selectors": [
+        "account"
+      ],
+      "columns": [
+        "Date",
+        "Voucher",
+        "Source ref",
+        "Narration",
+        "Debit",
+        "Credit",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "sales",
+      "route": "#/sales",
+      "title": "Sales & AR Documents",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: demand/invoice/receipt/credit-note"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "drillTargets": [
+        "#/custled",
+        "#/araging"
+      ]
+    },
+    {
+      "id": "purchase",
+      "route": "#/purchase",
+      "title": "Purchase & AP Documents",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: po/grn/bill/ap-payment"
+      ],
+      "rowDrill": "sourceDoc drawer (bill drawer shows three-way match)",
+      "drillTargets": [
+        "#/vendled",
+        "#/apaging"
+      ]
+    },
+    {
+      "id": "inventory",
+      "route": "#/inventory",
+      "title": "Inventory & Valuation",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "inventoryMovement"
+      ],
+      "columns": [
+        "Ref",
+        "Movement",
+        "Qty in/out",
+        "Value in/out",
+        "Closing qty/value"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "payroll",
+      "route": "#/payroll?emp={id}",
+      "title": "Payroll (HRM)",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: payroll-run/salary-payment",
+        "employeeLedger"
+      ],
+      "selectors": [
+        "employee"
+      ],
+      "rowDrill": "slips navigate; liabilities → #/gl",
+      "drillTargets": [
+        "#/gl",
+        "#/pnl"
+      ]
+    },
+    {
+      "id": "custled",
+      "route": "#/custled?id={customerId}",
+      "title": "Customer Ledger & Statement",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "customerLedger",
+        "creditExposure"
+      ],
+      "selectors": [
+        "customer"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Voucher",
+        "Description",
+        "Charge",
+        "Payment/credit",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true,
+      "actions": [
+        "print statement"
+      ]
+    },
+    {
+      "id": "vendled",
+      "route": "#/vendled?id={vendorId}",
+      "title": "Vendor Ledger",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "vendorLedger"
+      ],
+      "selectors": [
+        "vendor"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Voucher",
+        "Description",
+        "Bill",
+        "Payment",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "bank",
+      "route": "#/bank?id={bankId}",
+      "title": "Bank & Cash Book",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "bankLedger",
+        "balanceOf(cash accounts)"
+      ],
+      "selectors": [
+        "bank"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Voucher",
+        "Description",
+        "Inflow",
+        "Outflow",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "vat",
+      "route": "#/vat",
+      "title": "VAT Register & Return",
+      "group": "VAT",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "vatRegister",
+        "balanceOf(2120)",
+        "periodMovement(2120)"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Party",
+        "Type",
+        "Output VAT",
+        "Input VAT"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/challan"
+      ]
+    },
+    {
+      "id": "challan",
+      "route": "#/challan?inv={invoiceId}",
+      "title": "Challan 6.3 (Mushak)",
+      "group": "VAT",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: invoice",
+        "products",
+        "customers"
+      ],
+      "selectors": [
+        "invoice"
+      ],
+      "actions": [
+        "customize header (localStorage)",
+        "print / PDF"
+      ]
+    },
+    {
+      "id": "tb",
+      "route": "#/tb",
+      "title": "Trial Balance",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "trialBalance"
+      ],
+      "columns": [
+        "Code",
+        "Account",
+        "Group",
+        "Debit",
+        "Credit"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "pnl",
+      "route": "#/pnl",
+      "title": "Profit & Loss",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "profitAndLoss"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "bs",
+      "route": "#/bs",
+      "title": "Balance Sheet",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "balanceSheet"
+      ],
+      "rowDrill": "navigate #/gl?acct= (earnings row → #/pnl)",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl",
+        "#/pnl"
+      ]
+    },
+    {
+      "id": "cf",
+      "route": "#/cf",
+      "title": "Cash Flow",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "cashFlow"
+      ],
+      "rowDrill": "journal chips → journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "araging",
+      "route": "#/araging",
+      "title": "AR Aging",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "arAging"
+      ],
+      "columns": [
+        "Customer",
+        "Invoice",
+        "Date",
+        "Due",
+        "Gross",
+        "Settled",
+        "Outstanding",
+        "Bucket"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/custled"
+      ]
+    },
+    {
+      "id": "apaging",
+      "route": "#/apaging",
+      "title": "AP Aging",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "apAging"
+      ],
+      "columns": [
+        "Vendor",
+        "Bill",
+        "Date",
+        "Due",
+        "Gross",
+        "Settled",
+        "Outstanding",
+        "Bucket"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/vendled"
+      ]
+    },
+    {
+      "id": "outstanding",
+      "route": "#/outstanding",
+      "title": "Outstanding & Credit",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "creditExposure"
+      ],
+      "columns": [
+        "Customer",
+        "Credit limit",
+        "Outstanding",
+        "Available",
+        "Utilization",
+        "Status"
+      ],
+      "drillTargets": [
+        "#/custled",
+        "#/araging"
+      ]
+    },
+    {
+      "id": "budget",
+      "route": "#/budget?v={version}",
+      "title": "Budget vs Actual",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "budgetVsActual"
+      ],
+      "selectors": [
+        "version: Original|Revised"
+      ],
+      "columns": [
+        "Account",
+        "Cost center",
+        "Budget",
+        "Actual",
+        "Variance",
+        "Utilization",
+        "Status"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "ratios",
+      "route": "#/ratios",
+      "title": "Ratio Analysis",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "ratios"
+      ],
+      "columns": [
+        "name",
+        "formula",
+        "numerator",
+        "denominator",
+        "value"
+      ],
+      "drillTargets": [
+        "#/bs",
+        "#/pnl"
+      ]
+    },
+    {
+      "id": "close",
+      "route": "#/close",
+      "title": "Period Close",
+      "group": "Control",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "reconciliationChecks",
+        "periods"
+      ],
+      "columns": [
+        "Gate",
+        "Expected",
+        "Actual",
+        "Status"
+      ],
+      "exportsCsv": true,
+      "actions": [
+        "close & lock period (accounts, all gates pass)",
+        "re-open period (accounts, non-baseline periods)"
+      ]
+    },
+    {
+      "id": "audit",
+      "route": "#/audit",
+      "title": "Audit Trail",
+      "group": "Control",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "journals (postedBy/postedAt)",
+        "sourceDocs approvals"
+      ],
+      "rowDrill": "journal / sourceDoc drawer"
+    }
+  ],
+  "lineageEdges": [
+    {
+      "id": "EDGE-1",
+      "from": "OPEN-2026-05",
+      "to": "JE-000",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-2",
+      "from": "DEM-001",
+      "to": "GP-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-3",
+      "from": "DEM-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-4",
+      "from": "GP-001",
+      "to": "DEM-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-5",
+      "from": "GP-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-6",
+      "from": "GP-001",
+      "to": "JE-002",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-7",
+      "from": "INV-001",
+      "to": "DEM-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-8",
+      "from": "INV-001",
+      "to": "GP-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-9",
+      "from": "INV-001",
+      "to": "RCPT-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-10",
+      "from": "INV-001",
+      "to": "CN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-11",
+      "from": "INV-001",
+      "to": "JE-001",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-12",
+      "from": "INV-001",
+      "to": "JE-002",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-13",
+      "from": "RCPT-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-14",
+      "from": "RCPT-001",
+      "to": "JE-003",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-15",
+      "from": "PO-001",
+      "to": "GRN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-16",
+      "from": "PO-001",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-17",
+      "from": "GRN-001",
+      "to": "PO-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-18",
+      "from": "GRN-001",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-19",
+      "from": "BILL-001",
+      "to": "PO-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-20",
+      "from": "BILL-001",
+      "to": "GRN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-21",
+      "from": "BILL-001",
+      "to": "APPAY-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-22",
+      "from": "BILL-001",
+      "to": "JE-004",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-23",
+      "from": "APPAY-001",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-24",
+      "from": "APPAY-001",
+      "to": "JE-005",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-25",
+      "from": "DEM-002",
+      "to": "GP-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-26",
+      "from": "DEM-002",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-27",
+      "from": "GP-002",
+      "to": "DEM-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-28",
+      "from": "GP-002",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-29",
+      "from": "GP-002",
+      "to": "JE-007",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-30",
+      "from": "INV-002",
+      "to": "DEM-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-31",
+      "from": "INV-002",
+      "to": "GP-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-32",
+      "from": "INV-002",
+      "to": "RCPT-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-33",
+      "from": "INV-002",
+      "to": "JE-006",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-34",
+      "from": "INV-002",
+      "to": "JE-007",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-35",
+      "from": "RCPT-002",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-36",
+      "from": "RCPT-002",
+      "to": "JE-008",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-37",
+      "from": "RET-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-38",
+      "from": "RET-001",
+      "to": "CN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-39",
+      "from": "CN-001",
+      "to": "RET-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-40",
+      "from": "CN-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-41",
+      "from": "CN-001",
+      "to": "JE-009",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-42",
+      "from": "CN-001",
+      "to": "JE-010",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-43",
+      "from": "ADJ-001",
+      "to": "JE-011",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-44",
+      "from": "PAYRUN-2026-05",
+      "to": "SALPAY-2026-05",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-45",
+      "from": "PAYRUN-2026-05",
+      "to": "JE-012",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-46",
+      "from": "SALPAY-2026-05",
+      "to": "PAYRUN-2026-05",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-47",
+      "from": "SALPAY-2026-05",
+      "to": "JE-013",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-48",
+      "from": "BANKCHG-001",
+      "to": "JE-014",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-49",
+      "from": "VATCLOSE-2026-05",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-50",
+      "from": "VATCLOSE-2026-05",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-51",
+      "from": "VATCLOSE-2026-05",
+      "to": "CN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-52",
+      "from": "VATCLOSE-2026-05",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-53",
+      "from": "VATCLOSE-2026-05",
+      "to": "JE-015",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-54",
+      "from": "JE-000",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-55",
+      "from": "JE-000",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-56",
+      "from": "JE-000",
+      "to": "1020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-57",
+      "from": "JE-000",
+      "to": "CASH-HO",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-58",
+      "from": "JE-000",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-59",
+      "from": "JE-000",
+      "to": "1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-60",
+      "from": "JE-000",
+      "to": "3000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-61",
+      "from": "JE-001",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-62",
+      "from": "JE-001",
+      "to": "CUST-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-63",
+      "from": "JE-001",
+      "to": "4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-64",
+      "from": "JE-001",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-65",
+      "from": "JE-002",
+      "to": "5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-66",
+      "from": "JE-002",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-67",
+      "from": "JE-003",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-68",
+      "from": "JE-003",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-69",
+      "from": "JE-003",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-70",
+      "from": "JE-003",
+      "to": "CUST-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-71",
+      "from": "JE-004",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-72",
+      "from": "JE-004",
+      "to": "1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-73",
+      "from": "JE-004",
+      "to": "2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-74",
+      "from": "JE-004",
+      "to": "VEND-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-75",
+      "from": "JE-005",
+      "to": "2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-76",
+      "from": "JE-005",
+      "to": "VEND-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-77",
+      "from": "JE-005",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-78",
+      "from": "JE-005",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-79",
+      "from": "JE-006",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-80",
+      "from": "JE-006",
+      "to": "CUST-002",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-81",
+      "from": "JE-006",
+      "to": "4020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-82",
+      "from": "JE-006",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-83",
+      "from": "JE-007",
+      "to": "5020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-84",
+      "from": "JE-007",
+      "to": "1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-85",
+      "from": "JE-008",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-86",
+      "from": "JE-008",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-87",
+      "from": "JE-008",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-88",
+      "from": "JE-008",
+      "to": "CUST-002",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-89",
+      "from": "JE-009",
+      "to": "4090",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-90",
+      "from": "JE-009",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-91",
+      "from": "JE-009",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-92",
+      "from": "JE-009",
+      "to": "CUST-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-93",
+      "from": "JE-010",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-94",
+      "from": "JE-010",
+      "to": "5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-95",
+      "from": "JE-011",
+      "to": "6050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-96",
+      "from": "JE-011",
+      "to": "1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-97",
+      "from": "JE-012",
+      "to": "6010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-98",
+      "from": "JE-012",
+      "to": "6020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-99",
+      "from": "JE-012",
+      "to": "6030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-100",
+      "from": "JE-012",
+      "to": "2210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-101",
+      "from": "JE-012",
+      "to": "2220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-102",
+      "from": "JE-012",
+      "to": "2230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-103",
+      "from": "JE-012",
+      "to": "2240",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-104",
+      "from": "JE-013",
+      "to": "2210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-105",
+      "from": "JE-013",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-106",
+      "from": "JE-013",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-107",
+      "from": "JE-014",
+      "to": "6040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-108",
+      "from": "JE-014",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-109",
+      "from": "JE-014",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-110",
+      "from": "JE-015",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-111",
+      "from": "JE-015",
+      "to": "1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-112",
+      "from": "JE-015",
+      "to": "2120",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-113",
+      "from": "1010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-114",
+      "from": "1010",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-115",
+      "from": "1010",
+      "to": "report:cashFlow",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-116",
+      "from": "1020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-117",
+      "from": "1020",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-118",
+      "from": "1020",
+      "to": "report:cashFlow",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-119",
+      "from": "1100",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-120",
+      "from": "1100",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-121",
+      "from": "1100",
+      "to": "report:arAging",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-122",
+      "from": "1200",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-123",
+      "from": "1200",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-124",
+      "from": "1200",
+      "to": "report:inventoryValuation",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-125",
+      "from": "1210",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-126",
+      "from": "1210",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-127",
+      "from": "1210",
+      "to": "report:inventoryValuation",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-128",
+      "from": "1410",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-129",
+      "from": "1410",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-130",
+      "from": "1410",
+      "to": "report:vatRegister",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-131",
+      "from": "2000",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-132",
+      "from": "2000",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-133",
+      "from": "2000",
+      "to": "report:apAging",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-134",
+      "from": "2110",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-135",
+      "from": "2110",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-136",
+      "from": "2110",
+      "to": "report:vatRegister",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-137",
+      "from": "2120",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-138",
+      "from": "2120",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-139",
+      "from": "2120",
+      "to": "report:vatRegister",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-140",
+      "from": "2210",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-141",
+      "from": "2210",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-142",
+      "from": "2220",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-143",
+      "from": "2220",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-144",
+      "from": "2230",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-145",
+      "from": "2230",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-146",
+      "from": "2240",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-147",
+      "from": "2240",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-148",
+      "from": "3000",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-149",
+      "from": "3000",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-150",
+      "from": "4010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-151",
+      "from": "4010",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-152",
+      "from": "4020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-153",
+      "from": "4020",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-154",
+      "from": "4090",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-155",
+      "from": "4090",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-156",
+      "from": "5010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-157",
+      "from": "5010",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-158",
+      "from": "5020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-159",
+      "from": "5020",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-160",
+      "from": "6010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-161",
+      "from": "6010",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-162",
+      "from": "6020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-163",
+      "from": "6020",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-164",
+      "from": "6030",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-165",
+      "from": "6030",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-166",
+      "from": "6040",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-167",
+      "from": "6040",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-168",
+      "from": "6050",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-169",
+      "from": "6050",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-170",
+      "from": "report:profitAndLoss",
+      "to": "report:balanceSheet",
+      "type": "report→report (current earnings roll into equity)"
+    },
+    {
+      "id": "EDGE-171",
+      "from": "report:balanceSheet",
+      "to": "report:ratios",
+      "type": "report→report"
+    },
+    {
+      "id": "EDGE-172",
+      "from": "report:profitAndLoss",
+      "to": "report:ratios",
+      "type": "report→report"
+    }
+  ]
+}

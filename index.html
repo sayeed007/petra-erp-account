@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petra ERP — Accounting &amp; Finance Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">P</span>
+      <span class="brand-text">Petra ERP <small>Accounting &amp; Finance Prototype</small></span>
+    </div>
+    <div class="topbar-controls">
+      <label>Period
+        <select id="period-select"></select>
+      </label>
+      <label>Role
+        <select id="role-select">
+          <option value="accounts">Accounts (full access)</option>
+          <option value="management">Management portal (read-only)</option>
+        </select>
+      </label>
+      <span id="period-badge" class="badge"></span>
+      <button id="new-jv-btn" class="btn primary" title="Advanced demo — interactive posting beyond the read-only visualizer scope. Demonstrates balance validation, period lock and audit trail from requirement 2.5.">+ Journal Voucher <small>(demo)</small></button>
+      <button id="reset-btn" class="btn ghost" title="Remove user-posted vouchers and period changes">Reset demo</button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <nav id="sidebar"></nav>
+    <main id="content"></main>
+  </div>
+
+  <aside id="drawer" class="hidden">
+    <div id="drawer-head">
+      <div id="drawer-title"></div>
+      <button id="drawer-close" class="btn ghost">✕</button>
+    </div>
+    <div id="drawer-tabs"></div>
+    <div id="drawer-body"></div>
+  </aside>
+  <div id="drawer-backdrop" class="hidden"></div>
+
+  <div id="modal-root" class="hidden">
+    <div id="modal-backdrop"></div>
+    <div id="modal-card"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

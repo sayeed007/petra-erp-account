@@ -1,0 +1,688 @@
+{
+  "generatedAt": "2026-07-04T05:20:35.152Z",
+  "app": "prototype/index.html",
+  "router": "hash-based (#/screen?param=value)",
+  "roles": {
+    "accounts": "full access",
+    "management": "read-only portal — only screens whose roles include \"management\""
+  },
+  "drawers": {
+    "journal": {
+      "tabs": [
+        "Voucher",
+        "GL Impact",
+        "Source Doc",
+        "Drill Next"
+      ],
+      "opens": "Tally-style voucher with lines, dims, party tags"
+    },
+    "sourceDoc": {
+      "tabs": [
+        "Summary",
+        "Journals",
+        "GL Impact",
+        "Related & Reports"
+      ],
+      "opens": "document with items, approvals, allocations, 3-way match where applicable"
+    }
+  },
+  "screens": [
+    {
+      "id": "tour",
+      "route": "#/tour",
+      "title": "Guided Data-Flow Tour",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "static TOUR steps",
+        "sourceDocs",
+        "journals"
+      ],
+      "rowDrill": "chips → sourceDoc/journal drawers",
+      "drillTargets": [
+        "#/tb",
+        "#/bs",
+        "#/pnl",
+        "#/cf",
+        "#/custled",
+        "#/araging",
+        "#/vat",
+        "#/challan",
+        "#/inventory",
+        "#/budget",
+        "#/payroll",
+        "#/bank",
+        "#/gl",
+        "#/close",
+        "#/purchase",
+        "#/vendled",
+        "#/apaging",
+        "#/ratios"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "route": "#/dashboard",
+      "title": "Accounting Overview",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "profitAndLoss",
+        "balanceSheet",
+        "cashFlow",
+        "arAging",
+        "apAging",
+        "inventoryMovement",
+        "reconciliationChecks",
+        "budgetVsActual",
+        "creditExposure",
+        "journals"
+      ],
+      "rowDrill": "recent vouchers → journal drawer",
+      "drillTargets": [
+        "#/cf",
+        "#/bank",
+        "#/araging",
+        "#/custled",
+        "#/apaging",
+        "#/vendled",
+        "#/inventory",
+        "#/pnl",
+        "#/vat",
+        "#/close"
+      ]
+    },
+    {
+      "id": "flow",
+      "route": "#/flow",
+      "title": "Source → Report Flow",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "static flow definitions",
+        "sourceDocs"
+      ],
+      "rowDrill": "steps → sourceDoc drawer or navigate",
+      "drillTargets": [
+        "#/custled",
+        "#/araging",
+        "#/pnl",
+        "#/vat",
+        "#/vendled",
+        "#/apaging",
+        "#/inventory",
+        "#/payroll",
+        "#/tb",
+        "#/bs",
+        "#/cf",
+        "#/close"
+      ]
+    },
+    {
+      "id": "coa",
+      "route": "#/coa",
+      "title": "Chart of Accounts",
+      "group": "Masters",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "accounts",
+        "balanceOf"
+      ],
+      "columns": [
+        "Code",
+        "Account",
+        "Group",
+        "Normal",
+        "Balance"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "dims",
+      "route": "#/dims",
+      "title": "Dimensions & VAT Config",
+      "group": "Masters",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "costCenters",
+        "territories",
+        "vatConfig",
+        "banks"
+      ],
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "journals",
+      "route": "#/journals",
+      "title": "Journal Vouchers",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "journals"
+      ],
+      "columns": [
+        "ID",
+        "Date",
+        "Voucher No",
+        "Type",
+        "Source ref",
+        "Narration",
+        "Amount",
+        "Posted by"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true,
+      "actions": [
+        "new manual JV (advanced demo; validated + period-locked)"
+      ]
+    },
+    {
+      "id": "gl",
+      "route": "#/gl?acct={code}",
+      "title": "General Ledger",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "ledger(acct, period)"
+      ],
+      "selectors": [
+        "account"
+      ],
+      "columns": [
+        "Date",
+        "Voucher",
+        "Source ref",
+        "Narration",
+        "Debit",
+        "Credit",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "sales",
+      "route": "#/sales",
+      "title": "Sales & AR Documents",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: demand/invoice/receipt/credit-note"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "drillTargets": [
+        "#/custled",
+        "#/araging"
+      ]
+    },
+    {
+      "id": "purchase",
+      "route": "#/purchase",
+      "title": "Purchase & AP Documents",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: po/grn/bill/ap-payment"
+      ],
+      "rowDrill": "sourceDoc drawer (bill drawer shows three-way match)",
+      "drillTargets": [
+        "#/vendled",
+        "#/apaging"
+      ]
+    },
+    {
+      "id": "inventory",
+      "route": "#/inventory",
+      "title": "Inventory & Valuation",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "inventoryMovement"
+      ],
+      "columns": [
+        "Ref",
+        "Movement",
+        "Qty in/out",
+        "Value in/out",
+        "Closing qty/value"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "payroll",
+      "route": "#/payroll?emp={id}",
+      "title": "Payroll (HRM)",
+      "group": "Transactions",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: payroll-run/salary-payment",
+        "employeeLedger"
+      ],
+      "selectors": [
+        "employee"
+      ],
+      "rowDrill": "slips navigate; liabilities → #/gl",
+      "drillTargets": [
+        "#/gl",
+        "#/pnl"
+      ]
+    },
+    {
+      "id": "custled",
+      "route": "#/custled?id={customerId}",
+      "title": "Customer Ledger & Statement",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "customerLedger",
+        "creditExposure"
+      ],
+      "selectors": [
+        "customer"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Voucher",
+        "Description",
+        "Charge",
+        "Payment/credit",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true,
+      "actions": [
+        "print statement"
+      ]
+    },
+    {
+      "id": "vendled",
+      "route": "#/vendled?id={vendorId}",
+      "title": "Vendor Ledger",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "vendorLedger"
+      ],
+      "selectors": [
+        "vendor"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Voucher",
+        "Description",
+        "Bill",
+        "Payment",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "bank",
+      "route": "#/bank?id={bankId}",
+      "title": "Bank & Cash Book",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "bankLedger",
+        "balanceOf(cash accounts)"
+      ],
+      "selectors": [
+        "bank"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Voucher",
+        "Description",
+        "Inflow",
+        "Outflow",
+        "Balance"
+      ],
+      "rowDrill": "journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "vat",
+      "route": "#/vat",
+      "title": "VAT Register & Return",
+      "group": "VAT",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "vatRegister",
+        "balanceOf(2120)",
+        "periodMovement(2120)"
+      ],
+      "columns": [
+        "Date",
+        "Ref",
+        "Party",
+        "Type",
+        "Output VAT",
+        "Input VAT"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/challan"
+      ]
+    },
+    {
+      "id": "challan",
+      "route": "#/challan?inv={invoiceId}",
+      "title": "Challan 6.3 (Mushak)",
+      "group": "VAT",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "sourceDocs: invoice",
+        "products",
+        "customers"
+      ],
+      "selectors": [
+        "invoice"
+      ],
+      "actions": [
+        "customize header (localStorage)",
+        "print / PDF"
+      ]
+    },
+    {
+      "id": "tb",
+      "route": "#/tb",
+      "title": "Trial Balance",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "trialBalance"
+      ],
+      "columns": [
+        "Code",
+        "Account",
+        "Group",
+        "Debit",
+        "Credit"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "pnl",
+      "route": "#/pnl",
+      "title": "Profit & Loss",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "profitAndLoss"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "bs",
+      "route": "#/bs",
+      "title": "Balance Sheet",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "balanceSheet"
+      ],
+      "rowDrill": "navigate #/gl?acct= (earnings row → #/pnl)",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl",
+        "#/pnl"
+      ]
+    },
+    {
+      "id": "cf",
+      "route": "#/cf",
+      "title": "Cash Flow",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "cashFlow"
+      ],
+      "rowDrill": "journal chips → journal drawer",
+      "exportsCsv": true
+    },
+    {
+      "id": "araging",
+      "route": "#/araging",
+      "title": "AR Aging",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "arAging"
+      ],
+      "columns": [
+        "Customer",
+        "Invoice",
+        "Date",
+        "Due",
+        "Gross",
+        "Settled",
+        "Outstanding",
+        "Bucket"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/custled"
+      ]
+    },
+    {
+      "id": "apaging",
+      "route": "#/apaging",
+      "title": "AP Aging",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "apAging"
+      ],
+      "columns": [
+        "Vendor",
+        "Bill",
+        "Date",
+        "Due",
+        "Gross",
+        "Settled",
+        "Outstanding",
+        "Bucket"
+      ],
+      "rowDrill": "sourceDoc drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/vendled"
+      ]
+    },
+    {
+      "id": "outstanding",
+      "route": "#/outstanding",
+      "title": "Outstanding & Credit",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "creditExposure"
+      ],
+      "columns": [
+        "Customer",
+        "Credit limit",
+        "Outstanding",
+        "Available",
+        "Utilization",
+        "Status"
+      ],
+      "drillTargets": [
+        "#/custled",
+        "#/araging"
+      ]
+    },
+    {
+      "id": "budget",
+      "route": "#/budget?v={version}",
+      "title": "Budget vs Actual",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "budgetVsActual"
+      ],
+      "selectors": [
+        "version: Original|Revised"
+      ],
+      "columns": [
+        "Account",
+        "Cost center",
+        "Budget",
+        "Actual",
+        "Variance",
+        "Utilization",
+        "Status"
+      ],
+      "rowDrill": "navigate #/gl?acct=",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/gl"
+      ]
+    },
+    {
+      "id": "ratios",
+      "route": "#/ratios",
+      "title": "Ratio Analysis",
+      "group": "Reports",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "ratios"
+      ],
+      "columns": [
+        "name",
+        "formula",
+        "numerator",
+        "denominator",
+        "value"
+      ],
+      "drillTargets": [
+        "#/bs",
+        "#/pnl"
+      ]
+    },
+    {
+      "id": "close",
+      "route": "#/close",
+      "title": "Period Close",
+      "group": "Control",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "reconciliationChecks",
+        "periods"
+      ],
+      "columns": [
+        "Gate",
+        "Expected",
+        "Actual",
+        "Status"
+      ],
+      "exportsCsv": true,
+      "actions": [
+        "close & lock period (accounts, all gates pass)",
+        "re-open period (accounts, non-baseline periods)"
+      ]
+    },
+    {
+      "id": "audit",
+      "route": "#/audit",
+      "title": "Audit Trail",
+      "group": "Control",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "journals (postedBy/postedAt)",
+        "sourceDocs approvals"
+      ],
+      "rowDrill": "journal / sourceDoc drawer"
+    }
+  ]
+}

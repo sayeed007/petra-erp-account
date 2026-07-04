@@ -1,0 +1,1520 @@
+{
+  "generatedAt": "2026-07-04T05:20:35.153Z",
+  "note": "Walk edges from any node: sourceDoc → journal → account → report. Party edges give subledger membership.",
+  "nodeKinds": [
+    "sourceDoc",
+    "journal",
+    "account",
+    "party",
+    "report"
+  ],
+  "nodes": [
+    {
+      "id": "OPEN-2026-05",
+      "kind": "sourceDoc",
+      "type": "opening",
+      "title": "Opening balances as at 01-May-2026",
+      "date": "2026-05-01"
+    },
+    {
+      "id": "DEM-001",
+      "kind": "sourceDoc",
+      "type": "demand",
+      "title": "Sales demand — Rahim Distributor House",
+      "date": "2026-05-01"
+    },
+    {
+      "id": "GP-001",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Gate pass — delivery of 1,000 pens",
+      "date": "2026-05-02"
+    },
+    {
+      "id": "INV-001",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Sales invoice — Rahim Distributor House",
+      "date": "2026-05-02"
+    },
+    {
+      "id": "RCPT-001",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer receipt — Rahim (partial)",
+      "date": "2026-05-05"
+    },
+    {
+      "id": "PO-001",
+      "kind": "sourceDoc",
+      "type": "po",
+      "title": "Purchase order — Paper World Supplies",
+      "date": "2026-05-04"
+    },
+    {
+      "id": "GRN-001",
+      "kind": "sourceDoc",
+      "type": "grn",
+      "title": "Goods receipt note — 2,000 pens",
+      "date": "2026-05-06"
+    },
+    {
+      "id": "BILL-001",
+      "kind": "sourceDoc",
+      "type": "bill",
+      "title": "Vendor bill — Paper World Supplies",
+      "date": "2026-05-07"
+    },
+    {
+      "id": "APPAY-001",
+      "kind": "sourceDoc",
+      "type": "ap-payment",
+      "title": "Vendor payment — Paper World Supplies (partial)",
+      "date": "2026-05-09"
+    },
+    {
+      "id": "DEM-002",
+      "kind": "sourceDoc",
+      "type": "demand",
+      "title": "Sales demand — Mishu Enterprise",
+      "date": "2026-05-09"
+    },
+    {
+      "id": "GP-002",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Gate pass — delivery of 500 cartons",
+      "date": "2026-05-10"
+    },
+    {
+      "id": "INV-002",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Sales invoice — Mishu Enterprise",
+      "date": "2026-05-10"
+    },
+    {
+      "id": "RCPT-002",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer receipt — Mishu (full settlement)",
+      "date": "2026-05-11"
+    },
+    {
+      "id": "RET-001",
+      "kind": "sourceDoc",
+      "type": "return",
+      "title": "Sales return request — 100 pens",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "CN-001",
+      "kind": "sourceDoc",
+      "type": "credit-note",
+      "title": "Credit note — Rahim Distributor House",
+      "date": "2026-05-14"
+    },
+    {
+      "id": "ADJ-001",
+      "kind": "sourceDoc",
+      "type": "adjustment",
+      "title": "Inventory adjustment — food damage write-off",
+      "date": "2026-05-15"
+    },
+    {
+      "id": "PAYRUN-2026-05",
+      "kind": "sourceDoc",
+      "type": "payroll-run",
+      "title": "Payroll run — May 2026",
+      "date": "2026-05-18"
+    },
+    {
+      "id": "SALPAY-2026-05",
+      "kind": "sourceDoc",
+      "type": "salary-payment",
+      "title": "Salary disbursement — May 2026",
+      "date": "2026-05-25"
+    },
+    {
+      "id": "BANKCHG-001",
+      "kind": "sourceDoc",
+      "type": "bank-charge",
+      "title": "Bank service charge — May 2026",
+      "date": "2026-05-31"
+    },
+    {
+      "id": "VATCLOSE-2026-05",
+      "kind": "sourceDoc",
+      "type": "vat-close",
+      "title": "VAT close — May 2026",
+      "date": "2026-05-31"
+    },
+    {
+      "id": "JE-000",
+      "kind": "journal",
+      "vno": "JV/26-27/00001",
+      "date": "2026-05-01"
+    },
+    {
+      "id": "JE-001",
+      "kind": "journal",
+      "vno": "PPT26005001",
+      "date": "2026-05-02"
+    },
+    {
+      "id": "JE-002",
+      "kind": "journal",
+      "vno": "JV/26-27/00002",
+      "date": "2026-05-02"
+    },
+    {
+      "id": "JE-003",
+      "kind": "journal",
+      "vno": "BRV/26-27/00001",
+      "date": "2026-05-05"
+    },
+    {
+      "id": "JE-004",
+      "kind": "journal",
+      "vno": "PV/26-27/00001",
+      "date": "2026-05-07"
+    },
+    {
+      "id": "JE-005",
+      "kind": "journal",
+      "vno": "BPV/26-27/00001",
+      "date": "2026-05-09"
+    },
+    {
+      "id": "JE-006",
+      "kind": "journal",
+      "vno": "PPT26005002",
+      "date": "2026-05-10"
+    },
+    {
+      "id": "JE-007",
+      "kind": "journal",
+      "vno": "JV/26-27/00003",
+      "date": "2026-05-10"
+    },
+    {
+      "id": "JE-008",
+      "kind": "journal",
+      "vno": "BRV/26-27/00002",
+      "date": "2026-05-11"
+    },
+    {
+      "id": "JE-009",
+      "kind": "journal",
+      "vno": "CN/26-27/00001",
+      "date": "2026-05-14"
+    },
+    {
+      "id": "JE-010",
+      "kind": "journal",
+      "vno": "JV/26-27/00004",
+      "date": "2026-05-14"
+    },
+    {
+      "id": "JE-011",
+      "kind": "journal",
+      "vno": "JV/26-27/00005",
+      "date": "2026-05-15"
+    },
+    {
+      "id": "JE-012",
+      "kind": "journal",
+      "vno": "PRV/26-27/00001",
+      "date": "2026-05-18"
+    },
+    {
+      "id": "JE-013",
+      "kind": "journal",
+      "vno": "BPV/26-27/00002",
+      "date": "2026-05-25"
+    },
+    {
+      "id": "JE-014",
+      "kind": "journal",
+      "vno": "BPV/26-27/00003",
+      "date": "2026-05-31"
+    },
+    {
+      "id": "JE-015",
+      "kind": "journal",
+      "vno": "JV/26-27/00006",
+      "date": "2026-05-31"
+    },
+    {
+      "id": "1010",
+      "kind": "account",
+      "name": "City Bank - Operating Account",
+      "type": "asset"
+    },
+    {
+      "id": "1020",
+      "kind": "account",
+      "name": "Cash in Hand - HO",
+      "type": "asset"
+    },
+    {
+      "id": "1100",
+      "kind": "account",
+      "name": "Accounts Receivable - Trade",
+      "type": "asset"
+    },
+    {
+      "id": "1200",
+      "kind": "account",
+      "name": "Inventory Asset - Stationery FG",
+      "type": "asset"
+    },
+    {
+      "id": "1210",
+      "kind": "account",
+      "name": "Inventory Asset - Food FG",
+      "type": "asset"
+    },
+    {
+      "id": "1410",
+      "kind": "account",
+      "name": "VAT Input Receivable",
+      "type": "asset"
+    },
+    {
+      "id": "2000",
+      "kind": "account",
+      "name": "Accounts Payable - Vendors",
+      "type": "liability"
+    },
+    {
+      "id": "2110",
+      "kind": "account",
+      "name": "VAT Output Payable",
+      "type": "liability"
+    },
+    {
+      "id": "2120",
+      "kind": "account",
+      "name": "Net VAT Payable",
+      "type": "liability"
+    },
+    {
+      "id": "2210",
+      "kind": "account",
+      "name": "Salary Payable",
+      "type": "liability"
+    },
+    {
+      "id": "2220",
+      "kind": "account",
+      "name": "Provident Fund Payable",
+      "type": "liability"
+    },
+    {
+      "id": "2230",
+      "kind": "account",
+      "name": "Income Tax Employees Payable",
+      "type": "liability"
+    },
+    {
+      "id": "2240",
+      "kind": "account",
+      "name": "Gratuity Payable",
+      "type": "liability"
+    },
+    {
+      "id": "3000",
+      "kind": "account",
+      "name": "Owner Capital / Opening Equity",
+      "type": "equity"
+    },
+    {
+      "id": "4010",
+      "kind": "account",
+      "name": "Sales Revenue - Stationery",
+      "type": "revenue"
+    },
+    {
+      "id": "4020",
+      "kind": "account",
+      "name": "Sales Revenue - Food",
+      "type": "revenue"
+    },
+    {
+      "id": "4090",
+      "kind": "account",
+      "name": "Sales Return",
+      "type": "contra"
+    },
+    {
+      "id": "5010",
+      "kind": "account",
+      "name": "COGS - Stationery",
+      "type": "expense"
+    },
+    {
+      "id": "5020",
+      "kind": "account",
+      "name": "COGS - Food",
+      "type": "expense"
+    },
+    {
+      "id": "6010",
+      "kind": "account",
+      "name": "Salary & Wages Expense",
+      "type": "expense"
+    },
+    {
+      "id": "6020",
+      "kind": "account",
+      "name": "PF Employer Expense",
+      "type": "expense"
+    },
+    {
+      "id": "6030",
+      "kind": "account",
+      "name": "Gratuity Expense",
+      "type": "expense"
+    },
+    {
+      "id": "6040",
+      "kind": "account",
+      "name": "Bank Charge Expense",
+      "type": "expense"
+    },
+    {
+      "id": "6050",
+      "kind": "account",
+      "name": "Damage Product - Food",
+      "type": "expense"
+    },
+    {
+      "id": "CUST-001",
+      "kind": "party",
+      "role": "customer",
+      "name": "Rahim Distributor House"
+    },
+    {
+      "id": "CUST-002",
+      "kind": "party",
+      "role": "customer",
+      "name": "Mishu Enterprise"
+    },
+    {
+      "id": "VEND-001",
+      "kind": "party",
+      "role": "vendor",
+      "name": "Paper World Supplies"
+    },
+    {
+      "id": "BANK-CBL-001",
+      "kind": "party",
+      "role": "bank",
+      "name": "City Bank - Operating Account"
+    },
+    {
+      "id": "CASH-HO",
+      "kind": "party",
+      "role": "bank",
+      "name": "Cash in Hand - HO"
+    },
+    {
+      "id": "EMP-001",
+      "kind": "party",
+      "role": "employee",
+      "name": "Nusrat Jahan"
+    },
+    {
+      "id": "EMP-002",
+      "kind": "party",
+      "role": "employee",
+      "name": "Arif Hossain"
+    },
+    {
+      "id": "EMP-003",
+      "kind": "party",
+      "role": "employee",
+      "name": "Salma Akter"
+    },
+    {
+      "id": "report:trialBalance",
+      "kind": "report",
+      "name": "trialBalance"
+    },
+    {
+      "id": "report:profitAndLoss",
+      "kind": "report",
+      "name": "profitAndLoss"
+    },
+    {
+      "id": "report:balanceSheet",
+      "kind": "report",
+      "name": "balanceSheet"
+    },
+    {
+      "id": "report:cashFlow",
+      "kind": "report",
+      "name": "cashFlow"
+    },
+    {
+      "id": "report:arAging",
+      "kind": "report",
+      "name": "arAging"
+    },
+    {
+      "id": "report:apAging",
+      "kind": "report",
+      "name": "apAging"
+    },
+    {
+      "id": "report:vatRegister",
+      "kind": "report",
+      "name": "vatRegister"
+    },
+    {
+      "id": "report:inventoryValuation",
+      "kind": "report",
+      "name": "inventoryValuation"
+    },
+    {
+      "id": "report:ratios",
+      "kind": "report",
+      "name": "ratios"
+    }
+  ],
+  "edges": [
+    {
+      "id": "EDGE-1",
+      "from": "OPEN-2026-05",
+      "to": "JE-000",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-2",
+      "from": "DEM-001",
+      "to": "GP-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-3",
+      "from": "DEM-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-4",
+      "from": "GP-001",
+      "to": "DEM-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-5",
+      "from": "GP-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-6",
+      "from": "GP-001",
+      "to": "JE-002",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-7",
+      "from": "INV-001",
+      "to": "DEM-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-8",
+      "from": "INV-001",
+      "to": "GP-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-9",
+      "from": "INV-001",
+      "to": "RCPT-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-10",
+      "from": "INV-001",
+      "to": "CN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-11",
+      "from": "INV-001",
+      "to": "JE-001",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-12",
+      "from": "INV-001",
+      "to": "JE-002",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-13",
+      "from": "RCPT-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-14",
+      "from": "RCPT-001",
+      "to": "JE-003",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-15",
+      "from": "PO-001",
+      "to": "GRN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-16",
+      "from": "PO-001",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-17",
+      "from": "GRN-001",
+      "to": "PO-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-18",
+      "from": "GRN-001",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-19",
+      "from": "BILL-001",
+      "to": "PO-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-20",
+      "from": "BILL-001",
+      "to": "GRN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-21",
+      "from": "BILL-001",
+      "to": "APPAY-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-22",
+      "from": "BILL-001",
+      "to": "JE-004",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-23",
+      "from": "APPAY-001",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-24",
+      "from": "APPAY-001",
+      "to": "JE-005",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-25",
+      "from": "DEM-002",
+      "to": "GP-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-26",
+      "from": "DEM-002",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-27",
+      "from": "GP-002",
+      "to": "DEM-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-28",
+      "from": "GP-002",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-29",
+      "from": "GP-002",
+      "to": "JE-007",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-30",
+      "from": "INV-002",
+      "to": "DEM-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-31",
+      "from": "INV-002",
+      "to": "GP-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-32",
+      "from": "INV-002",
+      "to": "RCPT-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-33",
+      "from": "INV-002",
+      "to": "JE-006",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-34",
+      "from": "INV-002",
+      "to": "JE-007",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-35",
+      "from": "RCPT-002",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-36",
+      "from": "RCPT-002",
+      "to": "JE-008",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-37",
+      "from": "RET-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-38",
+      "from": "RET-001",
+      "to": "CN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-39",
+      "from": "CN-001",
+      "to": "RET-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-40",
+      "from": "CN-001",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-41",
+      "from": "CN-001",
+      "to": "JE-009",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-42",
+      "from": "CN-001",
+      "to": "JE-010",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-43",
+      "from": "ADJ-001",
+      "to": "JE-011",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-44",
+      "from": "PAYRUN-2026-05",
+      "to": "SALPAY-2026-05",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-45",
+      "from": "PAYRUN-2026-05",
+      "to": "JE-012",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-46",
+      "from": "SALPAY-2026-05",
+      "to": "PAYRUN-2026-05",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-47",
+      "from": "SALPAY-2026-05",
+      "to": "JE-013",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-48",
+      "from": "BANKCHG-001",
+      "to": "JE-014",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-49",
+      "from": "VATCLOSE-2026-05",
+      "to": "INV-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-50",
+      "from": "VATCLOSE-2026-05",
+      "to": "INV-002",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-51",
+      "from": "VATCLOSE-2026-05",
+      "to": "CN-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-52",
+      "from": "VATCLOSE-2026-05",
+      "to": "BILL-001",
+      "type": "doc→doc"
+    },
+    {
+      "id": "EDGE-53",
+      "from": "VATCLOSE-2026-05",
+      "to": "JE-015",
+      "type": "doc→journal"
+    },
+    {
+      "id": "EDGE-54",
+      "from": "JE-000",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-55",
+      "from": "JE-000",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-56",
+      "from": "JE-000",
+      "to": "1020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-57",
+      "from": "JE-000",
+      "to": "CASH-HO",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-58",
+      "from": "JE-000",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-59",
+      "from": "JE-000",
+      "to": "1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-60",
+      "from": "JE-000",
+      "to": "3000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-61",
+      "from": "JE-001",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-62",
+      "from": "JE-001",
+      "to": "CUST-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-63",
+      "from": "JE-001",
+      "to": "4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-64",
+      "from": "JE-001",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-65",
+      "from": "JE-002",
+      "to": "5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-66",
+      "from": "JE-002",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-67",
+      "from": "JE-003",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-68",
+      "from": "JE-003",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-69",
+      "from": "JE-003",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-70",
+      "from": "JE-003",
+      "to": "CUST-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-71",
+      "from": "JE-004",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-72",
+      "from": "JE-004",
+      "to": "1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-73",
+      "from": "JE-004",
+      "to": "2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-74",
+      "from": "JE-004",
+      "to": "VEND-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-75",
+      "from": "JE-005",
+      "to": "2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-76",
+      "from": "JE-005",
+      "to": "VEND-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-77",
+      "from": "JE-005",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-78",
+      "from": "JE-005",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-79",
+      "from": "JE-006",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-80",
+      "from": "JE-006",
+      "to": "CUST-002",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-81",
+      "from": "JE-006",
+      "to": "4020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-82",
+      "from": "JE-006",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-83",
+      "from": "JE-007",
+      "to": "5020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-84",
+      "from": "JE-007",
+      "to": "1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-85",
+      "from": "JE-008",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-86",
+      "from": "JE-008",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-87",
+      "from": "JE-008",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-88",
+      "from": "JE-008",
+      "to": "CUST-002",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-89",
+      "from": "JE-009",
+      "to": "4090",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-90",
+      "from": "JE-009",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-91",
+      "from": "JE-009",
+      "to": "1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-92",
+      "from": "JE-009",
+      "to": "CUST-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-93",
+      "from": "JE-010",
+      "to": "1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-94",
+      "from": "JE-010",
+      "to": "5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-95",
+      "from": "JE-011",
+      "to": "6050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-96",
+      "from": "JE-011",
+      "to": "1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-97",
+      "from": "JE-012",
+      "to": "6010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-98",
+      "from": "JE-012",
+      "to": "6020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-99",
+      "from": "JE-012",
+      "to": "6030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-100",
+      "from": "JE-012",
+      "to": "2210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-101",
+      "from": "JE-012",
+      "to": "2220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-102",
+      "from": "JE-012",
+      "to": "2230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-103",
+      "from": "JE-012",
+      "to": "2240",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-104",
+      "from": "JE-013",
+      "to": "2210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-105",
+      "from": "JE-013",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-106",
+      "from": "JE-013",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-107",
+      "from": "JE-014",
+      "to": "6040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-108",
+      "from": "JE-014",
+      "to": "1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-109",
+      "from": "JE-014",
+      "to": "BANK-CBL-001",
+      "type": "journal→party"
+    },
+    {
+      "id": "EDGE-110",
+      "from": "JE-015",
+      "to": "2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-111",
+      "from": "JE-015",
+      "to": "1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-112",
+      "from": "JE-015",
+      "to": "2120",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-113",
+      "from": "1010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-114",
+      "from": "1010",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-115",
+      "from": "1010",
+      "to": "report:cashFlow",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-116",
+      "from": "1020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-117",
+      "from": "1020",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-118",
+      "from": "1020",
+      "to": "report:cashFlow",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-119",
+      "from": "1100",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-120",
+      "from": "1100",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-121",
+      "from": "1100",
+      "to": "report:arAging",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-122",
+      "from": "1200",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-123",
+      "from": "1200",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-124",
+      "from": "1200",
+      "to": "report:inventoryValuation",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-125",
+      "from": "1210",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-126",
+      "from": "1210",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-127",
+      "from": "1210",
+      "to": "report:inventoryValuation",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-128",
+      "from": "1410",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-129",
+      "from": "1410",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-130",
+      "from": "1410",
+      "to": "report:vatRegister",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-131",
+      "from": "2000",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-132",
+      "from": "2000",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-133",
+      "from": "2000",
+      "to": "report:apAging",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-134",
+      "from": "2110",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-135",
+      "from": "2110",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-136",
+      "from": "2110",
+      "to": "report:vatRegister",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-137",
+      "from": "2120",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-138",
+      "from": "2120",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-139",
+      "from": "2120",
+      "to": "report:vatRegister",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-140",
+      "from": "2210",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-141",
+      "from": "2210",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-142",
+      "from": "2220",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-143",
+      "from": "2220",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-144",
+      "from": "2230",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-145",
+      "from": "2230",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-146",
+      "from": "2240",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-147",
+      "from": "2240",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-148",
+      "from": "3000",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-149",
+      "from": "3000",
+      "to": "report:balanceSheet",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-150",
+      "from": "4010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-151",
+      "from": "4010",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-152",
+      "from": "4020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-153",
+      "from": "4020",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-154",
+      "from": "4090",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-155",
+      "from": "4090",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-156",
+      "from": "5010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-157",
+      "from": "5010",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-158",
+      "from": "5020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-159",
+      "from": "5020",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-160",
+      "from": "6010",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-161",
+      "from": "6010",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-162",
+      "from": "6020",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-163",
+      "from": "6020",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-164",
+      "from": "6030",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-165",
+      "from": "6030",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-166",
+      "from": "6040",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-167",
+      "from": "6040",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-168",
+      "from": "6050",
+      "to": "report:trialBalance",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-169",
+      "from": "6050",
+      "to": "report:profitAndLoss",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-170",
+      "from": "report:profitAndLoss",
+      "to": "report:balanceSheet",
+      "type": "report→report (current earnings roll into equity)"
+    },
+    {
+      "id": "EDGE-171",
+      "from": "report:balanceSheet",
+      "to": "report:ratios",
+      "type": "report→report"
+    },
+    {
+      "id": "EDGE-172",
+      "from": "report:profitAndLoss",
+      "to": "report:ratios",
+      "type": "report→report"
+    }
+  ]
+}
