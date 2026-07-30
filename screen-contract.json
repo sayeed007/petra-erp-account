@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T05:20:35.152Z",
+  "generatedAt": "2026-07-30T11:45:44.482Z",
   "app": "prototype/index.html",
   "router": "hash-based (#/screen?param=value)",
   "roles": {
@@ -64,6 +64,46 @@
       ]
     },
     {
+      "id": "lifecycle",
+      "route": "#/lifecycle?view={timeline|catalog}",
+      "title": "Event → Double Entry Impact",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "PetraLifecycleData.events",
+        "eventTimeline(2026-07)",
+        "postingRules",
+        "lifecycle closing reports"
+      ],
+      "selectors": [
+        "view",
+        "module",
+        "posting status",
+        "account head",
+        "event search"
+      ],
+      "columns": [
+        "Step",
+        "Event",
+        "Trigger document",
+        "Posting status",
+        "Account head",
+        "Debit",
+        "Credit",
+        "Balance before",
+        "Balance after",
+        "Financial effect"
+      ],
+      "rowDrill": "event selection; lifecycle sourceDoc/journal drawers",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/lifecycle"
+      ]
+    },
+    {
       "id": "dashboard",
       "route": "#/dashboard",
       "title": "Accounting Overview",
@@ -125,6 +165,32 @@
         "#/bs",
         "#/cf",
         "#/close"
+      ]
+    },
+    {
+      "id": "coverage",
+      "route": "#/coverage",
+      "title": "Accounting Requirement Coverage",
+      "group": "Overview",
+      "roles": [
+        "accounts",
+        "management"
+      ],
+      "dataSources": [
+        "Resources/ERP Requirement PETRA.accounting.md",
+        "static traceability matrix"
+      ],
+      "drillTargets": [
+        "#/coa",
+        "#/gl",
+        "#/budget",
+        "#/araging",
+        "#/bankrec",
+        "#/vat",
+        "#/payroll",
+        "#/tb",
+        "#/close",
+        "#/journals"
       ]
     },
     {
@@ -385,6 +451,37 @@
       "exportsCsv": true
     },
     {
+      "id": "bankrec",
+      "route": "#/bankrec?id={bankId}",
+      "title": "Bank Reconciliation",
+      "group": "Ledgers",
+      "roles": [
+        "accounts"
+      ],
+      "dataSources": [
+        "bankStatements",
+        "bankReconciliation"
+      ],
+      "selectors": [
+        "bank"
+      ],
+      "columns": [
+        "Date",
+        "Bank reference",
+        "Description",
+        "Inflow",
+        "Outflow",
+        "Book voucher",
+        "Status"
+      ],
+      "rowDrill": "matched row → journal drawer",
+      "exportsCsv": true,
+      "drillTargets": [
+        "#/bank",
+        "#/close"
+      ]
+    },
+    {
       "id": "vat",
       "route": "#/vat",
       "title": "VAT Register & Return",
@@ -594,7 +691,7 @@
     {
       "id": "budget",
       "route": "#/budget?v={version}",
-      "title": "Budget vs Actual",
+      "title": "Budget / Forecast Variance",
       "group": "Reports",
       "roles": [
         "accounts",
@@ -604,12 +701,12 @@
         "budgetVsActual"
       ],
       "selectors": [
-        "version: Original|Revised"
+        "version: Original|Revised|Forecast"
       ],
       "columns": [
         "Account",
         "Cost center",
-        "Budget",
+        "Plan",
         "Actual",
         "Variance",
         "Utilization",

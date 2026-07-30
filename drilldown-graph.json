@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-07-04T05:20:35.153Z",
-  "note": "Walk edges from any node: sourceDoc → journal → account → report. Party edges give subledger membership.",
+  "generatedAt": "2026-07-30T11:45:44.483Z",
+  "note": "Walk edges from any node: business event → sourceDoc/journal → account → report. Party edges give subledger membership.",
   "nodeKinds": [
+    "event",
     "sourceDoc",
     "journal",
     "account",
@@ -481,6 +482,1594 @@
       "id": "report:ratios",
       "kind": "report",
       "name": "ratios"
+    },
+    {
+      "id": "lifecycle:report:closing",
+      "kind": "report",
+      "name": "Lifecycle closing position",
+      "period": "2026-07"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-001",
+      "kind": "event",
+      "title": "Owner opens the business",
+      "date": "2026-07-01",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-002",
+      "kind": "event",
+      "title": "Quotation issued",
+      "date": "2026-07-01",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-003",
+      "kind": "event",
+      "title": "Purchase requisition approved",
+      "date": "2026-07-02",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-004",
+      "kind": "event",
+      "title": "Local purchase order A issued",
+      "date": "2026-07-03",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-005",
+      "kind": "event",
+      "title": "Local Item A received and inspected",
+      "date": "2026-07-04",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-006",
+      "kind": "event",
+      "title": "Local vendor bill A posted",
+      "date": "2026-07-05",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-007",
+      "kind": "event",
+      "title": "Local purchase order B issued",
+      "date": "2026-07-05",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-008",
+      "kind": "event",
+      "title": "Local Item B received and inspected",
+      "date": "2026-07-06",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-009",
+      "kind": "event",
+      "title": "Local vendor bill B posted",
+      "date": "2026-07-07",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-010",
+      "kind": "event",
+      "title": "LC A approved and opened",
+      "date": "2026-07-07",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-011",
+      "kind": "event",
+      "title": "LC A margin placed",
+      "date": "2026-07-08",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-012",
+      "kind": "event",
+      "title": "LC A bank charge posted",
+      "date": "2026-07-08",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-013",
+      "kind": "event",
+      "title": "Import A documents accepted",
+      "date": "2026-07-09",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-014",
+      "kind": "event",
+      "title": "Import A customs cleared",
+      "date": "2026-07-10",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-015",
+      "kind": "event",
+      "title": "Import A clearing bill posted",
+      "date": "2026-07-10",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-016",
+      "kind": "event",
+      "title": "Imported Item A received",
+      "date": "2026-07-11",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-017",
+      "kind": "event",
+      "title": "LC A exchange difference recognized",
+      "date": "2026-07-12",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-018",
+      "kind": "event",
+      "title": "LC A settled",
+      "date": "2026-07-12",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-019",
+      "kind": "event",
+      "title": "LC B approved and opened",
+      "date": "2026-07-13",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-020",
+      "kind": "event",
+      "title": "LC B margin placed",
+      "date": "2026-07-13",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-021",
+      "kind": "event",
+      "title": "LC B bank charge posted",
+      "date": "2026-07-13",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-022",
+      "kind": "event",
+      "title": "Import B documents accepted",
+      "date": "2026-07-14",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-023",
+      "kind": "event",
+      "title": "Import B customs cleared",
+      "date": "2026-07-14",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-024",
+      "kind": "event",
+      "title": "Import B clearing bill posted",
+      "date": "2026-07-14",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-025",
+      "kind": "event",
+      "title": "Imported Item B received",
+      "date": "2026-07-15",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-026",
+      "kind": "event",
+      "title": "LC B settled",
+      "date": "2026-07-15",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-027",
+      "kind": "event",
+      "title": "Clearing bills paid",
+      "date": "2026-07-15",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-028",
+      "kind": "event",
+      "title": "Local vendor bill A paid",
+      "date": "2026-07-15",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-029",
+      "kind": "event",
+      "title": "Local vendor bill B partly paid",
+      "date": "2026-07-16",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-030",
+      "kind": "event",
+      "title": "Five credit sales orders approved",
+      "date": "2026-07-16",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-031",
+      "kind": "event",
+      "title": "Customer A — partial shipment 1",
+      "date": "2026-07-17",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-032",
+      "kind": "event",
+      "title": "Customer A — partial shipment 2",
+      "date": "2026-07-18",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-033",
+      "kind": "event",
+      "title": "Customer B — partial shipment",
+      "date": "2026-07-19",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-034",
+      "kind": "event",
+      "title": "Customer C — partial shipment",
+      "date": "2026-07-20",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-035",
+      "kind": "event",
+      "title": "Customer D — partial shipment",
+      "date": "2026-07-21",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-036",
+      "kind": "event",
+      "title": "Customer E — partial shipment",
+      "date": "2026-07-22",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-037",
+      "kind": "event",
+      "title": "Customer A return approved",
+      "date": "2026-07-23",
+      "postingStatus": "non-posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-038",
+      "kind": "event",
+      "title": "Customer A credit note posted and stock restored",
+      "date": "2026-07-24",
+      "postingStatus": "reversal"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-039",
+      "kind": "event",
+      "title": "Customer A mixed invoice receipt",
+      "date": "2026-07-25",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-040",
+      "kind": "event",
+      "title": "Customer B partial receipt",
+      "date": "2026-07-25",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-041",
+      "kind": "event",
+      "title": "Customer C partial receipt",
+      "date": "2026-07-26",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-042",
+      "kind": "event",
+      "title": "Customer D full receipt",
+      "date": "2026-07-26",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-043",
+      "kind": "event",
+      "title": "Customer E partial receipt",
+      "date": "2026-07-27",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-044",
+      "kind": "event",
+      "title": "Payroll approved and accrued",
+      "date": "2026-07-27",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-045",
+      "kind": "event",
+      "title": "Net salary paid",
+      "date": "2026-07-28",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-046",
+      "kind": "event",
+      "title": "Petty cash funded",
+      "date": "2026-07-28",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-047",
+      "kind": "event",
+      "title": "Petty-cash expenses posted",
+      "date": "2026-07-29",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-048",
+      "kind": "event",
+      "title": "Petty-cash shortage adjusted",
+      "date": "2026-07-29",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-049",
+      "kind": "event",
+      "title": "Petty cash replenished",
+      "date": "2026-07-29",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-050",
+      "kind": "event",
+      "title": "Office equipment purchased",
+      "date": "2026-07-29",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-051",
+      "kind": "event",
+      "title": "Rent paid in advance",
+      "date": "2026-07-29",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-052",
+      "kind": "event",
+      "title": "Prepaid rent amortized",
+      "date": "2026-07-31",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-053",
+      "kind": "event",
+      "title": "Utility expense accrued",
+      "date": "2026-07-31",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-054",
+      "kind": "event",
+      "title": "Bank charge posted",
+      "date": "2026-07-31",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-055",
+      "kind": "event",
+      "title": "Bank interest credited",
+      "date": "2026-07-31",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-056",
+      "kind": "event",
+      "title": "VAT input and output netted",
+      "date": "2026-07-31",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:event:LIF-E-057",
+      "kind": "event",
+      "title": "Depreciation posted",
+      "date": "2026-07-31",
+      "postingStatus": "posting"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-CAP-001",
+      "kind": "sourceDoc",
+      "type": "capital",
+      "title": "Owner capital introduced",
+      "date": "2026-07-01",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-QUOTE-001",
+      "kind": "sourceDoc",
+      "type": "quotation",
+      "title": "Initial customer quotation",
+      "date": "2026-07-01",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PR-001",
+      "kind": "sourceDoc",
+      "type": "pr",
+      "title": "Purchase requisition — local items",
+      "date": "2026-07-02",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PO-LA",
+      "kind": "sourceDoc",
+      "type": "po",
+      "title": "Purchase order — Local Item A",
+      "date": "2026-07-03",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GRN-LA",
+      "kind": "sourceDoc",
+      "type": "grn",
+      "title": "Partial GRN — Local Item A",
+      "date": "2026-07-04",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-BILL-LA",
+      "kind": "sourceDoc",
+      "type": "bill",
+      "title": "Vendor bill — Local Item A",
+      "date": "2026-07-05",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PO-LB",
+      "kind": "sourceDoc",
+      "type": "po",
+      "title": "Purchase order — Local Item B",
+      "date": "2026-07-05",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GRN-LB",
+      "kind": "sourceDoc",
+      "type": "grn",
+      "title": "Partial GRN — Local Item B",
+      "date": "2026-07-06",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-BILL-LB",
+      "kind": "sourceDoc",
+      "type": "bill",
+      "title": "Vendor bill — Local Item B",
+      "date": "2026-07-07",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LC-A",
+      "kind": "sourceDoc",
+      "type": "lc-application",
+      "title": "LC application — Imported Item A",
+      "date": "2026-07-07",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LCM-A",
+      "kind": "sourceDoc",
+      "type": "lc-margin",
+      "title": "LC margin placed — Import A",
+      "date": "2026-07-08",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LCCHG-A",
+      "kind": "sourceDoc",
+      "type": "bank-charge",
+      "title": "LC opening charge — Import A",
+      "date": "2026-07-08",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-IMP-DOC-A",
+      "kind": "sourceDoc",
+      "type": "import-documents",
+      "title": "Shipping documents accepted — Import A",
+      "date": "2026-07-09",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-CUSTOMS-A",
+      "kind": "sourceDoc",
+      "type": "customs",
+      "title": "Customs assessment — Import A",
+      "date": "2026-07-10",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-BILL-CLR-A",
+      "kind": "sourceDoc",
+      "type": "bill",
+      "title": "Clearing bill — Import A",
+      "date": "2026-07-10",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LANDED-A",
+      "kind": "sourceDoc",
+      "type": "landed-cost",
+      "title": "Import A landed-cost GRN",
+      "date": "2026-07-11",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-FX-A",
+      "kind": "sourceDoc",
+      "type": "fx-revaluation",
+      "title": "LC payable revaluation — Import A",
+      "date": "2026-07-12",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LCSET-A",
+      "kind": "sourceDoc",
+      "type": "lc-settlement",
+      "title": "LC settlement — Import A",
+      "date": "2026-07-12",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LC-B",
+      "kind": "sourceDoc",
+      "type": "lc-application",
+      "title": "LC application — Imported Item B",
+      "date": "2026-07-13",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LCM-B",
+      "kind": "sourceDoc",
+      "type": "lc-margin",
+      "title": "LC margin placed — Import B",
+      "date": "2026-07-13",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LCCHG-B",
+      "kind": "sourceDoc",
+      "type": "bank-charge",
+      "title": "LC opening charge — Import B",
+      "date": "2026-07-13",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-IMP-DOC-B",
+      "kind": "sourceDoc",
+      "type": "import-documents",
+      "title": "Shipping documents accepted — Import B",
+      "date": "2026-07-14",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-CUSTOMS-B",
+      "kind": "sourceDoc",
+      "type": "customs",
+      "title": "Customs assessment — Import B",
+      "date": "2026-07-14",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-BILL-CLR-B",
+      "kind": "sourceDoc",
+      "type": "bill",
+      "title": "Clearing bill — Import B",
+      "date": "2026-07-14",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LANDED-B",
+      "kind": "sourceDoc",
+      "type": "landed-cost",
+      "title": "Import B landed-cost GRN",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-LCSET-B",
+      "kind": "sourceDoc",
+      "type": "lc-settlement",
+      "title": "LC settlement — Import B",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PAY-CLR",
+      "kind": "sourceDoc",
+      "type": "ap-payment",
+      "title": "Clearing-agent payment",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PAY-LA",
+      "kind": "sourceDoc",
+      "type": "ap-payment",
+      "title": "Local Supplier A payment",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PAY-LB",
+      "kind": "sourceDoc",
+      "type": "ap-payment",
+      "title": "Local Supplier B partial payment",
+      "date": "2026-07-16",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-SO-BATCH",
+      "kind": "sourceDoc",
+      "type": "sales-order",
+      "title": "Five customer sales orders approved",
+      "date": "2026-07-16",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GP-A1",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Customer A — partial shipment 1 — gate pass",
+      "date": "2026-07-17",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-INV-A1",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Customer A — partial shipment 1 — credit invoice",
+      "date": "2026-07-17",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GP-A2",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Customer A — partial shipment 2 — gate pass",
+      "date": "2026-07-18",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-INV-A2",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Customer A — partial shipment 2 — credit invoice",
+      "date": "2026-07-18",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GP-B1",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Customer B — partial shipment — gate pass",
+      "date": "2026-07-19",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-INV-B1",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Customer B — partial shipment — credit invoice",
+      "date": "2026-07-19",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GP-C1",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Customer C — partial shipment — gate pass",
+      "date": "2026-07-20",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-INV-C1",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Customer C — partial shipment — credit invoice",
+      "date": "2026-07-20",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GP-D1",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Customer D — partial shipment — gate pass",
+      "date": "2026-07-21",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-INV-D1",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Customer D — partial shipment — credit invoice",
+      "date": "2026-07-21",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-GP-E1",
+      "kind": "sourceDoc",
+      "type": "gatepass",
+      "title": "Customer E — partial shipment — gate pass",
+      "date": "2026-07-22",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-INV-E1",
+      "kind": "sourceDoc",
+      "type": "invoice",
+      "title": "Customer E — partial shipment — credit invoice",
+      "date": "2026-07-22",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RET-A",
+      "kind": "sourceDoc",
+      "type": "return",
+      "title": "Customer A return request",
+      "date": "2026-07-23",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-CN-A",
+      "kind": "sourceDoc",
+      "type": "credit-note",
+      "title": "Customer A credit note and restock",
+      "date": "2026-07-24",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RCPT-A",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer A mixed invoice receipt",
+      "date": "2026-07-25",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RCPT-B",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer B partial receipt",
+      "date": "2026-07-25",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RCPT-C",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer C partial receipt",
+      "date": "2026-07-26",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RCPT-D",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer D full receipt",
+      "date": "2026-07-26",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RCPT-E",
+      "kind": "sourceDoc",
+      "type": "receipt",
+      "title": "Customer E partial receipt",
+      "date": "2026-07-27",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PAYRUN-07",
+      "kind": "sourceDoc",
+      "type": "payroll-run",
+      "title": "July payroll approved",
+      "date": "2026-07-27",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-SALPAY-07",
+      "kind": "sourceDoc",
+      "type": "salary-payment",
+      "title": "Net salary disbursed",
+      "date": "2026-07-28",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PC-FUND",
+      "kind": "sourceDoc",
+      "type": "cash-transfer",
+      "title": "Petty-cash imprest funded",
+      "date": "2026-07-28",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PC-EXP",
+      "kind": "sourceDoc",
+      "type": "petty-expense",
+      "title": "Petty-cash expenses",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PC-SHORT",
+      "kind": "sourceDoc",
+      "type": "cash-adjustment",
+      "title": "Petty-cash shortage approved",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-PC-REPLENISH",
+      "kind": "sourceDoc",
+      "type": "cash-transfer",
+      "title": "Petty cash replenished",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-ASSET-001",
+      "kind": "sourceDoc",
+      "type": "asset-purchase",
+      "title": "Office equipment purchased",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RENT-PREPAY",
+      "kind": "sourceDoc",
+      "type": "prepayment",
+      "title": "Three-month rent prepaid",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-RENT-AMORT",
+      "kind": "sourceDoc",
+      "type": "prepayment-amortization",
+      "title": "One month rent recognized",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-UTILITY-ACCRUAL",
+      "kind": "sourceDoc",
+      "type": "expense-accrual",
+      "title": "Utility expense accrued",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-BANKCHG-07",
+      "kind": "sourceDoc",
+      "type": "bank-charge",
+      "title": "Monthly bank service charge",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-BANKINT-07",
+      "kind": "sourceDoc",
+      "type": "bank-interest",
+      "title": "Bank interest received",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-VATCLOSE-07",
+      "kind": "sourceDoc",
+      "type": "vat-close",
+      "title": "July VAT net settlement",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:sourceDoc:LIF-DEP-07",
+      "kind": "sourceDoc",
+      "type": "depreciation",
+      "title": "July depreciation posted",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-001",
+      "kind": "journal",
+      "vno": "LIF/00001",
+      "date": "2026-07-01",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-002",
+      "kind": "journal",
+      "vno": "LIF/00002",
+      "date": "2026-07-05",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-003",
+      "kind": "journal",
+      "vno": "LIF/00003",
+      "date": "2026-07-07",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-004",
+      "kind": "journal",
+      "vno": "LIF/00004",
+      "date": "2026-07-08",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-005",
+      "kind": "journal",
+      "vno": "LIF/00005",
+      "date": "2026-07-08",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-006",
+      "kind": "journal",
+      "vno": "LIF/00006",
+      "date": "2026-07-09",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-007",
+      "kind": "journal",
+      "vno": "LIF/00007",
+      "date": "2026-07-10",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-008",
+      "kind": "journal",
+      "vno": "LIF/00008",
+      "date": "2026-07-10",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-009",
+      "kind": "journal",
+      "vno": "LIF/00009",
+      "date": "2026-07-11",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-010",
+      "kind": "journal",
+      "vno": "LIF/00010",
+      "date": "2026-07-12",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-011",
+      "kind": "journal",
+      "vno": "LIF/00011",
+      "date": "2026-07-12",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-012",
+      "kind": "journal",
+      "vno": "LIF/00012",
+      "date": "2026-07-13",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-013",
+      "kind": "journal",
+      "vno": "LIF/00013",
+      "date": "2026-07-13",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-014",
+      "kind": "journal",
+      "vno": "LIF/00014",
+      "date": "2026-07-14",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-015",
+      "kind": "journal",
+      "vno": "LIF/00015",
+      "date": "2026-07-14",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-016",
+      "kind": "journal",
+      "vno": "LIF/00016",
+      "date": "2026-07-14",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-017",
+      "kind": "journal",
+      "vno": "LIF/00017",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-018",
+      "kind": "journal",
+      "vno": "LIF/00018",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-019",
+      "kind": "journal",
+      "vno": "LIF/00019",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-020",
+      "kind": "journal",
+      "vno": "LIF/00020",
+      "date": "2026-07-15",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-021",
+      "kind": "journal",
+      "vno": "LIF/00021",
+      "date": "2026-07-16",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-022",
+      "kind": "journal",
+      "vno": "LIF/00022",
+      "date": "2026-07-17",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-023",
+      "kind": "journal",
+      "vno": "LIF/00023",
+      "date": "2026-07-17",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-024",
+      "kind": "journal",
+      "vno": "LIF/00024",
+      "date": "2026-07-18",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-025",
+      "kind": "journal",
+      "vno": "LIF/00025",
+      "date": "2026-07-18",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-026",
+      "kind": "journal",
+      "vno": "LIF/00026",
+      "date": "2026-07-19",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-027",
+      "kind": "journal",
+      "vno": "LIF/00027",
+      "date": "2026-07-19",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-028",
+      "kind": "journal",
+      "vno": "LIF/00028",
+      "date": "2026-07-20",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-029",
+      "kind": "journal",
+      "vno": "LIF/00029",
+      "date": "2026-07-20",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-030",
+      "kind": "journal",
+      "vno": "LIF/00030",
+      "date": "2026-07-21",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-031",
+      "kind": "journal",
+      "vno": "LIF/00031",
+      "date": "2026-07-21",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-032",
+      "kind": "journal",
+      "vno": "LIF/00032",
+      "date": "2026-07-22",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-033",
+      "kind": "journal",
+      "vno": "LIF/00033",
+      "date": "2026-07-22",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-034",
+      "kind": "journal",
+      "vno": "LIF/00034",
+      "date": "2026-07-24",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-035",
+      "kind": "journal",
+      "vno": "LIF/00035",
+      "date": "2026-07-24",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-036",
+      "kind": "journal",
+      "vno": "LIF/00036",
+      "date": "2026-07-25",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-037",
+      "kind": "journal",
+      "vno": "LIF/00037",
+      "date": "2026-07-25",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-038",
+      "kind": "journal",
+      "vno": "LIF/00038",
+      "date": "2026-07-26",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-039",
+      "kind": "journal",
+      "vno": "LIF/00039",
+      "date": "2026-07-26",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-040",
+      "kind": "journal",
+      "vno": "LIF/00040",
+      "date": "2026-07-27",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-041",
+      "kind": "journal",
+      "vno": "LIF/00041",
+      "date": "2026-07-27",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-042",
+      "kind": "journal",
+      "vno": "LIF/00042",
+      "date": "2026-07-28",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-043",
+      "kind": "journal",
+      "vno": "LIF/00043",
+      "date": "2026-07-28",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-044",
+      "kind": "journal",
+      "vno": "LIF/00044",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-045",
+      "kind": "journal",
+      "vno": "LIF/00045",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-046",
+      "kind": "journal",
+      "vno": "LIF/00046",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-047",
+      "kind": "journal",
+      "vno": "LIF/00047",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-048",
+      "kind": "journal",
+      "vno": "LIF/00048",
+      "date": "2026-07-29",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-049",
+      "kind": "journal",
+      "vno": "LIF/00049",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-050",
+      "kind": "journal",
+      "vno": "LIF/00050",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-051",
+      "kind": "journal",
+      "vno": "LIF/00051",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-052",
+      "kind": "journal",
+      "vno": "LIF/00052",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-053",
+      "kind": "journal",
+      "vno": "LIF/00053",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:journal:LIF-JE-054",
+      "kind": "journal",
+      "vno": "LIF/00054",
+      "date": "2026-07-31",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1010",
+      "kind": "account",
+      "name": "Bank - Operating Account",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1020",
+      "kind": "account",
+      "name": "Petty Cash - Head Office",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1030",
+      "kind": "account",
+      "name": "LC Margin / Restricted Bank Deposit",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1100",
+      "kind": "account",
+      "name": "Accounts Receivable - Trade",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1200",
+      "kind": "account",
+      "name": "Inventory - Local Item A",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1210",
+      "kind": "account",
+      "name": "Inventory - Local Item B",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1220",
+      "kind": "account",
+      "name": "Inventory - Imported Item A",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1230",
+      "kind": "account",
+      "name": "Inventory - Imported Item B",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1300",
+      "kind": "account",
+      "name": "Goods in Transit - Imports",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1410",
+      "kind": "account",
+      "name": "VAT Input Receivable",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1500",
+      "kind": "account",
+      "name": "Prepaid Rent",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1600",
+      "kind": "account",
+      "name": "Office Equipment at Cost",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:1610",
+      "kind": "account",
+      "name": "Accumulated Depreciation - Office Equipment",
+      "type": "asset",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2000",
+      "kind": "account",
+      "name": "Accounts Payable - Vendors",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2050",
+      "kind": "account",
+      "name": "LC / Import Bank Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2100",
+      "kind": "account",
+      "name": "Accrued Utilities Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2110",
+      "kind": "account",
+      "name": "VAT Output Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2120",
+      "kind": "account",
+      "name": "Net VAT Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2210",
+      "kind": "account",
+      "name": "Salary Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2220",
+      "kind": "account",
+      "name": "Provident Fund Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2230",
+      "kind": "account",
+      "name": "Employee Income Tax Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:2240",
+      "kind": "account",
+      "name": "Gratuity Payable",
+      "type": "liability",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:3000",
+      "kind": "account",
+      "name": "Owner Capital",
+      "type": "equity",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:4010",
+      "kind": "account",
+      "name": "Sales Revenue",
+      "type": "revenue",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:4080",
+      "kind": "account",
+      "name": "Bank Interest Income",
+      "type": "revenue",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:4090",
+      "kind": "account",
+      "name": "Sales Return",
+      "type": "contra",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:5010",
+      "kind": "account",
+      "name": "COGS - Local Item A",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:5020",
+      "kind": "account",
+      "name": "COGS - Local Item B",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:5030",
+      "kind": "account",
+      "name": "COGS - Imported Item A",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:5040",
+      "kind": "account",
+      "name": "COGS - Imported Item B",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6010",
+      "kind": "account",
+      "name": "Salary and Wages Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6020",
+      "kind": "account",
+      "name": "PF Employer Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6030",
+      "kind": "account",
+      "name": "Gratuity Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6040",
+      "kind": "account",
+      "name": "LC Opening and Bank Charges",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6050",
+      "kind": "account",
+      "name": "Foreign Exchange Loss",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6060",
+      "kind": "account",
+      "name": "Office Supplies Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6070",
+      "kind": "account",
+      "name": "Local Conveyance Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6080",
+      "kind": "account",
+      "name": "Repairs and Maintenance Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6090",
+      "kind": "account",
+      "name": "Cash Shortage Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6100",
+      "kind": "account",
+      "name": "Depreciation Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6110",
+      "kind": "account",
+      "name": "Rent Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6120",
+      "kind": "account",
+      "name": "Utilities Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
+    },
+    {
+      "id": "lifecycle:account:6130",
+      "kind": "account",
+      "name": "Bank Service Charge Expense",
+      "type": "expense",
+      "scenario": "lifecycle"
     }
   ],
   "edges": [
@@ -1515,6 +3104,2154 @@
       "from": "report:profitAndLoss",
       "to": "report:ratios",
       "type": "report→report"
+    },
+    {
+      "id": "EDGE-173",
+      "from": "lifecycle:event:LIF-E-001",
+      "to": "lifecycle:sourceDoc:LIF-CAP-001",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-174",
+      "from": "lifecycle:event:LIF-E-001",
+      "to": "lifecycle:journal:LIF-JE-001",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-175",
+      "from": "lifecycle:event:LIF-E-002",
+      "to": "lifecycle:sourceDoc:LIF-QUOTE-001",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-176",
+      "from": "lifecycle:event:LIF-E-003",
+      "to": "lifecycle:sourceDoc:LIF-PR-001",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-177",
+      "from": "lifecycle:event:LIF-E-004",
+      "to": "lifecycle:sourceDoc:LIF-PO-LA",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-178",
+      "from": "lifecycle:event:LIF-E-005",
+      "to": "lifecycle:sourceDoc:LIF-GRN-LA",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-179",
+      "from": "lifecycle:event:LIF-E-006",
+      "to": "lifecycle:sourceDoc:LIF-BILL-LA",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-180",
+      "from": "lifecycle:event:LIF-E-006",
+      "to": "lifecycle:journal:LIF-JE-002",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-181",
+      "from": "lifecycle:event:LIF-E-007",
+      "to": "lifecycle:sourceDoc:LIF-PO-LB",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-182",
+      "from": "lifecycle:event:LIF-E-008",
+      "to": "lifecycle:sourceDoc:LIF-GRN-LB",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-183",
+      "from": "lifecycle:event:LIF-E-009",
+      "to": "lifecycle:sourceDoc:LIF-BILL-LB",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-184",
+      "from": "lifecycle:event:LIF-E-009",
+      "to": "lifecycle:journal:LIF-JE-003",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-185",
+      "from": "lifecycle:event:LIF-E-010",
+      "to": "lifecycle:sourceDoc:LIF-LC-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-186",
+      "from": "lifecycle:event:LIF-E-011",
+      "to": "lifecycle:sourceDoc:LIF-LCM-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-187",
+      "from": "lifecycle:event:LIF-E-011",
+      "to": "lifecycle:journal:LIF-JE-004",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-188",
+      "from": "lifecycle:event:LIF-E-012",
+      "to": "lifecycle:sourceDoc:LIF-LCCHG-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-189",
+      "from": "lifecycle:event:LIF-E-012",
+      "to": "lifecycle:journal:LIF-JE-005",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-190",
+      "from": "lifecycle:event:LIF-E-013",
+      "to": "lifecycle:sourceDoc:LIF-IMP-DOC-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-191",
+      "from": "lifecycle:event:LIF-E-013",
+      "to": "lifecycle:journal:LIF-JE-006",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-192",
+      "from": "lifecycle:event:LIF-E-014",
+      "to": "lifecycle:sourceDoc:LIF-CUSTOMS-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-193",
+      "from": "lifecycle:event:LIF-E-014",
+      "to": "lifecycle:journal:LIF-JE-007",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-194",
+      "from": "lifecycle:event:LIF-E-015",
+      "to": "lifecycle:sourceDoc:LIF-BILL-CLR-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-195",
+      "from": "lifecycle:event:LIF-E-015",
+      "to": "lifecycle:journal:LIF-JE-008",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-196",
+      "from": "lifecycle:event:LIF-E-016",
+      "to": "lifecycle:sourceDoc:LIF-LANDED-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-197",
+      "from": "lifecycle:event:LIF-E-016",
+      "to": "lifecycle:journal:LIF-JE-009",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-198",
+      "from": "lifecycle:event:LIF-E-017",
+      "to": "lifecycle:sourceDoc:LIF-FX-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-199",
+      "from": "lifecycle:event:LIF-E-017",
+      "to": "lifecycle:journal:LIF-JE-010",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-200",
+      "from": "lifecycle:event:LIF-E-018",
+      "to": "lifecycle:sourceDoc:LIF-LCSET-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-201",
+      "from": "lifecycle:event:LIF-E-018",
+      "to": "lifecycle:journal:LIF-JE-011",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-202",
+      "from": "lifecycle:event:LIF-E-019",
+      "to": "lifecycle:sourceDoc:LIF-LC-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-203",
+      "from": "lifecycle:event:LIF-E-020",
+      "to": "lifecycle:sourceDoc:LIF-LCM-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-204",
+      "from": "lifecycle:event:LIF-E-020",
+      "to": "lifecycle:journal:LIF-JE-012",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-205",
+      "from": "lifecycle:event:LIF-E-021",
+      "to": "lifecycle:sourceDoc:LIF-LCCHG-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-206",
+      "from": "lifecycle:event:LIF-E-021",
+      "to": "lifecycle:journal:LIF-JE-013",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-207",
+      "from": "lifecycle:event:LIF-E-022",
+      "to": "lifecycle:sourceDoc:LIF-IMP-DOC-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-208",
+      "from": "lifecycle:event:LIF-E-022",
+      "to": "lifecycle:journal:LIF-JE-014",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-209",
+      "from": "lifecycle:event:LIF-E-023",
+      "to": "lifecycle:sourceDoc:LIF-CUSTOMS-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-210",
+      "from": "lifecycle:event:LIF-E-023",
+      "to": "lifecycle:journal:LIF-JE-015",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-211",
+      "from": "lifecycle:event:LIF-E-024",
+      "to": "lifecycle:sourceDoc:LIF-BILL-CLR-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-212",
+      "from": "lifecycle:event:LIF-E-024",
+      "to": "lifecycle:journal:LIF-JE-016",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-213",
+      "from": "lifecycle:event:LIF-E-025",
+      "to": "lifecycle:sourceDoc:LIF-LANDED-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-214",
+      "from": "lifecycle:event:LIF-E-025",
+      "to": "lifecycle:journal:LIF-JE-017",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-215",
+      "from": "lifecycle:event:LIF-E-026",
+      "to": "lifecycle:sourceDoc:LIF-LCSET-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-216",
+      "from": "lifecycle:event:LIF-E-026",
+      "to": "lifecycle:journal:LIF-JE-018",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-217",
+      "from": "lifecycle:event:LIF-E-027",
+      "to": "lifecycle:sourceDoc:LIF-PAY-CLR",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-218",
+      "from": "lifecycle:event:LIF-E-027",
+      "to": "lifecycle:journal:LIF-JE-019",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-219",
+      "from": "lifecycle:event:LIF-E-028",
+      "to": "lifecycle:sourceDoc:LIF-PAY-LA",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-220",
+      "from": "lifecycle:event:LIF-E-028",
+      "to": "lifecycle:journal:LIF-JE-020",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-221",
+      "from": "lifecycle:event:LIF-E-029",
+      "to": "lifecycle:sourceDoc:LIF-PAY-LB",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-222",
+      "from": "lifecycle:event:LIF-E-029",
+      "to": "lifecycle:journal:LIF-JE-021",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-223",
+      "from": "lifecycle:event:LIF-E-030",
+      "to": "lifecycle:sourceDoc:LIF-SO-BATCH",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-224",
+      "from": "lifecycle:event:LIF-E-031",
+      "to": "lifecycle:sourceDoc:LIF-GP-A1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-225",
+      "from": "lifecycle:event:LIF-E-031",
+      "to": "lifecycle:sourceDoc:LIF-INV-A1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-226",
+      "from": "lifecycle:event:LIF-E-031",
+      "to": "lifecycle:journal:LIF-JE-022",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-227",
+      "from": "lifecycle:event:LIF-E-031",
+      "to": "lifecycle:journal:LIF-JE-023",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-228",
+      "from": "lifecycle:event:LIF-E-032",
+      "to": "lifecycle:sourceDoc:LIF-GP-A2",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-229",
+      "from": "lifecycle:event:LIF-E-032",
+      "to": "lifecycle:sourceDoc:LIF-INV-A2",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-230",
+      "from": "lifecycle:event:LIF-E-032",
+      "to": "lifecycle:journal:LIF-JE-024",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-231",
+      "from": "lifecycle:event:LIF-E-032",
+      "to": "lifecycle:journal:LIF-JE-025",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-232",
+      "from": "lifecycle:event:LIF-E-033",
+      "to": "lifecycle:sourceDoc:LIF-GP-B1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-233",
+      "from": "lifecycle:event:LIF-E-033",
+      "to": "lifecycle:sourceDoc:LIF-INV-B1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-234",
+      "from": "lifecycle:event:LIF-E-033",
+      "to": "lifecycle:journal:LIF-JE-026",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-235",
+      "from": "lifecycle:event:LIF-E-033",
+      "to": "lifecycle:journal:LIF-JE-027",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-236",
+      "from": "lifecycle:event:LIF-E-034",
+      "to": "lifecycle:sourceDoc:LIF-GP-C1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-237",
+      "from": "lifecycle:event:LIF-E-034",
+      "to": "lifecycle:sourceDoc:LIF-INV-C1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-238",
+      "from": "lifecycle:event:LIF-E-034",
+      "to": "lifecycle:journal:LIF-JE-028",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-239",
+      "from": "lifecycle:event:LIF-E-034",
+      "to": "lifecycle:journal:LIF-JE-029",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-240",
+      "from": "lifecycle:event:LIF-E-035",
+      "to": "lifecycle:sourceDoc:LIF-GP-D1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-241",
+      "from": "lifecycle:event:LIF-E-035",
+      "to": "lifecycle:sourceDoc:LIF-INV-D1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-242",
+      "from": "lifecycle:event:LIF-E-035",
+      "to": "lifecycle:journal:LIF-JE-030",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-243",
+      "from": "lifecycle:event:LIF-E-035",
+      "to": "lifecycle:journal:LIF-JE-031",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-244",
+      "from": "lifecycle:event:LIF-E-036",
+      "to": "lifecycle:sourceDoc:LIF-GP-E1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-245",
+      "from": "lifecycle:event:LIF-E-036",
+      "to": "lifecycle:sourceDoc:LIF-INV-E1",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-246",
+      "from": "lifecycle:event:LIF-E-036",
+      "to": "lifecycle:journal:LIF-JE-032",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-247",
+      "from": "lifecycle:event:LIF-E-036",
+      "to": "lifecycle:journal:LIF-JE-033",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-248",
+      "from": "lifecycle:event:LIF-E-037",
+      "to": "lifecycle:sourceDoc:LIF-RET-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-249",
+      "from": "lifecycle:event:LIF-E-038",
+      "to": "lifecycle:sourceDoc:LIF-CN-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-250",
+      "from": "lifecycle:event:LIF-E-038",
+      "to": "lifecycle:journal:LIF-JE-034",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-251",
+      "from": "lifecycle:event:LIF-E-038",
+      "to": "lifecycle:journal:LIF-JE-035",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-252",
+      "from": "lifecycle:event:LIF-E-039",
+      "to": "lifecycle:sourceDoc:LIF-RCPT-A",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-253",
+      "from": "lifecycle:event:LIF-E-039",
+      "to": "lifecycle:journal:LIF-JE-036",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-254",
+      "from": "lifecycle:event:LIF-E-040",
+      "to": "lifecycle:sourceDoc:LIF-RCPT-B",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-255",
+      "from": "lifecycle:event:LIF-E-040",
+      "to": "lifecycle:journal:LIF-JE-037",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-256",
+      "from": "lifecycle:event:LIF-E-041",
+      "to": "lifecycle:sourceDoc:LIF-RCPT-C",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-257",
+      "from": "lifecycle:event:LIF-E-041",
+      "to": "lifecycle:journal:LIF-JE-038",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-258",
+      "from": "lifecycle:event:LIF-E-042",
+      "to": "lifecycle:sourceDoc:LIF-RCPT-D",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-259",
+      "from": "lifecycle:event:LIF-E-042",
+      "to": "lifecycle:journal:LIF-JE-039",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-260",
+      "from": "lifecycle:event:LIF-E-043",
+      "to": "lifecycle:sourceDoc:LIF-RCPT-E",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-261",
+      "from": "lifecycle:event:LIF-E-043",
+      "to": "lifecycle:journal:LIF-JE-040",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-262",
+      "from": "lifecycle:event:LIF-E-044",
+      "to": "lifecycle:sourceDoc:LIF-PAYRUN-07",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-263",
+      "from": "lifecycle:event:LIF-E-044",
+      "to": "lifecycle:journal:LIF-JE-041",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-264",
+      "from": "lifecycle:event:LIF-E-045",
+      "to": "lifecycle:sourceDoc:LIF-SALPAY-07",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-265",
+      "from": "lifecycle:event:LIF-E-045",
+      "to": "lifecycle:journal:LIF-JE-042",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-266",
+      "from": "lifecycle:event:LIF-E-046",
+      "to": "lifecycle:sourceDoc:LIF-PC-FUND",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-267",
+      "from": "lifecycle:event:LIF-E-046",
+      "to": "lifecycle:journal:LIF-JE-043",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-268",
+      "from": "lifecycle:event:LIF-E-047",
+      "to": "lifecycle:sourceDoc:LIF-PC-EXP",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-269",
+      "from": "lifecycle:event:LIF-E-047",
+      "to": "lifecycle:journal:LIF-JE-044",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-270",
+      "from": "lifecycle:event:LIF-E-048",
+      "to": "lifecycle:sourceDoc:LIF-PC-SHORT",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-271",
+      "from": "lifecycle:event:LIF-E-048",
+      "to": "lifecycle:journal:LIF-JE-045",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-272",
+      "from": "lifecycle:event:LIF-E-049",
+      "to": "lifecycle:sourceDoc:LIF-PC-REPLENISH",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-273",
+      "from": "lifecycle:event:LIF-E-049",
+      "to": "lifecycle:journal:LIF-JE-046",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-274",
+      "from": "lifecycle:event:LIF-E-050",
+      "to": "lifecycle:sourceDoc:LIF-ASSET-001",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-275",
+      "from": "lifecycle:event:LIF-E-050",
+      "to": "lifecycle:journal:LIF-JE-047",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-276",
+      "from": "lifecycle:event:LIF-E-051",
+      "to": "lifecycle:sourceDoc:LIF-RENT-PREPAY",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-277",
+      "from": "lifecycle:event:LIF-E-051",
+      "to": "lifecycle:journal:LIF-JE-048",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-278",
+      "from": "lifecycle:event:LIF-E-052",
+      "to": "lifecycle:sourceDoc:LIF-RENT-AMORT",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-279",
+      "from": "lifecycle:event:LIF-E-052",
+      "to": "lifecycle:journal:LIF-JE-049",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-280",
+      "from": "lifecycle:event:LIF-E-053",
+      "to": "lifecycle:sourceDoc:LIF-UTILITY-ACCRUAL",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-281",
+      "from": "lifecycle:event:LIF-E-053",
+      "to": "lifecycle:journal:LIF-JE-050",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-282",
+      "from": "lifecycle:event:LIF-E-054",
+      "to": "lifecycle:sourceDoc:LIF-BANKCHG-07",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-283",
+      "from": "lifecycle:event:LIF-E-054",
+      "to": "lifecycle:journal:LIF-JE-051",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-284",
+      "from": "lifecycle:event:LIF-E-055",
+      "to": "lifecycle:sourceDoc:LIF-BANKINT-07",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-285",
+      "from": "lifecycle:event:LIF-E-055",
+      "to": "lifecycle:journal:LIF-JE-052",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-286",
+      "from": "lifecycle:event:LIF-E-056",
+      "to": "lifecycle:sourceDoc:LIF-VATCLOSE-07",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-287",
+      "from": "lifecycle:event:LIF-E-056",
+      "to": "lifecycle:journal:LIF-JE-053",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-288",
+      "from": "lifecycle:event:LIF-E-057",
+      "to": "lifecycle:sourceDoc:LIF-DEP-07",
+      "type": "event→sourceDoc"
+    },
+    {
+      "id": "EDGE-289",
+      "from": "lifecycle:event:LIF-E-057",
+      "to": "lifecycle:journal:LIF-JE-054",
+      "type": "event→journal"
+    },
+    {
+      "id": "EDGE-290",
+      "from": "lifecycle:sourceDoc:LIF-CAP-001",
+      "to": "lifecycle:journal:LIF-JE-001",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-291",
+      "from": "lifecycle:sourceDoc:LIF-BILL-LA",
+      "to": "lifecycle:journal:LIF-JE-002",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-292",
+      "from": "lifecycle:sourceDoc:LIF-BILL-LB",
+      "to": "lifecycle:journal:LIF-JE-003",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-293",
+      "from": "lifecycle:sourceDoc:LIF-LCM-A",
+      "to": "lifecycle:journal:LIF-JE-004",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-294",
+      "from": "lifecycle:sourceDoc:LIF-LCCHG-A",
+      "to": "lifecycle:journal:LIF-JE-005",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-295",
+      "from": "lifecycle:sourceDoc:LIF-IMP-DOC-A",
+      "to": "lifecycle:journal:LIF-JE-006",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-296",
+      "from": "lifecycle:sourceDoc:LIF-CUSTOMS-A",
+      "to": "lifecycle:journal:LIF-JE-007",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-297",
+      "from": "lifecycle:sourceDoc:LIF-BILL-CLR-A",
+      "to": "lifecycle:journal:LIF-JE-008",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-298",
+      "from": "lifecycle:sourceDoc:LIF-LANDED-A",
+      "to": "lifecycle:journal:LIF-JE-009",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-299",
+      "from": "lifecycle:sourceDoc:LIF-FX-A",
+      "to": "lifecycle:journal:LIF-JE-010",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-300",
+      "from": "lifecycle:sourceDoc:LIF-LCSET-A",
+      "to": "lifecycle:journal:LIF-JE-011",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-301",
+      "from": "lifecycle:sourceDoc:LIF-LCM-B",
+      "to": "lifecycle:journal:LIF-JE-012",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-302",
+      "from": "lifecycle:sourceDoc:LIF-LCCHG-B",
+      "to": "lifecycle:journal:LIF-JE-013",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-303",
+      "from": "lifecycle:sourceDoc:LIF-IMP-DOC-B",
+      "to": "lifecycle:journal:LIF-JE-014",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-304",
+      "from": "lifecycle:sourceDoc:LIF-CUSTOMS-B",
+      "to": "lifecycle:journal:LIF-JE-015",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-305",
+      "from": "lifecycle:sourceDoc:LIF-BILL-CLR-B",
+      "to": "lifecycle:journal:LIF-JE-016",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-306",
+      "from": "lifecycle:sourceDoc:LIF-LANDED-B",
+      "to": "lifecycle:journal:LIF-JE-017",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-307",
+      "from": "lifecycle:sourceDoc:LIF-LCSET-B",
+      "to": "lifecycle:journal:LIF-JE-018",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-308",
+      "from": "lifecycle:sourceDoc:LIF-PAY-CLR",
+      "to": "lifecycle:journal:LIF-JE-019",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-309",
+      "from": "lifecycle:sourceDoc:LIF-PAY-LA",
+      "to": "lifecycle:journal:LIF-JE-020",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-310",
+      "from": "lifecycle:sourceDoc:LIF-PAY-LB",
+      "to": "lifecycle:journal:LIF-JE-021",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-311",
+      "from": "lifecycle:sourceDoc:LIF-GP-A1",
+      "to": "lifecycle:journal:LIF-JE-023",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-312",
+      "from": "lifecycle:sourceDoc:LIF-INV-A1",
+      "to": "lifecycle:journal:LIF-JE-022",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-313",
+      "from": "lifecycle:sourceDoc:LIF-GP-A2",
+      "to": "lifecycle:journal:LIF-JE-025",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-314",
+      "from": "lifecycle:sourceDoc:LIF-INV-A2",
+      "to": "lifecycle:journal:LIF-JE-024",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-315",
+      "from": "lifecycle:sourceDoc:LIF-GP-B1",
+      "to": "lifecycle:journal:LIF-JE-027",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-316",
+      "from": "lifecycle:sourceDoc:LIF-INV-B1",
+      "to": "lifecycle:journal:LIF-JE-026",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-317",
+      "from": "lifecycle:sourceDoc:LIF-GP-C1",
+      "to": "lifecycle:journal:LIF-JE-029",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-318",
+      "from": "lifecycle:sourceDoc:LIF-INV-C1",
+      "to": "lifecycle:journal:LIF-JE-028",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-319",
+      "from": "lifecycle:sourceDoc:LIF-GP-D1",
+      "to": "lifecycle:journal:LIF-JE-031",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-320",
+      "from": "lifecycle:sourceDoc:LIF-INV-D1",
+      "to": "lifecycle:journal:LIF-JE-030",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-321",
+      "from": "lifecycle:sourceDoc:LIF-GP-E1",
+      "to": "lifecycle:journal:LIF-JE-033",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-322",
+      "from": "lifecycle:sourceDoc:LIF-INV-E1",
+      "to": "lifecycle:journal:LIF-JE-032",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-323",
+      "from": "lifecycle:sourceDoc:LIF-CN-A",
+      "to": "lifecycle:journal:LIF-JE-034",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-324",
+      "from": "lifecycle:sourceDoc:LIF-CN-A",
+      "to": "lifecycle:journal:LIF-JE-035",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-325",
+      "from": "lifecycle:sourceDoc:LIF-RCPT-A",
+      "to": "lifecycle:journal:LIF-JE-036",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-326",
+      "from": "lifecycle:sourceDoc:LIF-RCPT-B",
+      "to": "lifecycle:journal:LIF-JE-037",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-327",
+      "from": "lifecycle:sourceDoc:LIF-RCPT-C",
+      "to": "lifecycle:journal:LIF-JE-038",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-328",
+      "from": "lifecycle:sourceDoc:LIF-RCPT-D",
+      "to": "lifecycle:journal:LIF-JE-039",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-329",
+      "from": "lifecycle:sourceDoc:LIF-RCPT-E",
+      "to": "lifecycle:journal:LIF-JE-040",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-330",
+      "from": "lifecycle:sourceDoc:LIF-PAYRUN-07",
+      "to": "lifecycle:journal:LIF-JE-041",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-331",
+      "from": "lifecycle:sourceDoc:LIF-SALPAY-07",
+      "to": "lifecycle:journal:LIF-JE-042",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-332",
+      "from": "lifecycle:sourceDoc:LIF-PC-FUND",
+      "to": "lifecycle:journal:LIF-JE-043",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-333",
+      "from": "lifecycle:sourceDoc:LIF-PC-EXP",
+      "to": "lifecycle:journal:LIF-JE-044",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-334",
+      "from": "lifecycle:sourceDoc:LIF-PC-SHORT",
+      "to": "lifecycle:journal:LIF-JE-045",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-335",
+      "from": "lifecycle:sourceDoc:LIF-PC-REPLENISH",
+      "to": "lifecycle:journal:LIF-JE-046",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-336",
+      "from": "lifecycle:sourceDoc:LIF-ASSET-001",
+      "to": "lifecycle:journal:LIF-JE-047",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-337",
+      "from": "lifecycle:sourceDoc:LIF-RENT-PREPAY",
+      "to": "lifecycle:journal:LIF-JE-048",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-338",
+      "from": "lifecycle:sourceDoc:LIF-RENT-AMORT",
+      "to": "lifecycle:journal:LIF-JE-049",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-339",
+      "from": "lifecycle:sourceDoc:LIF-UTILITY-ACCRUAL",
+      "to": "lifecycle:journal:LIF-JE-050",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-340",
+      "from": "lifecycle:sourceDoc:LIF-BANKCHG-07",
+      "to": "lifecycle:journal:LIF-JE-051",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-341",
+      "from": "lifecycle:sourceDoc:LIF-BANKINT-07",
+      "to": "lifecycle:journal:LIF-JE-052",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-342",
+      "from": "lifecycle:sourceDoc:LIF-VATCLOSE-07",
+      "to": "lifecycle:journal:LIF-JE-053",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-343",
+      "from": "lifecycle:sourceDoc:LIF-DEP-07",
+      "to": "lifecycle:journal:LIF-JE-054",
+      "type": "sourceDoc→journal"
+    },
+    {
+      "id": "EDGE-344",
+      "from": "lifecycle:journal:LIF-JE-001",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-345",
+      "from": "lifecycle:journal:LIF-JE-001",
+      "to": "lifecycle:account:3000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-346",
+      "from": "lifecycle:journal:LIF-JE-002",
+      "to": "lifecycle:account:1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-347",
+      "from": "lifecycle:journal:LIF-JE-002",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-348",
+      "from": "lifecycle:journal:LIF-JE-002",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-349",
+      "from": "lifecycle:journal:LIF-JE-003",
+      "to": "lifecycle:account:1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-350",
+      "from": "lifecycle:journal:LIF-JE-003",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-351",
+      "from": "lifecycle:journal:LIF-JE-003",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-352",
+      "from": "lifecycle:journal:LIF-JE-004",
+      "to": "lifecycle:account:1030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-353",
+      "from": "lifecycle:journal:LIF-JE-004",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-354",
+      "from": "lifecycle:journal:LIF-JE-005",
+      "to": "lifecycle:account:6040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-355",
+      "from": "lifecycle:journal:LIF-JE-005",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-356",
+      "from": "lifecycle:journal:LIF-JE-006",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-357",
+      "from": "lifecycle:journal:LIF-JE-006",
+      "to": "lifecycle:account:2050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-358",
+      "from": "lifecycle:journal:LIF-JE-007",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-359",
+      "from": "lifecycle:journal:LIF-JE-007",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-360",
+      "from": "lifecycle:journal:LIF-JE-007",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-361",
+      "from": "lifecycle:journal:LIF-JE-008",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-362",
+      "from": "lifecycle:journal:LIF-JE-008",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-363",
+      "from": "lifecycle:journal:LIF-JE-008",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-364",
+      "from": "lifecycle:journal:LIF-JE-009",
+      "to": "lifecycle:account:1220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-365",
+      "from": "lifecycle:journal:LIF-JE-009",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-366",
+      "from": "lifecycle:journal:LIF-JE-010",
+      "to": "lifecycle:account:6050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-367",
+      "from": "lifecycle:journal:LIF-JE-010",
+      "to": "lifecycle:account:2050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-368",
+      "from": "lifecycle:journal:LIF-JE-011",
+      "to": "lifecycle:account:2050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-369",
+      "from": "lifecycle:journal:LIF-JE-011",
+      "to": "lifecycle:account:1030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-370",
+      "from": "lifecycle:journal:LIF-JE-011",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-371",
+      "from": "lifecycle:journal:LIF-JE-012",
+      "to": "lifecycle:account:1030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-372",
+      "from": "lifecycle:journal:LIF-JE-012",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-373",
+      "from": "lifecycle:journal:LIF-JE-013",
+      "to": "lifecycle:account:6040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-374",
+      "from": "lifecycle:journal:LIF-JE-013",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-375",
+      "from": "lifecycle:journal:LIF-JE-014",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-376",
+      "from": "lifecycle:journal:LIF-JE-014",
+      "to": "lifecycle:account:2050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-377",
+      "from": "lifecycle:journal:LIF-JE-015",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-378",
+      "from": "lifecycle:journal:LIF-JE-015",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-379",
+      "from": "lifecycle:journal:LIF-JE-015",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-380",
+      "from": "lifecycle:journal:LIF-JE-016",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-381",
+      "from": "lifecycle:journal:LIF-JE-016",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-382",
+      "from": "lifecycle:journal:LIF-JE-016",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-383",
+      "from": "lifecycle:journal:LIF-JE-017",
+      "to": "lifecycle:account:1230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-384",
+      "from": "lifecycle:journal:LIF-JE-017",
+      "to": "lifecycle:account:1300",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-385",
+      "from": "lifecycle:journal:LIF-JE-018",
+      "to": "lifecycle:account:2050",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-386",
+      "from": "lifecycle:journal:LIF-JE-018",
+      "to": "lifecycle:account:1030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-387",
+      "from": "lifecycle:journal:LIF-JE-018",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-388",
+      "from": "lifecycle:journal:LIF-JE-019",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-389",
+      "from": "lifecycle:journal:LIF-JE-019",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-390",
+      "from": "lifecycle:journal:LIF-JE-020",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-391",
+      "from": "lifecycle:journal:LIF-JE-020",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-392",
+      "from": "lifecycle:journal:LIF-JE-021",
+      "to": "lifecycle:account:2000",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-393",
+      "from": "lifecycle:journal:LIF-JE-021",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-394",
+      "from": "lifecycle:journal:LIF-JE-022",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-395",
+      "from": "lifecycle:journal:LIF-JE-022",
+      "to": "lifecycle:account:4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-396",
+      "from": "lifecycle:journal:LIF-JE-022",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-397",
+      "from": "lifecycle:journal:LIF-JE-023",
+      "to": "lifecycle:account:5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-398",
+      "from": "lifecycle:journal:LIF-JE-023",
+      "to": "lifecycle:account:5020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-399",
+      "from": "lifecycle:journal:LIF-JE-023",
+      "to": "lifecycle:account:1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-400",
+      "from": "lifecycle:journal:LIF-JE-023",
+      "to": "lifecycle:account:1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-401",
+      "from": "lifecycle:journal:LIF-JE-024",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-402",
+      "from": "lifecycle:journal:LIF-JE-024",
+      "to": "lifecycle:account:4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-403",
+      "from": "lifecycle:journal:LIF-JE-024",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-404",
+      "from": "lifecycle:journal:LIF-JE-025",
+      "to": "lifecycle:account:5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-405",
+      "from": "lifecycle:journal:LIF-JE-025",
+      "to": "lifecycle:account:5030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-406",
+      "from": "lifecycle:journal:LIF-JE-025",
+      "to": "lifecycle:account:1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-407",
+      "from": "lifecycle:journal:LIF-JE-025",
+      "to": "lifecycle:account:1220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-408",
+      "from": "lifecycle:journal:LIF-JE-026",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-409",
+      "from": "lifecycle:journal:LIF-JE-026",
+      "to": "lifecycle:account:4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-410",
+      "from": "lifecycle:journal:LIF-JE-026",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-411",
+      "from": "lifecycle:journal:LIF-JE-027",
+      "to": "lifecycle:account:5020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-412",
+      "from": "lifecycle:journal:LIF-JE-027",
+      "to": "lifecycle:account:5040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-413",
+      "from": "lifecycle:journal:LIF-JE-027",
+      "to": "lifecycle:account:1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-414",
+      "from": "lifecycle:journal:LIF-JE-027",
+      "to": "lifecycle:account:1230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-415",
+      "from": "lifecycle:journal:LIF-JE-028",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-416",
+      "from": "lifecycle:journal:LIF-JE-028",
+      "to": "lifecycle:account:4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-417",
+      "from": "lifecycle:journal:LIF-JE-028",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-418",
+      "from": "lifecycle:journal:LIF-JE-029",
+      "to": "lifecycle:account:5030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-419",
+      "from": "lifecycle:journal:LIF-JE-029",
+      "to": "lifecycle:account:5040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-420",
+      "from": "lifecycle:journal:LIF-JE-029",
+      "to": "lifecycle:account:1220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-421",
+      "from": "lifecycle:journal:LIF-JE-029",
+      "to": "lifecycle:account:1230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-422",
+      "from": "lifecycle:journal:LIF-JE-030",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-423",
+      "from": "lifecycle:journal:LIF-JE-030",
+      "to": "lifecycle:account:4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-424",
+      "from": "lifecycle:journal:LIF-JE-030",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-425",
+      "from": "lifecycle:journal:LIF-JE-031",
+      "to": "lifecycle:account:5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-426",
+      "from": "lifecycle:journal:LIF-JE-031",
+      "to": "lifecycle:account:5030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-427",
+      "from": "lifecycle:journal:LIF-JE-031",
+      "to": "lifecycle:account:1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-428",
+      "from": "lifecycle:journal:LIF-JE-031",
+      "to": "lifecycle:account:1220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-429",
+      "from": "lifecycle:journal:LIF-JE-032",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-430",
+      "from": "lifecycle:journal:LIF-JE-032",
+      "to": "lifecycle:account:4010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-431",
+      "from": "lifecycle:journal:LIF-JE-032",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-432",
+      "from": "lifecycle:journal:LIF-JE-033",
+      "to": "lifecycle:account:5020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-433",
+      "from": "lifecycle:journal:LIF-JE-033",
+      "to": "lifecycle:account:5040",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-434",
+      "from": "lifecycle:journal:LIF-JE-033",
+      "to": "lifecycle:account:1210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-435",
+      "from": "lifecycle:journal:LIF-JE-033",
+      "to": "lifecycle:account:1230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-436",
+      "from": "lifecycle:journal:LIF-JE-034",
+      "to": "lifecycle:account:4090",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-437",
+      "from": "lifecycle:journal:LIF-JE-034",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-438",
+      "from": "lifecycle:journal:LIF-JE-034",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-439",
+      "from": "lifecycle:journal:LIF-JE-035",
+      "to": "lifecycle:account:1200",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-440",
+      "from": "lifecycle:journal:LIF-JE-035",
+      "to": "lifecycle:account:5010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-441",
+      "from": "lifecycle:journal:LIF-JE-036",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-442",
+      "from": "lifecycle:journal:LIF-JE-036",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-443",
+      "from": "lifecycle:journal:LIF-JE-037",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-444",
+      "from": "lifecycle:journal:LIF-JE-037",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-445",
+      "from": "lifecycle:journal:LIF-JE-038",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-446",
+      "from": "lifecycle:journal:LIF-JE-038",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-447",
+      "from": "lifecycle:journal:LIF-JE-039",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-448",
+      "from": "lifecycle:journal:LIF-JE-039",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-449",
+      "from": "lifecycle:journal:LIF-JE-040",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-450",
+      "from": "lifecycle:journal:LIF-JE-040",
+      "to": "lifecycle:account:1100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-451",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:6010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-452",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:6020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-453",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:6030",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-454",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:2210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-455",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:2220",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-456",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:2230",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-457",
+      "from": "lifecycle:journal:LIF-JE-041",
+      "to": "lifecycle:account:2240",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-458",
+      "from": "lifecycle:journal:LIF-JE-042",
+      "to": "lifecycle:account:2210",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-459",
+      "from": "lifecycle:journal:LIF-JE-042",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-460",
+      "from": "lifecycle:journal:LIF-JE-043",
+      "to": "lifecycle:account:1020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-461",
+      "from": "lifecycle:journal:LIF-JE-043",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-462",
+      "from": "lifecycle:journal:LIF-JE-044",
+      "to": "lifecycle:account:6060",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-463",
+      "from": "lifecycle:journal:LIF-JE-044",
+      "to": "lifecycle:account:6070",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-464",
+      "from": "lifecycle:journal:LIF-JE-044",
+      "to": "lifecycle:account:6080",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-465",
+      "from": "lifecycle:journal:LIF-JE-044",
+      "to": "lifecycle:account:1020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-466",
+      "from": "lifecycle:journal:LIF-JE-045",
+      "to": "lifecycle:account:6090",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-467",
+      "from": "lifecycle:journal:LIF-JE-045",
+      "to": "lifecycle:account:1020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-468",
+      "from": "lifecycle:journal:LIF-JE-046",
+      "to": "lifecycle:account:1020",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-469",
+      "from": "lifecycle:journal:LIF-JE-046",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-470",
+      "from": "lifecycle:journal:LIF-JE-047",
+      "to": "lifecycle:account:1600",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-471",
+      "from": "lifecycle:journal:LIF-JE-047",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-472",
+      "from": "lifecycle:journal:LIF-JE-047",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-473",
+      "from": "lifecycle:journal:LIF-JE-048",
+      "to": "lifecycle:account:1500",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-474",
+      "from": "lifecycle:journal:LIF-JE-048",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-475",
+      "from": "lifecycle:journal:LIF-JE-049",
+      "to": "lifecycle:account:6110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-476",
+      "from": "lifecycle:journal:LIF-JE-049",
+      "to": "lifecycle:account:1500",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-477",
+      "from": "lifecycle:journal:LIF-JE-050",
+      "to": "lifecycle:account:6120",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-478",
+      "from": "lifecycle:journal:LIF-JE-050",
+      "to": "lifecycle:account:2100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-479",
+      "from": "lifecycle:journal:LIF-JE-051",
+      "to": "lifecycle:account:6130",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-480",
+      "from": "lifecycle:journal:LIF-JE-051",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-481",
+      "from": "lifecycle:journal:LIF-JE-052",
+      "to": "lifecycle:account:1010",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-482",
+      "from": "lifecycle:journal:LIF-JE-052",
+      "to": "lifecycle:account:4080",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-483",
+      "from": "lifecycle:journal:LIF-JE-053",
+      "to": "lifecycle:account:2110",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-484",
+      "from": "lifecycle:journal:LIF-JE-053",
+      "to": "lifecycle:account:1410",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-485",
+      "from": "lifecycle:journal:LIF-JE-053",
+      "to": "lifecycle:account:2120",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-486",
+      "from": "lifecycle:journal:LIF-JE-054",
+      "to": "lifecycle:account:6100",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-487",
+      "from": "lifecycle:journal:LIF-JE-054",
+      "to": "lifecycle:account:1610",
+      "type": "journal→account"
+    },
+    {
+      "id": "EDGE-488",
+      "from": "lifecycle:account:1010",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-489",
+      "from": "lifecycle:account:1020",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-490",
+      "from": "lifecycle:account:1030",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-491",
+      "from": "lifecycle:account:1100",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-492",
+      "from": "lifecycle:account:1200",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-493",
+      "from": "lifecycle:account:1210",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-494",
+      "from": "lifecycle:account:1220",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-495",
+      "from": "lifecycle:account:1230",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-496",
+      "from": "lifecycle:account:1300",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-497",
+      "from": "lifecycle:account:1410",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-498",
+      "from": "lifecycle:account:1500",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-499",
+      "from": "lifecycle:account:1600",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-500",
+      "from": "lifecycle:account:1610",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-501",
+      "from": "lifecycle:account:2000",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-502",
+      "from": "lifecycle:account:2050",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-503",
+      "from": "lifecycle:account:2100",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-504",
+      "from": "lifecycle:account:2110",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-505",
+      "from": "lifecycle:account:2120",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-506",
+      "from": "lifecycle:account:2210",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-507",
+      "from": "lifecycle:account:2220",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-508",
+      "from": "lifecycle:account:2230",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-509",
+      "from": "lifecycle:account:2240",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-510",
+      "from": "lifecycle:account:3000",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-511",
+      "from": "lifecycle:account:4010",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-512",
+      "from": "lifecycle:account:4080",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-513",
+      "from": "lifecycle:account:4090",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-514",
+      "from": "lifecycle:account:5010",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-515",
+      "from": "lifecycle:account:5020",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-516",
+      "from": "lifecycle:account:5030",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-517",
+      "from": "lifecycle:account:5040",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-518",
+      "from": "lifecycle:account:6010",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-519",
+      "from": "lifecycle:account:6020",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-520",
+      "from": "lifecycle:account:6030",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-521",
+      "from": "lifecycle:account:6040",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-522",
+      "from": "lifecycle:account:6050",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-523",
+      "from": "lifecycle:account:6060",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-524",
+      "from": "lifecycle:account:6070",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-525",
+      "from": "lifecycle:account:6080",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-526",
+      "from": "lifecycle:account:6090",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-527",
+      "from": "lifecycle:account:6100",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-528",
+      "from": "lifecycle:account:6110",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-529",
+      "from": "lifecycle:account:6120",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
+    },
+    {
+      "id": "EDGE-530",
+      "from": "lifecycle:account:6130",
+      "to": "lifecycle:report:closing",
+      "type": "account→report"
     }
   ]
 }

@@ -10,11 +10,14 @@ import { writeFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import './data.js';
+import './lifecycle-data.js';
 import './engine.js';
 
-const { PetraData, PetraEngine } = globalThis;
+const { PetraData, PetraLifecycleData, PetraEngine } = globalThis;
 const eng = PetraEngine.create(PetraData);
+const lifecycleEng = PetraEngine.create(PetraLifecycleData);
 const P = '2026-05';
+const LP = '2026-07';
 const here = dirname(fileURLToPath(import.meta.url));
 
 /* ================= screen contract (kept in sync with app.js by the drift check below) ================= */
@@ -25,8 +28,10 @@ const DRAWERS = {
 const BOTH = ['accounts', 'management'], ACC = ['accounts'];
 const SCREEN_CONTRACT = [
   { id: 'tour', route: '#/tour', title: 'Guided Data-Flow Tour', group: 'Overview', roles: BOTH, dataSources: ['static TOUR steps', 'sourceDocs', 'journals'], rowDrill: 'chips → sourceDoc/journal drawers', drillTargets: ['#/tb', '#/bs', '#/pnl', '#/cf', '#/custled', '#/araging', '#/vat', '#/challan', '#/inventory', '#/budget', '#/payroll', '#/bank', '#/gl', '#/close', '#/purchase', '#/vendled', '#/apaging', '#/ratios'] },
+  { id: 'lifecycle', route: '#/lifecycle?view={timeline|catalog}', title: 'Event → Double Entry Impact', group: 'Overview', roles: BOTH, dataSources: ['PetraLifecycleData.events', 'eventTimeline(2026-07)', 'postingRules', 'lifecycle closing reports'], selectors: ['view', 'module', 'posting status', 'account head', 'event search'], columns: ['Step', 'Event', 'Trigger document', 'Posting status', 'Account head', 'Debit', 'Credit', 'Balance before', 'Balance after', 'Financial effect'], rowDrill: 'event selection; lifecycle sourceDoc/journal drawers', exportsCsv: true, drillTargets: ['#/lifecycle'] },
   { id: 'dashboard', route: '#/dashboard', title: 'Accounting Overview', group: 'Overview', roles: BOTH, dataSources: ['profitAndLoss', 'balanceSheet', 'cashFlow', 'arAging', 'apAging', 'inventoryMovement', 'reconciliationChecks', 'budgetVsActual', 'creditExposure', 'journals'], rowDrill: 'recent vouchers → journal drawer', drillTargets: ['#/cf', '#/bank', '#/araging', '#/custled', '#/apaging', '#/vendled', '#/inventory', '#/pnl', '#/vat', '#/close'] },
   { id: 'flow', route: '#/flow', title: 'Source → Report Flow', group: 'Overview', roles: BOTH, dataSources: ['static flow definitions', 'sourceDocs'], rowDrill: 'steps → sourceDoc drawer or navigate', drillTargets: ['#/custled', '#/araging', '#/pnl', '#/vat', '#/vendled', '#/apaging', '#/inventory', '#/payroll', '#/tb', '#/bs', '#/cf', '#/close'] },
+  { id: 'coverage', route: '#/coverage', title: 'Accounting Requirement Coverage', group: 'Overview', roles: BOTH, dataSources: ['Resources/ERP Requirement PETRA.accounting.md', 'static traceability matrix'], drillTargets: ['#/coa', '#/gl', '#/budget', '#/araging', '#/bankrec', '#/vat', '#/payroll', '#/tb', '#/close', '#/journals'] },
   { id: 'coa', route: '#/coa', title: 'Chart of Accounts', group: 'Masters', roles: ACC, dataSources: ['accounts', 'balanceOf'], columns: ['Code', 'Account', 'Group', 'Normal', 'Balance'], rowDrill: 'navigate #/gl?acct=', exportsCsv: true, drillTargets: ['#/gl'] },
   { id: 'dims', route: '#/dims', title: 'Dimensions & VAT Config', group: 'Masters', roles: ACC, dataSources: ['costCenters', 'territories', 'vatConfig', 'banks'], drillTargets: ['#/gl'] },
   { id: 'journals', route: '#/journals', title: 'Journal Vouchers', group: 'Transactions', roles: ACC, dataSources: ['journals'], columns: ['ID', 'Date', 'Voucher No', 'Type', 'Source ref', 'Narration', 'Amount', 'Posted by'], rowDrill: 'journal drawer', exportsCsv: true, actions: ['new manual JV (advanced demo; validated + period-locked)'] },
@@ -38,6 +43,7 @@ const SCREEN_CONTRACT = [
   { id: 'custled', route: '#/custled?id={customerId}', title: 'Customer Ledger & Statement', group: 'Ledgers', roles: ACC, dataSources: ['customerLedger', 'creditExposure'], selectors: ['customer'], columns: ['Date', 'Ref', 'Voucher', 'Description', 'Charge', 'Payment/credit', 'Balance'], rowDrill: 'journal drawer', exportsCsv: true, actions: ['print statement'] },
   { id: 'vendled', route: '#/vendled?id={vendorId}', title: 'Vendor Ledger', group: 'Ledgers', roles: ACC, dataSources: ['vendorLedger'], selectors: ['vendor'], columns: ['Date', 'Ref', 'Voucher', 'Description', 'Bill', 'Payment', 'Balance'], rowDrill: 'journal drawer', exportsCsv: true },
   { id: 'bank', route: '#/bank?id={bankId}', title: 'Bank & Cash Book', group: 'Ledgers', roles: ACC, dataSources: ['bankLedger', 'balanceOf(cash accounts)'], selectors: ['bank'], columns: ['Date', 'Ref', 'Voucher', 'Description', 'Inflow', 'Outflow', 'Balance'], rowDrill: 'journal drawer', exportsCsv: true },
+  { id: 'bankrec', route: '#/bankrec?id={bankId}', title: 'Bank Reconciliation', group: 'Ledgers', roles: ACC, dataSources: ['bankStatements', 'bankReconciliation'], selectors: ['bank'], columns: ['Date', 'Bank reference', 'Description', 'Inflow', 'Outflow', 'Book voucher', 'Status'], rowDrill: 'matched row → journal drawer', exportsCsv: true, drillTargets: ['#/bank', '#/close'] },
   { id: 'vat', route: '#/vat', title: 'VAT Register & Return', group: 'VAT', roles: BOTH, dataSources: ['vatRegister', 'balanceOf(2120)', 'periodMovement(2120)'], columns: ['Date', 'Ref', 'Party', 'Type', 'Output VAT', 'Input VAT'], rowDrill: 'sourceDoc drawer', exportsCsv: true, drillTargets: ['#/challan'] },
   { id: 'challan', route: '#/challan?inv={invoiceId}', title: 'Challan 6.3 (Mushak)', group: 'VAT', roles: ACC, dataSources: ['sourceDocs: invoice', 'products', 'customers'], selectors: ['invoice'], actions: ['customize header (localStorage)', 'print / PDF'] },
   { id: 'tb', route: '#/tb', title: 'Trial Balance', group: 'Reports', roles: BOTH, dataSources: ['trialBalance'], columns: ['Code', 'Account', 'Group', 'Debit', 'Credit'], rowDrill: 'navigate #/gl?acct=', exportsCsv: true, drillTargets: ['#/gl'] },
@@ -47,7 +53,7 @@ const SCREEN_CONTRACT = [
   { id: 'araging', route: '#/araging', title: 'AR Aging', group: 'Reports', roles: BOTH, dataSources: ['arAging'], columns: ['Customer', 'Invoice', 'Date', 'Due', 'Gross', 'Settled', 'Outstanding', 'Bucket'], rowDrill: 'sourceDoc drawer', exportsCsv: true, drillTargets: ['#/custled'] },
   { id: 'apaging', route: '#/apaging', title: 'AP Aging', group: 'Reports', roles: BOTH, dataSources: ['apAging'], columns: ['Vendor', 'Bill', 'Date', 'Due', 'Gross', 'Settled', 'Outstanding', 'Bucket'], rowDrill: 'sourceDoc drawer', exportsCsv: true, drillTargets: ['#/vendled'] },
   { id: 'outstanding', route: '#/outstanding', title: 'Outstanding & Credit', group: 'Reports', roles: BOTH, dataSources: ['creditExposure'], columns: ['Customer', 'Credit limit', 'Outstanding', 'Available', 'Utilization', 'Status'], drillTargets: ['#/custled', '#/araging'] },
-  { id: 'budget', route: '#/budget?v={version}', title: 'Budget vs Actual', group: 'Reports', roles: BOTH, dataSources: ['budgetVsActual'], selectors: ['version: Original|Revised'], columns: ['Account', 'Cost center', 'Budget', 'Actual', 'Variance', 'Utilization', 'Status'], rowDrill: 'navigate #/gl?acct=', exportsCsv: true, drillTargets: ['#/gl'] },
+  { id: 'budget', route: '#/budget?v={version}', title: 'Budget / Forecast Variance', group: 'Reports', roles: BOTH, dataSources: ['budgetVsActual'], selectors: ['version: Original|Revised|Forecast'], columns: ['Account', 'Cost center', 'Plan', 'Actual', 'Variance', 'Utilization', 'Status'], rowDrill: 'navigate #/gl?acct=', exportsCsv: true, drillTargets: ['#/gl'] },
   { id: 'ratios', route: '#/ratios', title: 'Ratio Analysis', group: 'Reports', roles: BOTH, dataSources: ['ratios'], columns: ['name', 'formula', 'numerator', 'denominator', 'value'], drillTargets: ['#/bs', '#/pnl'] },
   { id: 'close', route: '#/close', title: 'Period Close', group: 'Control', roles: BOTH, dataSources: ['reconciliationChecks', 'periods'], columns: ['Gate', 'Expected', 'Actual', 'Status'], exportsCsv: true, actions: ['close & lock period (accounts, all gates pass)', 're-open period (accounts, non-baseline periods)'] },
   { id: 'audit', route: '#/audit', title: 'Audit Trail', group: 'Control', roles: ACC, dataSources: ['journals (postedBy/postedAt)', 'sourceDocs approvals'], rowDrill: 'journal / sourceDoc drawer' }
@@ -77,6 +83,17 @@ for (const j of eng.journals) {
   j.lines.forEach((l, i) => glLines.push({
     id: `${j.id}-L${i + 1}`, journalId: j.id, date: j.date, sourceDoc: j.ref || null,
     acct: l.acct, account: eng.acct(l.acct).name,
+    dr: l.dr || 0, cr: l.cr || 0,
+    party: l.party || null, costCenter: l.cc || null, territory: l.terr || null
+  }));
+}
+
+const lifecycleTimeline = lifecycleEng.eventTimeline(LP);
+const lifecycleGlLines = [];
+for (const j of lifecycleEng.journals) {
+  j.lines.forEach((l, i) => lifecycleGlLines.push({
+    id: `${j.id}-L${i + 1}`, journalId: j.id, date: j.date, sourceDoc: j.ref || null,
+    acct: l.acct, account: lifecycleEng.acct(l.acct).name,
     dr: l.dr || 0, cr: l.cr || 0,
     party: l.party || null, costCenter: l.cc || null, territory: l.terr || null
   }));
@@ -138,6 +155,30 @@ edge('report:profitAndLoss', 'report:balanceSheet', 'report→report (current ea
 edge('report:balanceSheet', 'report:ratios', 'report→report');
 edge('report:profitAndLoss', 'report:ratios', 'report→report');
 
+const lifecycleNode = (kind, id) => `lifecycle:${kind}:${id}`;
+nodes.push({ id: 'lifecycle:report:closing', kind: 'report', name: 'Lifecycle closing position', period: LP });
+for (const event of PetraLifecycleData.events) {
+  const eventId = lifecycleNode('event', event.id);
+  nodes.push({ id: eventId, kind: 'event', title: event.title, date: event.date, postingStatus: event.postingStatus });
+  for (const docId of event.docIds || []) edge(eventId, lifecycleNode('sourceDoc', docId), 'event→sourceDoc');
+  for (const journalId of event.journalIds || []) edge(eventId, lifecycleNode('journal', journalId), 'event→journal');
+}
+for (const d of PetraLifecycleData.sourceDocs) {
+  const id = lifecycleNode('sourceDoc', d.id);
+  nodes.push({ id, kind: 'sourceDoc', type: d.type, title: d.title, date: d.date, scenario: 'lifecycle' });
+  for (const journalId of d.journals || []) edge(id, lifecycleNode('journal', journalId), 'sourceDoc→journal');
+}
+for (const j of PetraLifecycleData.journals) {
+  const id = lifecycleNode('journal', j.id);
+  nodes.push({ id, kind: 'journal', vno: j.vno, date: j.date, scenario: 'lifecycle' });
+  for (const line of j.lines) edge(id, lifecycleNode('account', line.acct), 'journal→account');
+}
+for (const a of PetraLifecycleData.accounts) {
+  const id = lifecycleNode('account', a.code);
+  nodes.push({ id, kind: 'account', name: a.name, type: a.type, scenario: 'lifecycle' });
+  edge(id, 'lifecycle:report:closing', 'account→report');
+}
+
 /* ================= validation summary (both periods) ================= */
 const figures = (() => {
   const pl = eng.profitAndLoss(P), bs = eng.balanceSheet(P), cf = eng.cashFlow(P), tb = eng.trialBalance(P);
@@ -148,6 +189,33 @@ const figures = (() => {
     inventoryValue: eng.inventoryMovement(P).totalValue, netVatPayable: eng.balanceOf('2120', P)
   };
 })();
+const lifecycleClosing = (() => {
+  const pl = lifecycleEng.profitAndLoss(LP);
+  const bs = lifecycleEng.balanceSheet(LP);
+  const tb = lifecycleEng.trialBalance(LP);
+  const inv = lifecycleEng.inventoryMovement(LP);
+  return {
+    id: LP, period: LP,
+    bank: lifecycleEng.balanceOf('1010', LP),
+    pettyCash: lifecycleEng.balanceOf('1020', LP),
+    accountsReceivable: lifecycleEng.balanceOf('1100', LP),
+    accountsPayable: lifecycleEng.balanceOf('2000', LP),
+    inventory: inv.totalValue,
+    prepaidExpense: lifecycleEng.balanceOf('1500', LP),
+    fixedAssetsGross: lifecycleEng.balanceOf('1600', LP),
+    accumulatedDepreciation: lifecycleEng.balanceOf('1610', LP),
+    fixedAssetsNet: lifecycleEng.balanceOf('1600', LP) - lifecycleEng.balanceOf('1610', LP),
+    vatPayable: lifecycleEng.balanceOf('2120', LP),
+    payrollLiabilities: ['2210', '2220', '2230', '2240'].reduce((s, c) => s + lifecycleEng.balanceOf(c, LP), 0),
+    netProfit: pl.netProfit,
+    trialBalanceDebit: tb.totDr,
+    trialBalanceCredit: tb.totCr,
+    totalAssets: bs.totalAssets,
+    totalLiabilities: bs.totalLiabilities,
+    totalEquity: bs.totalEquity,
+    reconciled: lifecycleEng.reconciliationChecks(LP).allPass
+  };
+})();
 const validationSummary = {
   generatedAt: new Date().toISOString(),
   source: 'engine.reconciliationChecks — same code path as the UI Period Close screen and validate.mjs',
@@ -155,7 +223,16 @@ const validationSummary = {
     const r = eng.reconciliationChecks(p.id);
     return [p.id, { status: p.status, allPass: r.allPass, gates: r.checks }];
   })),
-  keyFigures: { period: P, ...figures }
+  keyFigures: { period: P, ...figures },
+  lifecycle: {
+    period: LP,
+    eventCount: lifecycleTimeline.length,
+    journalCount: PetraLifecycleData.journals.length,
+    postingRuleCount: PetraLifecycleData.postingRules.length,
+    allPass: lifecycleEng.reconciliationChecks(LP).allPass,
+    gates: lifecycleEng.reconciliationChecks(LP).checks,
+    closing: lifecycleClosing
+  }
 };
 
 const ratios = eng.ratios(P).map(r => ({ ...r }));
@@ -176,6 +253,7 @@ const db = {
   vendors: PetraData.vendors,
   products: PetraData.products,
   banks: PetraData.banks,
+  bankStatements: PetraData.bankStatements,
   employees: PetraData.employees,
   vatConfig: PetraData.vatConfig.map((v, i) => ({ id: 'VATCFG-' + (i + 1), ...v })),
   budgets: PetraData.budgets.map((b, i) => ({ id: 'BUD-' + (i + 1), ...b })),
@@ -185,6 +263,15 @@ const db = {
   customerLedgers,
   vendorLedgers,
   bankLedgers,
+  bankReconciliations: PetraData.banks.filter(b => b.kind === 'bank').map(b => {
+    const r = eng.bankReconciliation(b.id, P);
+    return {
+      id: `${b.id}-${P}`, bank: b.name, period: P, statement: r.statement ? r.statement.id : null,
+      bookClosing: r.bookClosing, statementClosing: r.statementClosing, difference: r.difference,
+      unmatchedBook: r.unmatchedBook.length, unmatchedStatement: r.unmatchedStatement.length,
+      pass: r.pass, rows: r.rows
+    };
+  }),
   arAging: eng.arAging(P).rows.map((r, i) => ({ id: 'AR-' + (i + 1), customer: r.customer.name, invoice: r.invoice, date: r.date, dueDate: r.dueDate, gross: r.gross, settled: r.settled, outstanding: r.outstanding, bucket: r.bucket })),
   apAging: eng.apAging(P).rows.map((r, i) => ({ id: 'AP-' + (i + 1), vendor: r.vendor.name, bill: r.bill, date: r.date, dueDate: r.dueDate, gross: r.gross, settled: r.settled, outstanding: r.outstanding, bucket: r.bucket })),
   creditExposure: eng.creditExposure(P).map(x => ({ id: x.customer.id, customer: x.customer.name, creditLimit: x.creditLimit, outstanding: x.outstanding, available: x.available, utilization: x.utilization, blocked: x.blocked })),
@@ -196,6 +283,15 @@ const db = {
   cashFlow: eng.cashFlow(P),
   ratios,
   reconciliation,
+  lifecycleEvents: lifecycleTimeline,
+  lifecyclePostingRules: PetraLifecycleData.postingRules,
+  lifecycleSourceDocs: PetraLifecycleData.sourceDocs,
+  lifecycleJournals: PetraLifecycleData.journals,
+  lifecycleGlLines,
+  lifecycleTrialBalance: lifecycleEng.trialBalance(LP),
+  lifecycleProfitAndLoss: lifecycleEng.profitAndLoss(LP),
+  lifecycleBalanceSheet: lifecycleEng.balanceSheet(LP),
+  lifecycleClosing: [lifecycleClosing],
   screenContract: SCREEN_CONTRACT,
   lineageEdges: edges
 };
@@ -212,8 +308,8 @@ write('screen-contract.json', {
 });
 write('drilldown-graph.json', {
   generatedAt: new Date().toISOString(),
-  note: 'Walk edges from any node: sourceDoc → journal → account → report. Party edges give subledger membership.',
-  nodeKinds: ['sourceDoc', 'journal', 'account', 'party', 'report'],
+  note: 'Walk edges from any node: business event → sourceDoc/journal → account → report. Party edges give subledger membership.',
+  nodeKinds: ['event', 'sourceDoc', 'journal', 'account', 'party', 'report'],
   nodes, edges
 });
 write('validation-summary.json', validationSummary);

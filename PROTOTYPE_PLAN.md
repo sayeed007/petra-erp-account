@@ -1,7 +1,7 @@
 # Petra Accounting & Finance Module — Prototype Implementation Plan
 
 Author: Claude (generated 2026-07-04)
-Requirement source: `ERP Requirement PETRA.accounting.md` (section 2.5 of the full ERP requirement)
+Requirement source: `../Resources/ERP Requirement PETRA.accounting.md` (section 2.5 of the full ERP requirement)
 Dataset source: `learning/03-one-month-dummy-data-model.md` (reconciled May 2026 month)
 
 ## Relationship to learning/PLAN.md and learning/Agent_PLAN.md
@@ -67,7 +67,7 @@ ledger(account), trialBalance(), profitAndLoss(), balanceSheet(), cashFlow(),
 customerLedger/vendorLedger/bankLedger/employeeLedger, arAging/apAging (invoice-level
 allocation), vatRegister(), inventoryMovement(), ratios() (liquidity / solvency / efficiency,
 each with formula + numerator + denominator), budgetVsActual(version),
-reconciliationChecks() (the 9 month-close gates), postJournal() (balance + period-lock +
+reconciliationChecks() (month-close gates including bank-statement matching), postJournal() (balance + period-lock +
 account-existence validation), creditExposure().
 
 ## UI surfaces (app.js)
@@ -98,3 +98,21 @@ Numbers formatted in lakh-grouping (en-IN) to match Petra's existing Tally outpu
    Rahim customer ledger → AR aging.
 3. Post a manual JV dated 2026-05-xx → blocked (period locked). Same JV dated 2026-06-xx →
    posts, appears in June GL, TB stays balanced.
+
+## Implemented extension — event-to-double-entry lifecycle
+
+The read-only `#/lifecycle` surface adds an isolated July 2026 scenario without replacing the
+reconciled May/June model:
+
+- 57 chronological business events, including explicit operational controls with no GL entry.
+- 54 balanced journals and 63 source documents covering opening capital, two local purchases,
+  two LC imports, six partial fulfilments/invoices to five customers, returns, collections,
+  vendor payments, payroll, petty cash, fixed assets, accruals, prepayments, bank activity,
+  VAT netting, and depreciation.
+- `eventTimeline(periodId)` derives every affected head's debit, credit, normal-side balance
+  before/change/after, and the financial-position snapshot after each event.
+- A 65-rule event catalog distinguishes SOW-confirmed behavior, configurable accounting policy,
+  and client clarification.
+- Locked assertions prove Bank 7,26,175; Petty Cash 20,000; AR 2,08,895; AP 35,000;
+  Inventory 1,17,000; VAT 6,270; profit 90,300; TB 16,09,770 = 16,09,770; and
+  Balance Sheet 11,47,070 = 11,47,070.

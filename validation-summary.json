@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T05:20:35.147Z",
+  "generatedAt": "2026-07-30T11:45:44.476Z",
   "source": "engine.reconciliationChecks — same code path as the UI Period Close screen and validate.mjs",
   "periods": {
     "2026-05": {
@@ -61,6 +61,14 @@
           "actual": 540800,
           "pass": true,
           "detail": ""
+        },
+        {
+          "id": "bank-reconciliation",
+          "name": "Bank books reconcile to imported statements",
+          "expected": "all bank accounts matched",
+          "actual": "all matched",
+          "pass": true,
+          "detail": "City Bank - Operating Account: Book and statement balances agree; every movement is matched."
         },
         {
           "id": "bs",
@@ -141,6 +149,14 @@
           "detail": ""
         },
         {
+          "id": "bank-reconciliation",
+          "name": "Bank books reconcile to imported statements",
+          "expected": "all bank accounts matched",
+          "actual": "all matched",
+          "pass": true,
+          "detail": "City Bank - Operating Account: No bank movement in the period; no statement matching required."
+        },
+        {
           "id": "bs",
           "name": "Balance Sheet balances (A = L + E)",
           "expected": 1065300,
@@ -173,5 +189,116 @@
     "apOutstanding": 56500,
     "inventoryValue": 501000,
     "netVatPayable": 9000
+  },
+  "lifecycle": {
+    "period": "2026-07",
+    "eventCount": 57,
+    "journalCount": 54,
+    "postingRuleCount": 65,
+    "allPass": true,
+    "gates": [
+      {
+        "id": "journal-balance",
+        "name": "Every journal balances (Dr = Cr)",
+        "expected": "no unbalanced journals",
+        "actual": "all balanced",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "tb",
+        "name": "Trial Balance balances",
+        "expected": 1609770,
+        "actual": 1609770,
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "ar",
+        "name": "AR subledger equals GL control (1100)",
+        "expected": 208895,
+        "actual": 208895,
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "ap",
+        "name": "AP subledger equals GL control (2000)",
+        "expected": 35000,
+        "actual": 35000,
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "inventory",
+        "name": "Inventory valuation equals GL inventory",
+        "expected": 117000,
+        "actual": 117000,
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "vat",
+        "name": "VAT register nets to GL Net VAT Payable (2120)",
+        "expected": 6270,
+        "actual": 6270,
+        "pass": true,
+        "detail": "after close: VAT Output 0, VAT Input 0 (both must be 0)"
+      },
+      {
+        "id": "cashflow",
+        "name": "Cash Flow closing equals bank/cash GL",
+        "expected": 746175,
+        "actual": 746175,
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "bank-reconciliation",
+        "name": "Bank books reconcile to imported statements",
+        "expected": "all bank accounts matched",
+        "actual": "all matched",
+        "pass": true,
+        "detail": "Operating Bank: Book and statement balances agree; every movement is matched."
+      },
+      {
+        "id": "bs",
+        "name": "Balance Sheet balances (A = L + E)",
+        "expected": 1147070,
+        "actual": 1147070,
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "id": "lineage",
+        "name": "Lineage integrity (docs, journals, accounts all resolve)",
+        "expected": "no broken references",
+        "actual": "all references resolve",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "closing": {
+      "id": "2026-07",
+      "period": "2026-07",
+      "bank": 726175,
+      "pettyCash": 20000,
+      "accountsReceivable": 208895,
+      "accountsPayable": 35000,
+      "inventory": 117000,
+      "prepaidExpense": 16000,
+      "fixedAssetsGross": 60000,
+      "accumulatedDepreciation": 1000,
+      "fixedAssetsNet": 59000,
+      "vatPayable": 6270,
+      "payrollLiabilities": 9500,
+      "netProfit": 90300,
+      "trialBalanceDebit": 1609770,
+      "trialBalanceCredit": 1609770,
+      "totalAssets": 1147070,
+      "totalLiabilities": 56770,
+      "totalEquity": 1090300,
+      "reconciled": true
+    }
   }
 }

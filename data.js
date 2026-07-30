@@ -78,6 +78,23 @@
     { id: 'CASH-HO', name: 'Cash in Hand - HO', account: '1020', kind: 'cash', opening: 50000 }
   ];
 
+  /* Imported bank statement used to prove reconciliation rather than assuming it.
+     Each statement line links to the journal that created the book movement. */
+  const bankStatements = [
+    {
+      id: 'BSTMT-CBL-2026-05', bank: 'BANK-CBL-001', period: '2026-05',
+      statementDate: '2026-05-31', importedAt: '2026-06-01 09:15',
+      openingBalance: 500000, closingBalance: 490800,
+      lines: [
+        { id: 'BSL-001', date: '2026-05-05', bankRef: 'CBL-TRX-0505-1842', description: 'Rahim customer deposit', inflow: 80000, outflow: 0, journal: 'JE-003' },
+        { id: 'BSL-002', date: '2026-05-09', bankRef: 'CBL-TRX-0509-0731', description: 'Paper World vendor payment', inflow: 0, outflow: 70000, journal: 'JE-005' },
+        { id: 'BSL-003', date: '2026-05-11', bankRef: 'CBL-TRX-0511-2210', description: 'Mishu customer deposit', inflow: 92000, outflow: 0, journal: 'JE-008' },
+        { id: 'BSL-004', date: '2026-05-25', bankRef: 'CBL-TRX-0525-9914', description: 'Salary batch payment', inflow: 0, outflow: 110000, journal: 'JE-013' },
+        { id: 'BSL-005', date: '2026-05-31', bankRef: 'CBL-CHG-0531', description: 'Monthly bank service charge', inflow: 0, outflow: 1200, journal: 'JE-014' }
+      ]
+    }
+  ];
+
   const employees = [
     { id: 'EMP-001', name: 'Nusrat Jahan', designation: 'Accounts Officer', costCenter: 'CC-ACC', gross: 40000, pfEmployee: 2000, tax: 1500, net: 36500, pfEmployer: 2000, gratuity: 1000 },
     { id: 'EMP-002', name: 'Arif Hossain', designation: 'Sales Executive', costCenter: 'CC-SALES-RTL', gross: 45000, pfEmployee: 2250, tax: 1500, net: 41250, pfEmployer: 2250, gratuity: 1125 },
@@ -102,9 +119,14 @@
     {
       id: 'DEM-001', type: 'demand', module: 'Sales', date: '2026-05-01',
       title: 'Sales demand — Rahim Distributor House',
-      description: 'Normal sales demand: 1,000 Petra Classic Pens. Credit invoice within limit.',
+      description: 'Normal Field Force demand: 1,000 Petra Classic Pens. Credit invoice within limit; mandatory deposit evidence attached for Accounts verification.',
       party: 'CUST-001', territory: 'TERR-DHK-NORTH',
       items: [{ product: 'PROD-STN-PEN', qty: 1000, price: 100 }],
+      depositSlip: {
+        id: 'DSLIP-001', bank: 'BANK-CBL-001', amount: 80000,
+        uploadedAt: '2026-05-01 10:02', uploadedBy: 'mso_dhk_01',
+        status: 'Verified', verifiedBy: 'accounts1', verifiedAt: '2026-05-01 15:02'
+      },
       approvals: [
         { role: 'Sales Coordinator', user: 'coordinator1', action: 'Approved', at: '2026-05-01 11:20' },
         { role: 'Accounts', user: 'accounts1', action: 'Approved (credit limit OK, VAT config OK)', at: '2026-05-01 15:05' },
@@ -169,6 +191,10 @@
         grn: { doc: 'GRN-001', qty: 2000 },
         bill: { qty: 2000, amount: 110000 }
       },
+      paymentSchedule: {
+        plannedDate: '2026-06-06', plannedAmount: 56500,
+        status: 'Scheduled', approvalStatus: 'Pending Finance approval'
+      },
       journals: ['JE-004'], links: ['PO-001', 'GRN-001', 'APPAY-001']
     },
     {
@@ -177,6 +203,10 @@
       description: 'Bank payment against BILL-001. Approved per payment schedule.',
       party: 'VEND-001', bank: 'BANK-CBL-001', amount: 70000,
       allocations: [{ doc: 'BILL-001', amount: 70000 }],
+      approvals: [
+        { role: 'Accounts Payable', user: 'ap_officer1', action: 'Payment proposed', at: '2026-05-08 14:10' },
+        { role: 'Finance Head', user: 'fin_head', action: 'Approved partial payment', at: '2026-05-09 09:20' }
+      ],
       journals: ['JE-005'], links: ['BILL-001']
     },
     {
@@ -185,6 +215,11 @@
       description: 'Normal sales demand: 500 biscuit cartons. Advance deposit slip attached.',
       party: 'CUST-002', territory: 'TERR-COMILLA',
       items: [{ product: 'PROD-FOOD-BIS', qty: 500, price: 160 }],
+      depositSlip: {
+        id: 'DSLIP-002', bank: 'BANK-CBL-001', amount: 92000,
+        uploadedAt: '2026-05-09 09:32', uploadedBy: 'mso_comilla_02',
+        status: 'Verified', verifiedBy: 'accounts1', verifiedAt: '2026-05-09 12:25'
+      },
       approvals: [
         { role: 'Sales Coordinator', user: 'coordinator1', action: 'Approved', at: '2026-05-09 10:10' },
         { role: 'Accounts', user: 'accounts1', action: 'Approved (deposit slip verified)', at: '2026-05-09 12:30' },
@@ -457,7 +492,7 @@
     }
   ];
 
-  /* ---- Budgets (Original / Revised versions), May 2026 ---- */
+  /* ---- Planning versions (Original / Revised / Forecast), May 2026 ---- */
   const budgets = [
     {
       version: 'Original', period: '2026-05',
@@ -475,6 +510,7 @@
     },
     {
       version: 'Revised', period: '2026-05',
+      basis: 'Management revision approved for the May 2026 operating plan.',
       lines: [
         { acct: '4010', amount: 105000 },
         { acct: '4020', amount: 82000 },
@@ -486,12 +522,27 @@
         { acct: '6040', amount: 1300 },
         { acct: '6050', amount: 5000 }
       ]
+    },
+    {
+      version: 'Forecast', period: '2026-05',
+      basis: 'Illustrative one-period forecast scenario. A production forecast requires historical actuals, sales trends, and inventory-turnover history; the final methodology is a client clarification.',
+      lines: [
+        { acct: '4010', amount: 110000 },
+        { acct: '4020', amount: 85000 },
+        { acct: '5010', amount: 60000 },
+        { acct: '5020', amount: 53000 },
+        { acct: '6010', cc: 'CC-HR', amount: 122000 },
+        { acct: '6020', cc: 'CC-HR', amount: 6250 },
+        { acct: '6030', cc: 'CC-HR', amount: 3150 },
+        { acct: '6040', amount: 1400 },
+        { acct: '6050', amount: 3500 }
+      ]
     }
   ];
 
   g.PetraData = {
     company, periods, accounts, costCenters, territories,
-    customers, vendors, products, banks, employees,
+    customers, vendors, products, banks, bankStatements, employees,
     vatConfig, sourceDocs, journals, budgets
   };
 })(typeof window !== 'undefined' ? window : globalThis);

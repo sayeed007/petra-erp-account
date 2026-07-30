@@ -23,6 +23,8 @@
     userJournals: lsGet(LS.journals, []),
     periodOverrides: lsGet(LS.periods, {}),   // { '2026-06': 'closed' }
     engine: null,
+    lifecycleEngine: null,
+    lifecycleSearch: '',
     drawer: null
   };
 
@@ -31,10 +33,14 @@
       state.periodOverrides[p.id] ? { ...p, status: state.periodOverrides[p.id] } : p);
     return { ...PetraData, periods };
   }
-  function rebuild() { state.engine = PetraEngine.create(effectiveData(), state.userJournals); }
+  function rebuild() {
+    state.engine = PetraEngine.create(effectiveData(), state.userJournals);
+    state.lifecycleEngine = PetraEngine.create(PetraLifecycleData);
+  }
   rebuild();
 
   const E = () => state.engine;
+  const LE = () => state.lifecycleEngine;
   const P = () => state.periodId;
 
   /* ============================== utils ============================== */
@@ -72,8 +78,8 @@
     return `<button class="btn small" data-csv="${id}">${label || 'Export CSV'}</button>`;
   }
 
-  const docLink = id => `<span class="chip-link" data-doc="${esc(id)}">${esc(id)}</span>`;
-  const jLink = id => `<span class="chip-link" data-journal="${esc(id)}">${esc(id)}</span>`;
+  const docLink = (id, context) => `<span class="chip-link" data-doc="${esc(id)}"${context ? ` data-context="${esc(context)}"` : ''}>${esc(id)}</span>`;
+  const jLink = (id, context) => `<span class="chip-link" data-journal="${esc(id)}"${context ? ` data-context="${esc(context)}"` : ''}>${esc(id)}</span>`;
   const glLink = (code, label) => `<a href="#/gl?acct=${code}">${esc(label || code)}</a>`;
   const goto = (hash, label) => `<a href="${hash}">${esc(label)}</a>`;
 
@@ -89,7 +95,7 @@
 
   /* ============================== navigation ============================== */
   const NAV = [
-    { group: 'Overview', items: [['tour', '★ Guided Data-Flow Tour'], ['dashboard', 'Dashboard'], ['flow', 'Source → Report Flow']] },
+    { group: 'Overview', items: [['tour', '★ Guided Data-Flow Tour'], ['lifecycle', 'Event → Double Entry'], ['dashboard', 'Dashboard'], ['flow', 'Source → Report Flow'], ['coverage', 'Requirement Coverage']] },
     { group: 'Masters', items: [['coa', 'Chart of Accounts'], ['dims', 'Dimensions & VAT Config']] },
     {
       group: 'Transactions', items: [
@@ -100,7 +106,7 @@
     {
       group: 'Ledgers', items: [
         ['gl', 'General Ledger'], ['custled', 'Customer Ledger'],
-        ['vendled', 'Vendor Ledger'], ['bank', 'Bank & Cash Book']]
+        ['vendled', 'Vendor Ledger'], ['bank', 'Bank & Cash Book'], ['bankrec', 'Bank Reconciliation']]
     },
     { group: 'VAT', items: [['vat', 'VAT Register & Return'], ['challan', 'Challan 6.3 (Mushak)']] },
     {
@@ -111,7 +117,7 @@
     },
     { group: 'Control', items: [['close', 'Period Close'], ['audit', 'Audit Trail']] }
   ];
-  const MGMT_SCREENS = new Set(['tour', 'dashboard', 'flow', 'tb', 'pnl', 'bs', 'cf', 'araging', 'apaging',
+  const MGMT_SCREENS = new Set(['tour', 'lifecycle', 'dashboard', 'flow', 'coverage', 'tb', 'pnl', 'bs', 'cf', 'araging', 'apaging',
     'outstanding', 'budget', 'ratios', 'vat', 'close']);
 
   function renderNav(active) {
@@ -126,6 +132,13 @@
     }).join('');
   }
 
+  function setNavOpen(open) {
+    document.body.classList[open ? 'add' : 'remove']('nav-open');
+    const toggle = document.getElementById('nav-toggle');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+
   function parseHash() {
     const h = location.hash.replace(/^#\/?/, '') || 'dashboard';
     const [path, qs] = h.split('?');
@@ -136,6 +149,14 @@
       params[decodeURIComponent(k)] = decodeURIComponent(v || '');
     });
     return { screen: path, params };
+  }
+
+  function setLifecycleParams(changes) {
+    const current = parseHash().params;
+    const next = { view: current.view || 'timeline', ...current, ...changes };
+    const query = Object.entries(next).filter(([, value]) => value !== '' && value !== undefined)
+      .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
+    location.hash = '#/lifecycle' + (query ? '?' + query : '');
   }
 
   function render() {
@@ -443,6 +464,195 @@
         <div class="flow-effect">${f.effect}</div></div>`).join('');
   };
 
+  /* ---------- Event → Double Entry lifecycle ---------- */
+  SCREENS.lifecycle = (params) => {
+    const periodId = '2026-07';
+    const timeline = LE().eventTimeline(periodId);
+    const view = params.view === 'catalog' ? 'catalog' : 'timeline';
+    const tabBar = `<div class="lifecycle-tabs" role="navigation" aria-label="Lifecycle views">
+      <a class="btn ${view === 'timeline' ? 'primary' : ''}" href="#/lifecycle?view=timeline">Scenario timeline</a>
+      <a class="btn ${view === 'catalog' ? 'primary' : ''}" href="#/lifecycle?view=catalog">Posting-rule catalog</a>
+    </div>`;
+    const intro = pageHead('Event → Double Entry Impact',
+      'Start with the business event. Follow its source document into debit/credit heads, then see each balance and the financial position change.') +
+      `<div class="card lifecycle-principle">
+        <div class="lifecycle-flow" aria-label="Business event to financial statements">
+          <span>Business event</span><b>→</b><span>Source document</span><b>→</b><span>Posting trigger</span><b>→</b>
+          <span>Debit + credit heads</span><b>→</b><span>Balances after event</span><b>→</b><span>TB · P&amp;L · BS · Cash</span>
+        </div>
+        <p class="note"><b>Separate illustrative July 2026 scenario.</b> The reconciled May/June dataset is unchanged.
+          VAT, LC, exchange-rate and landed-cost choices are labelled demo assumptions pending PETRA policy confirmation.</p>
+      </div>${tabBar}`;
+
+    if (view === 'catalog') {
+      csvSets['lifecycle-catalog'] = [['Category', 'Business event', 'Posting trigger', 'Debit heads', 'Credit heads', 'Control', 'Policy status']];
+      const rows = PetraLifecycleData.postingRules.map(r => {
+        csvSets['lifecycle-catalog'].push([r.category, r.event, r.trigger, r.debitHeads, r.creditHeads, r.control, r.policy]);
+        const cls = r.policy === 'SOW-confirmed' ? 'green' : r.policy === 'Configurable accounting policy' ? 'amber' : 'red';
+        return `<tr><td>${esc(r.category)}</td><td><b>${esc(r.event)}</b></td><td>${esc(r.trigger)}</td>
+          <td class="lifecycle-dr">${esc(r.debitHeads)}</td><td class="lifecycle-cr">${esc(r.creditHeads)}</td>
+          <td>${esc(r.control)}</td><td><span class="badge ${cls}">${esc(r.policy)}</span></td></tr>`;
+      }).join('');
+      return intro + tblSection(`Complete event catalog (${PetraLifecycleData.postingRules.length} rules)`,
+        'Rules not exercised in the numeric scenario remain visible; unresolved PETRA policy is never silently invented.',
+        `<table class="tbl lifecycle-catalog"><tr><th>Category</th><th>Business event</th><th>Posting trigger</th>
+          <th>Debit heads</th><th>Credit heads</th><th>Required control</th><th>Policy status</th></tr>${rows}</table>`,
+        'lifecycle-catalog');
+    }
+
+    const modules = [...new Set(timeline.map(e => e.module))].sort();
+    const statuses = [['', 'All posting states'], ['posting', 'Posting'], ['non-posting', 'Operational control'], ['reversal', 'Reversal']];
+    const accountOptions = PetraLifecycleData.accounts.filter(a => timeline.some(e => e.lines.some(l => l.acct === a.code)));
+    const moduleFilter = params.module || '';
+    const statusFilter = params.status || '';
+    const accountFilter = params.acct || '';
+    const search = (state.lifecycleSearch || '').trim().toLowerCase();
+    const filtered = timeline.filter(e => {
+      if (moduleFilter && e.module !== moduleFilter) return false;
+      if (statusFilter && e.postingStatus !== statusFilter) return false;
+      if (accountFilter && !e.lines.some(l => l.acct === accountFilter)) return false;
+      if (!search) return true;
+      return [e.title, e.module, e.effect, e.control, ...(e.docIds || []), ...e.lines.map(l => `${l.acct} ${l.account}`)]
+        .join(' ').toLowerCase().includes(search);
+    });
+    const selected = timeline.find(e => e.id === params.event) || filtered[0] || timeline[0];
+    const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`;
+    const selectedDocs = selected.documents.map(d => docLink(d.id, 'lifecycle')).join(' ');
+    const selectedJournals = selected.journals.map(j => jLink(j.id, 'lifecycle')).join(' ');
+    const selectedImpact = selected.lines.length
+      ? selected.lines.map(l => `<span class="impact-strip-item"><b>${esc(l.account)}</b>
+          ${fmt(l.balanceBefore)} <span class="${l.change < 0 ? 'neg-num' : ''}">→ ${signed(l.change)} →</span> ${fmt(l.balanceAfter)}</span>`).join('')
+      : `<span class="impact-strip-item"><b>Operational control — no GL entry</b> Head balances remain unchanged.</span>`;
+    const snap = selected.snapshotAfter;
+
+    csvSets.lifecycle = [['Step', 'Date', 'Module', 'Event', 'Trigger documents', 'Posting status', 'Account code', 'Account head', 'Debit', 'Credit', 'Balance before', 'Balance after', 'Financial effect']];
+    const eventRows = filtered.map(e => {
+      const docs = e.documents.map(d => docLink(d.id, 'lifecycle')).join(' ');
+      if (!e.lines.length) {
+        csvSets.lifecycle.push([e.step, e.date, e.module, e.title, e.docIds.join(' | '), e.postingStatus, '', 'No GL entry', 0, 0, '', '', e.effect]);
+        return `<tr class="lifecycle-event ${e.id === selected.id ? 'selected' : ''}" data-event-select="${e.id}">
+          <td class="text-center"><b>${e.step}</b></td>
+          <td><button class="event-title-btn" type="button" data-event-select="${e.id}">${esc(e.title)}</button>
+            <div class="sub">${e.date} · ${esc(e.module)}</div></td>
+          <td>${docs}</td><td><span class="badge gray">Operational control</span></td>
+          <td colspan="5"><b>No GL entry</b><div class="sub">${esc(e.control || e.effect)}</div></td>
+          <td>${esc(e.effect)}</td></tr>`;
+      }
+      e.lines.forEach(l => csvSets.lifecycle.push([
+        e.step, e.date, e.module, e.title, e.docIds.join(' | '), e.postingStatus,
+        l.acct, l.account, l.dr, l.cr, l.balanceBefore, l.balanceAfter, `${l.statement}; ${e.effect}`
+      ]));
+      const span = e.lines.length + 1;
+      const lineRows = e.lines.map((l, index) => `<tr class="lifecycle-event ${e.id === selected.id ? 'selected' : ''}" data-event-select="${e.id}">
+        ${index === 0 ? `<td rowspan="${span}" class="text-center lifecycle-step"><b>${e.step}</b></td>
+          <td rowspan="${span}"><button class="event-title-btn" type="button" data-event-select="${e.id}">${esc(e.title)}</button>
+            <div class="sub">${e.date} · ${esc(e.module)}</div>
+            <div class="sub">${esc(e.effect)}</div></td>
+          <td rowspan="${span}">${docs}<div class="sub">${e.journals.map(j => jLink(j.id, 'lifecycle')).join(' ')}</div></td>
+          <td rowspan="${span}"><span class="badge ${e.postingStatus === 'reversal' ? 'amber' : 'green'}">${esc(e.postingStatus)}</span></td>` : ''}
+        <td><b>${l.acct}</b> — ${esc(l.account)}<div class="sub">${esc(l.accountType)}</div></td>
+        ${num(l.dr, 'lifecycle-dr')}${num(l.cr, 'lifecycle-cr')}${num(l.balanceBefore)}${num(l.balanceAfter)}
+        <td>${esc(l.statement)}<div class="sub">${signed(l.change)} normal-side balance</div></td></tr>`).join('');
+      const control = `<tr class="lifecycle-control ${e.id === selected.id ? 'selected' : ''}" data-event-select="${e.id}">
+        <td><b>Debit = Credit</b></td>${num(e.totalDr)}${num(e.totalCr)}
+        <td colspan="2"><span class="badge ${e.balanced ? 'green' : 'red'}">${e.balanced ? 'BALANCED' : 'OUT OF BALANCE'}</span></td>
+        <td>${e.postingStatus === 'reversal' ? 'Approved reversal' : 'System-generated posting'}</td></tr>`;
+      return lineRows + control;
+    }).join('');
+
+    const filters = `<div class="card"><div class="form-row lifecycle-filters">
+      <label>Search event or head <input id="lifecycle-search" value="${esc(state.lifecycleSearch)}" placeholder="Example: vendor payment"></label>
+      <label>Module <select id="lifecycle-module"><option value="">All modules</option>${modules.map(m =>
+        `<option value="${esc(m)}"${m === moduleFilter ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+      <label>Posting status <select id="lifecycle-status">${statuses.map(([v, label]) =>
+        `<option value="${v}"${v === statusFilter ? ' selected' : ''}>${label}</option>`).join('')}</select></label>
+      <label>Account head <select id="lifecycle-account"><option value="">All heads</option>${accountOptions.map(a =>
+        `<option value="${a.code}"${a.code === accountFilter ? ' selected' : ''}>${a.code} — ${esc(a.name)}</option>`).join('')}</select></label>
+      <span class="note">${filtered.length} of ${timeline.length} events</span>
+    </div></div>`;
+
+    const selectedPanel = `<div class="card lifecycle-selected">
+      <div class="tbl-toolbar"><div class="left"><b>Selected event ${selected.step}: ${esc(selected.title)}</b>
+        <span class="badge ${selected.postingStatus === 'non-posting' ? 'gray' : selected.postingStatus === 'reversal' ? 'amber' : 'green'}">${esc(selected.postingStatus)}</span></div>
+        <div class="right">${selectedDocs} ${selectedJournals}</div></div>
+      <div class="impact-strip">${selectedImpact}</div>
+      <div class="lifecycle-snapshot">
+        <span>Cash <b>${fmt(snap.cash)}</b></span><span>AR <b>${fmt(snap.ar)}</b></span>
+        <span>AP <b>${fmt(snap.ap)}</b></span><span>Inventory <b>${fmt(snap.inventory)}</b></span>
+        <span>Profit to date <b>${fmt(snap.profit)}</b></span>
+      </div>
+    </div>`;
+
+    const tb = LE().trialBalance(periodId), pl = LE().profitAndLoss(periodId), bs = LE().balanceSheet(periodId);
+    const inv = LE().inventoryMovement(periodId), recon = LE().reconciliationChecks(periodId);
+    const payrollLiabilities = ['2210', '2220', '2230', '2240'].reduce((s, c) => s + LE().balanceOf(c, periodId), 0);
+    const closing = `<h2 class="section-title">Final reconciled situation</h2>
+      <div class="grid cols-4">
+        <div class="card kpi"><div class="kpi-label">Bank / petty cash</div><div class="kpi-value">${fmt(LE().balanceOf('1010', periodId))} / ${fmt(LE().balanceOf('1020', periodId))}</div></div>
+        <div class="card kpi"><div class="kpi-label">AR / AP</div><div class="kpi-value">${fmt(LE().balanceOf('1100', periodId))} / ${fmt(LE().balanceOf('2000', periodId))}</div></div>
+        <div class="card kpi"><div class="kpi-label">Inventory</div><div class="kpi-value">${fmt(inv.totalValue)}</div><div class="kpi-note">GL ${fmt(inv.glValue)} · ${inv.reconciled ? 'reconciled' : 'difference'}</div></div>
+        <div class="card kpi pos"><div class="kpi-label">Net profit</div><div class="kpi-value">${fmt(pl.netProfit)}</div></div>
+        <div class="card kpi"><div class="kpi-label">Prepaid expense</div><div class="kpi-value">${fmt(LE().balanceOf('1500', periodId))}</div></div>
+        <div class="card kpi"><div class="kpi-label">Fixed assets net</div><div class="kpi-value">${fmt(LE().balanceOf('1600', periodId) - LE().balanceOf('1610', periodId))}</div></div>
+        <div class="card kpi"><div class="kpi-label">VAT payable</div><div class="kpi-value">${fmt(LE().balanceOf('2120', periodId))}</div></div>
+        <div class="card kpi"><div class="kpi-label">Payroll liabilities</div><div class="kpi-value">${fmt(payrollLiabilities)}</div></div>
+      </div>
+      <div class="grid cols-2">
+        ${tblSection('Closing Trial Balance', `Dr ${fmt(tb.totDr)} = Cr ${fmt(tb.totCr)}`,
+          `<table class="tbl"><tr><th>Head</th><th class="num">Debit</th><th class="num">Credit</th></tr>${tb.rows.map(r =>
+            `<tr><td>${r.code} — ${esc(r.name)}</td>${num(r.drBal)}${num(r.crBal)}</tr>`).join('')}
+            <tr class="total"><td>Total</td>${num(tb.totDr)}${num(tb.totCr)}</tr></table>`)}
+        ${tblSection('Closing statements', 'all figures derived from lifecycle journals',
+          `<table class="tbl"><tr><th>Measure</th><th class="num">Amount</th></tr>
+            <tr><td>Net sales</td>${num(pl.netSales)}</tr><tr><td>Cost of goods sold</td>${num(pl.totalCogs)}</tr>
+            <tr><td>Other income</td>${num(pl.totalOtherIncome)}</tr><tr><td>Operating expenses</td>${num(pl.totalOpex)}</tr>
+            <tr class="total"><td>Net profit</td>${num(pl.netProfit)}</tr>
+            <tr><td>Total assets</td>${num(bs.totalAssets)}</tr><tr><td>Total liabilities</td>${num(bs.totalLiabilities)}</tr>
+            <tr class="total"><td>Total equity</td>${num(bs.totalEquity)}</tr></table>`)}
+      </div>` +
+      tblSection('Lifecycle reconciliation gates', 'the final position is accepted only when every gate passes',
+        `<table class="tbl"><tr><th>Gate</th><th>Expected</th><th>Actual</th><th>Status</th></tr>${recon.checks.map(c =>
+          `<tr><td>${esc(c.name)}</td><td>${typeof c.expected === 'number' ? fmt(c.expected) : esc(c.expected)}</td>
+          <td>${typeof c.actual === 'number' ? fmt(c.actual) : esc(c.actual)}</td>
+          <td><span class="badge ${c.pass ? 'green' : 'red'}">${c.pass ? 'PASS' : 'FAIL'}</span></td></tr>`).join('')}</table>`);
+
+    return intro + filters + selectedPanel +
+      tblSection('Chronological event-wise double entry',
+        'Click an event to inspect its affected heads. Every posting ends with a Debit = Credit control row.',
+        `<table class="tbl lifecycle-table"><tr><th>Step</th><th>Event</th><th>Trigger document</th><th>Posting status</th>
+          <th>Account head</th><th class="num">Debit</th><th class="num">Credit</th>
+          <th class="num">Balance before</th><th class="num">Balance after</th><th>Financial effect</th></tr>
+          ${eventRows || '<tr><td colspan="10" class="empty">No events match the selected filters.</td></tr>'}</table>`,
+        'lifecycle') + closing;
+  };
+
+  /* ---------- Requirement coverage ---------- */
+  SCREENS.coverage = () => {
+    const rows = [
+      ['Financial structure', 'Hierarchical COA, account groups, segment/territory/cost-center tags', '#/coa', 'Prototyped', 'COA maintenance remains backend-authorized production work.'],
+      ['GL & subledgers', 'System postings, GL, customer/vendor/employee/bank ledgers, drill-down', '#/gl', 'Prototyped', 'Spring Boot remains authoritative for posting, audit and RBAC.'],
+      ['Budget & forecasting', 'Original, Revised and Forecast planning versions with actual variance', '#/budget', 'Partial', 'One-month data cannot produce a trustworthy statistical forecast; history and client methodology are required.'],
+      ['AR & AP', 'Invoices, receipts, credit exposure, aging, three-way match, payment schedule', '#/araging', 'Prototyped', 'Approval thresholds and production workflow configuration require client confirmation.'],
+      ['Bank & cash', 'Daily books, deposit evidence, imported-statement matching, cash position', '#/bankrec', 'Prototyped', 'Statement import is represented by fixed demo data, not a live bank integration.'],
+      ['VAT & Challan 6.3', 'VAT config, input/output register, return and printable challan', '#/vat', 'Partial', 'Final VAT rates and official Challan 6.3 template are client clarifications.'],
+      ['Payroll integration', 'Payroll approval, expense/liability posting, employee ledger, disbursement', '#/payroll', 'Prototyped', 'HRM owns payroll calculations; Accounting consumes approved results.'],
+      ['Financial reports', 'TB, P&L, Balance Sheet, Cash Flow, aging, outstanding and ratios', '#/tb', 'Prototyped', 'CSV and browser print are demo exports; production requires backend Excel/PDF generation.'],
+      ['Controls & compliance', 'Period lock, close gates, approval log, traceability and role view', '#/close', 'Prototyped', 'Backend permissions and immutable audit storage are final authority.'],
+      ['Tally migration', 'Reference reports inform layout and voucher/ledger terminology', '#/journals', 'Deferred', '2017-present migration depth, mappings and validation approach require client confirmation.']
+    ];
+    const html = rows.map(([area, requirement, route, status, gap]) => {
+      const cls = status === 'Prototyped' ? 'green' : status === 'Partial' ? 'amber' : 'gray';
+      return `<tr><td><b>${esc(area)}</b></td><td>${esc(requirement)}</td>
+        <td>${goto(route, 'Open prototype')}</td><td><span class="badge ${cls}">${status}</span></td><td>${esc(gap)}</td></tr>`;
+    }).join('');
+    return pageHead('Accounting Requirement Coverage',
+      'Traceability from Resources/ERP Requirement PETRA.accounting.md to this prototype. “Prototyped” demonstrates the interaction and data flow; it does not replace Spring Boot authority.') +
+      `<div class="card"><p><b>Confirmed principle:</b> financial transactions are system-generated, traceable and auditable.
+        Manual JV exists only as a controlled advanced demo with balance and period-lock validation.</p></div>` +
+      tblSection('Requirement traceability', 'gaps are explicit instead of hidden assumptions',
+        `<table class="tbl"><tr><th>Area</th><th>Requirement represented</th><th>Surface</th><th>Status</th><th>Production boundary / clarification</th></tr>${html}</table>`);
+  };
+
   /* ---------- Chart of Accounts ---------- */
   SCREENS.coa = () => {
     const types = [['asset', 'Assets'], ['liability', 'Liabilities'], ['equity', 'Equity'],
@@ -528,6 +738,9 @@
     const demands = docs('demand').map(d => `<tr class="clickable" data-doc="${d.id}">
       <td>${d.id}</td><td>${d.date}</td><td>${esc(partyName(d.party))}</td>
       <td>${(d.items || []).map(i => `${esc(prodName(i.product))} × ${fmt(i.qty)}`).join(', ')}</td>
+      <td>${d.depositSlip
+        ? `<span class="badge ${d.depositSlip.status === 'Verified' ? 'green' : 'amber'}">${esc(d.depositSlip.status)}</span><div class="sub">${esc(d.depositSlip.id)} · ${fmt(d.depositSlip.amount)}</div>`
+        : '<span class="badge red">Missing</span>'}</td>
       <td><span class="badge green">Approved</span></td></tr>`).join('');
     const invoices = docs('invoice').map(d => `<tr class="clickable" data-doc="${d.id}">
       <td>${d.id}</td><td>${d.date}</td><td>${esc(partyName(d.party))}</td>${num(d.subtotal)}${num(d.vat)}${num(d.gross)}
@@ -541,7 +754,7 @@
     return pageHead('Sales & AR Documents',
       'Demand → approval → gate pass → invoice → receipt / credit note. Every accounting-relevant row opens a drill-down drawer.') +
       tblSection('Sales demands', 'multi-level approval: Coordinator → Accounts → Warehouse',
-        `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Status</th></tr>${demands}</table>`) +
+        `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Deposit evidence</th><th>Status</th></tr>${demands}</table>`) +
       tblSection('Sales invoices', 'auto-posts AR, revenue, VAT output and COGS',
         `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Customer</th><th class="num">Subtotal</th><th class="num">VAT</th><th class="num">Gross</th><th>Due</th><th>Journals</th></tr>${invoices}</table>`) +
       tblSection('Customer receipts', 'clears AR, releases credit limit',
@@ -566,11 +779,19 @@
     const pays = docs('ap-payment').map(d => `<tr class="clickable" data-doc="${d.id}">
       <td>${d.id}</td><td>${d.date}</td><td>${esc(partyName(d.party))}</td><td>${esc(partyName(d.bank))}</td>${num(d.amount)}
       <td>${d.allocations.map(a => docLink(a.doc)).join(' ')}</td></tr>`).join('');
+    const schedules = docs('bill').filter(d => d.paymentSchedule).map(d => {
+      const s = d.paymentSchedule;
+      return `<tr class="clickable" data-doc="${d.id}"><td>${d.id}</td><td>${esc(partyName(d.party))}</td>
+        <td>${s.plannedDate}</td>${num(s.plannedAmount)}<td><span class="badge amber">${esc(s.approvalStatus)}</span></td>
+        <td><span class="badge">${esc(s.status)}</span></td></tr>`;
+    }).join('');
     return pageHead('Purchase & AP Documents',
       'PO → GRN → vendor bill (three-way match) → scheduled payment. AP posts only after the match passes.') +
       tblSection('Purchase orders', null, `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Vendor</th><th>Items</th><th class="num">Gross</th></tr>${pos}</table>`) +
       tblSection('Goods receipt notes', 'stock in after quality acceptance', `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Vendor</th><th>Receipt detail</th></tr>${grns}</table>`) +
       tblSection('Vendor bills', 'AP + VAT input posted after PO/GRN/bill agreement', `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Vendor</th><th class="num">Subtotal</th><th class="num">VAT</th><th class="num">Gross</th><th>3-way match</th><th>Due</th></tr>${bills}</table>`) +
+      tblSection('Payment schedule & approval queue', 'open AP is scheduled before disbursement',
+        `<table class="tbl"><tr><th>Bill</th><th>Vendor</th><th>Planned date</th><th class="num">Planned amount</th><th>Approval</th><th>Status</th></tr>${schedules}</table>`) +
       tblSection('Vendor payments', null, `<table class="tbl"><tr><th>ID</th><th>Date</th><th>Vendor</th><th>Bank</th><th class="num">Amount</th><th>Applied to</th></tr>${pays}</table>`);
   };
 
@@ -679,6 +900,7 @@
   SCREENS.bank = (params) => {
     const id = params.id || PetraData.banks[0].id;
     const led = E().bankLedger(id, P());
+    const recon = led.bank.kind === 'bank' ? E().bankReconciliation(id, P()) : null;
     const cashTotal = PetraData.banks.reduce((s, b) => s + E().balanceOf(b.account, P()), 0);
     csvSets.bank = [['Date', 'Ref', 'Voucher', 'Description', 'Inflow', 'Outflow', 'Balance'],
     ['', '', '', 'Opening balance', '', '', led.opening]];
@@ -693,8 +915,8 @@
         <div class="card kpi"><div class="kpi-label">Total cash & bank position</div><div class="kpi-value">${fmt(cashTotal)}</div>
         <div class="kpi-note">${PetraData.banks.map(b => `${esc(b.name)}: ${fmt(E().balanceOf(b.account, P()))}`).join(' · ')}</div></div>
         <div class="card kpi"><div class="kpi-label">Reconciliation status</div>
-          <div class="kpi-value" style="font-size:14px"><span class="badge green">Matched to statement</span></div>
-          <div class="kpi-note">demo assumption — all items matched for ${periodLabel()}</div></div>
+          <div class="kpi-value" style="font-size:14px"><span class="badge ${recon ? (recon.pass ? 'green' : 'red') : 'gray'}">${recon ? (recon.pass ? 'Matched to statement' : 'Needs attention') : 'Cash account'}</span></div>
+          <div class="kpi-note">${recon ? `${goto('#/bankrec?id=' + id, 'Open reconciliation')} · ${esc(recon.detail)}` : 'No external statement required'}</div></div>
       </div>
       <div class="card"><div class="form-row"><label>Account <select id="bank-select">${PetraData.banks.map(b =>
         `<option value="${b.id}"${b.id === id ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>
@@ -703,6 +925,36 @@
         `<table class="tbl"><tr><th>Date</th><th>Ref</th><th>Voucher</th><th>Description</th><th class="num">Inflow (Dr)</th><th class="num">Outflow (Cr)</th><th class="num">Balance</th></tr>
         <tr><td colspan="6"><i>Opening balance</i></td>${num(led.opening)}</tr>${rows}
         <tr class="total"><td colspan="6">Closing balance</td>${num(led.closing)}</tr></table>`, 'bank');
+  };
+
+  /* ---------- Bank reconciliation ---------- */
+  SCREENS.bankrec = (params) => {
+    const bankList = PetraData.banks.filter(b => b.kind === 'bank');
+    const id = params.id || bankList[0].id;
+    const rec = E().bankReconciliation(id, P());
+    csvSets.bankrec = [['Date', 'Bank reference', 'Description', 'Inflow', 'Outflow', 'Book voucher', 'Status']];
+    const rows = rec.rows.length ? rec.rows.map(r => {
+      csvSets.bankrec.push([r.date, r.bankRef, r.description, r.inflow, r.outflow, r.book ? r.book.vno : '', r.matched ? 'Matched' : 'Unmatched']);
+      return `<tr${r.book ? ` class="clickable" data-journal="${r.book.jid}"` : ''}><td>${r.date}</td><td>${esc(r.bankRef)}</td>
+        <td>${esc(r.description)}</td>${num(r.inflow)}${num(r.outflow)}<td>${r.book ? esc(r.book.vno) : '—'}</td>
+        <td><span class="badge ${r.matched ? 'green' : 'red'}">${r.matched ? 'Matched' : 'Unmatched'}</span></td></tr>`;
+    }).join('') : `<tr><td colspan="7" class="empty">${esc(rec.detail)}</td></tr>`;
+    return pageHead(`Bank Reconciliation — ${periodLabel()}`,
+      'Imported bank statement lines are matched to posted bank-book journals. This is a real month-close gate, not a dashboard assumption.') +
+      `<div class="card"><div class="form-row"><label>Bank <select id="bankrec-select">${bankList.map(b =>
+        `<option value="${b.id}"${b.id === id ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>
+        ${rec.statement ? `<label>Statement <span class="badge gray">${esc(rec.statement.id)}</span></label>
+        <label>Imported <span class="badge gray">${esc(rec.statement.importedAt)}</span></label>` : ''}</div></div>
+      <div class="grid cols-4">
+        <div class="card kpi"><div class="kpi-label">Book closing</div><div class="kpi-value">${fmt(rec.bookClosing)}</div></div>
+        <div class="card kpi"><div class="kpi-label">Statement closing</div><div class="kpi-value">${fmt(rec.statementClosing)}</div></div>
+        <div class="card kpi ${Math.abs(rec.difference) > .005 ? 'neg' : 'pos'}"><div class="kpi-label">Difference</div><div class="kpi-value">${fmt(rec.difference)}</div></div>
+        <div class="card kpi"><div class="kpi-label">Reconciliation</div><div class="kpi-value" style="font-size:14px">
+          <span class="badge ${rec.pass ? 'green' : 'red'}">${rec.pass ? 'PASS' : 'FAIL'}</span></div>
+          <div class="kpi-note">${rec.unmatchedBook.length} unmatched book · ${rec.unmatchedStatement.length} unmatched statement</div></div>
+      </div>` +
+      tblSection('Statement matching', 'click a matched row to open its journal voucher',
+        `<table class="tbl"><tr><th>Date</th><th>Bank reference</th><th>Description</th><th class="num">Inflow</th><th class="num">Outflow</th><th>Book voucher</th><th>Status</th></tr>${rows}</table>`, 'bankrec');
   };
 
   /* ---------- VAT ---------- */
@@ -904,8 +1156,10 @@
 
   /* ---------- Budget vs Actual ---------- */
   SCREENS.budget = (params) => {
-    const version = params.v || 'Original';
+    const availableVersions = PetraData.budgets.filter(b => b.period === P()).map(b => b.version);
+    const version = availableVersions.includes(params.v) ? params.v : (availableVersions[0] || 'Original');
     const bva = E().budgetVsActual(version, P());
+    const plan = PetraData.budgets.find(b => b.version === version && b.period === P());
     csvSets.budget = [['Account', 'Cost center', 'Budget', 'Actual', 'Variance', 'Utilization']];
     const rows = bva.rows.map(r => {
       csvSets.budget.push([`${r.acct} ${r.name}`, r.cc, r.budget, r.actual, r.variance, r.utilization]);
@@ -915,11 +1169,12 @@
         <span class="sub">${pct(r.utilization)}</span></td>
         <td>${r.over ? '<span class="badge red">Over / short</span>' : '<span class="badge green">Within</span>'}</td></tr>`;
     }).join('');
-    return pageHead(`Budget vs Actual — ${periodLabel()}`,
-      'Budget versions (Original / Revised) by account head and cost center. Purchase and expense approvals validate against the active version.') +
+    return pageHead(`Budget / Forecast Variance — ${periodLabel()}`,
+      'Planning versions (Original / Revised / Forecast) by account head and cost center. Purchase and expense approvals validate against the active approved budget.') +
       `<div class="card"><div class="form-row"><label>Version <select id="budget-version">
-        ${['Original', 'Revised'].map(v => `<option${v === version ? ' selected' : ''}>${v}</option>`).join('')}</select></label></div></div>` +
-      tblSection(`${version} budget`, 'revenue rows: short of budget flags red; expense rows: overrun flags red',
+        ${availableVersions.map(v => `<option${v === version ? ' selected' : ''}>${v}</option>`).join('')}</select></label></div>
+        ${plan && plan.basis ? `<p class="note"><b>Basis:</b> ${esc(plan.basis)}</p>` : ''}</div>` +
+      tblSection(`${version} plan vs actual`, 'revenue rows: short of plan flags red; expense rows: overrun flags red',
         `<table class="tbl"><tr><th>Account</th><th>Cost center</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Variance</th><th>Utilization</th><th>Status</th></tr>${rows}</table>`, 'budget');
   };
 
@@ -990,8 +1245,8 @@
   };
 
   /* ============================== drawer (drill-down) ============================== */
-  function openDrawer(kind, id, tab) {
-    state.drawer = { kind, id, tab: tab || 'summary' };
+  function openDrawer(kind, id, tab, context) {
+    state.drawer = { kind, id, tab: tab || 'summary', context: context || 'main' };
     document.getElementById('drawer').classList.remove('hidden');
     document.getElementById('drawer-backdrop').classList.remove('hidden');
     renderDrawer();
@@ -1007,82 +1262,110 @@
       `<span class="drawer-tab${id === active ? ' active' : ''}" data-tab="${id}">${label}</span>`).join('');
   }
 
-  function journalLinesTable(j) {
+  function drawerContext(context) {
+    const lifecycle = context === 'lifecycle';
+    const data = lifecycle ? PetraLifecycleData : effectiveData();
+    const engine = lifecycle ? LE() : E();
+    const nameOf = id => {
+      const pools = [data.customers, data.vendors, data.banks, data.employees];
+      for (const pool of pools) {
+        const found = (pool || []).find(x => x.id === id);
+        if (found) return found.name;
+      }
+      return id || '';
+    };
+    return {
+      lifecycle, data, engine, nameOf,
+      productName: id => ((data.products || []).find(p => p.id === id) || { name: id }).name,
+      costCenterName: id => ((data.costCenters || []).find(c => c.id === id) || { name: id || '' }).name,
+      docLink: id => docLink(id, lifecycle ? 'lifecycle' : ''),
+      journalLink: id => jLink(id, lifecycle ? 'lifecycle' : ''),
+      accountLink: (code, label) => lifecycle
+        ? `<a href="#/lifecycle?view=timeline&acct=${encodeURIComponent(code)}">${esc(label || code)}</a>`
+        : glLink(code, label)
+    };
+  }
+
+  function journalLinesTable(j, context) {
+    const dc = drawerContext(context);
     return `<table class="tbl"><tr><th>Account</th><th>Dims</th><th class="num">Debit</th><th class="num">Credit</th></tr>` +
-      j.lines.map(l => `<tr><td>${glLink(l.acct, l.acct + ' — ' + E().acct(l.acct).name)}${l.party ? `<div class="sub">${esc(partyName(l.party))}</div>` : ''}</td>
-        <td class="sub">${[l.cc ? ccName(l.cc) : '', l.terr || ''].filter(Boolean).join(' · ')}</td>${num(l.dr)}${num(l.cr)}</tr>`).join('') +
-      (() => { const t = E().journalTotals(j); return `<tr class="total"><td colspan="2">Total</td>${num(t.dr)}${num(t.cr)}</tr>`; })() +
+      j.lines.map(l => `<tr><td>${dc.accountLink(l.acct, l.acct + ' — ' + dc.engine.acct(l.acct).name)}${l.party ? `<div class="sub">${esc(dc.nameOf(l.party))}</div>` : ''}</td>
+        <td class="sub">${[l.cc ? dc.costCenterName(l.cc) : '', l.terr || ''].filter(Boolean).join(' · ')}</td>${num(l.dr)}${num(l.cr)}</tr>`).join('') +
+      (() => { const t = dc.engine.journalTotals(j); return `<tr class="total"><td colspan="2">Total</td>${num(t.dr)}${num(t.cr)}</tr>`; })() +
       `</table>`;
   }
 
   function renderDrawer() {
     if (!state.drawer) return;
-    const { kind, id, tab } = state.drawer;
+    const { kind, id, tab, context } = state.drawer;
+    const dc = drawerContext(context);
     const titleEl = document.getElementById('drawer-title');
     const tabsEl = document.getElementById('drawer-tabs');
     const bodyEl = document.getElementById('drawer-body');
 
     if (kind === 'journal') {
-      const j = E().journalById(id);
+      const j = dc.engine.journalById(id);
       if (!j) return;
-      const doc = j.ref ? E().docById(j.ref) : null;
+      const doc = j.ref ? dc.engine.docById(j.ref) : null;
       titleEl.innerHTML = `<div class="t-kind">Journal voucher · ${esc(j.vtype)}</div><div class="t-main">${j.id} — ${esc(j.vno)}</div>`;
       const tabs = [['summary', 'Voucher'], ['gl', 'GL Impact'], ['source', 'Source Doc'], ['drill', 'Drill Next']];
       tabsEl.innerHTML = drawerTabs(tabs, tab);
       if (tab === 'summary') {
         bodyEl.innerHTML = `<div class="voucher-doc">
-          <div class="vh-org"><h2>${esc(PetraData.company.name)}</h2><p>${esc(PetraData.company.address)}</p></div>
+          <div class="vh-org"><h2>${esc(dc.data.company.name)}</h2><p>${esc(dc.data.company.address)}</p></div>
           <div class="vh-title">${esc(j.vtype)} Voucher</div>
           <div class="kv"><dt>No.</dt><dd>${esc(j.vno)}</dd><dt>Dated</dt><dd>${j.date}</dd>
-          <dt>Ref.</dt><dd>${j.ref ? docLink(j.ref) : '—'}</dd><dt>Posted by</dt><dd>${esc(j.postedBy)} at ${esc(j.postedAt)}</dd></div>
-          ${journalLinesTable(j)}
+          <dt>Ref.</dt><dd>${j.ref ? dc.docLink(j.ref) : '—'}</dd><dt>Posted by</dt><dd>${esc(j.postedBy)} at ${esc(j.postedAt)}</dd></div>
+          ${journalLinesTable(j, context)}
           <p><i>On account of:</i> ${esc(j.narration)}</p>
           <div class="sig-row"><div class="sig">Prepared by</div><div class="sig">Checked by</div><div class="sig">Authorised signatory</div></div>
         </div>
         <p style="margin-top:10px"><button class="btn small" id="print-drawer">Print voucher</button></p>`;
       } else if (tab === 'gl') {
-        bodyEl.innerHTML = `<h4>Accounts touched</h4>${journalLinesTable(j)}
-          <p class="note">Click an account to open its full ledger for ${periodLabel()}.</p>`;
+        bodyEl.innerHTML = `<h4>Accounts touched</h4>${journalLinesTable(j, context)}
+          <p class="note">Click an account to ${dc.lifecycle ? 'filter the July lifecycle timeline' : `open its full ledger for ${periodLabel()}`}.</p>`;
       } else if (tab === 'source') {
         bodyEl.innerHTML = doc
           ? `<h4>${esc(doc.title)}</h4><p>${esc(doc.description)}</p>
-             <div class="kv"><dt>Document</dt><dd>${docLink(doc.id)}</dd><dt>Type</dt><dd>${doc.type}</dd>
-             <dt>Date</dt><dd>${doc.date}</dd>${doc.party ? `<dt>Party</dt><dd>${esc(partyName(doc.party))}</dd>` : ''}</div>
+             <div class="kv"><dt>Document</dt><dd>${dc.docLink(doc.id)}</dd><dt>Type</dt><dd>${doc.type}</dd>
+             <dt>Date</dt><dd>${doc.date}</dd>${doc.party ? `<dt>Party</dt><dd>${esc(dc.nameOf(doc.party))}</dd>` : ''}</div>
              <p class="note">Open the document chip for the full drill-down.</p>`
           : `<p class="empty">No source document (manual voucher).</p>`;
       } else {
         const links = [];
         for (const l of j.lines) {
-          links.push(glLink(l.acct, `GL ${l.acct} — ${E().acct(l.acct).name}`));
-          if (l.party) {
-            if (l.party.startsWith('CUST')) links.push(goto('#/custled?id=' + l.party, `Customer ledger — ${partyName(l.party)}`));
-            if (l.party.startsWith('VEND')) links.push(goto('#/vendled?id=' + l.party, `Vendor ledger — ${partyName(l.party)}`));
-            if (l.party.startsWith('BANK') || l.party.startsWith('CASH')) links.push(goto('#/bank?id=' + l.party, `Bank book — ${partyName(l.party)}`));
+          links.push(dc.accountLink(l.acct, `${dc.lifecycle ? 'Lifecycle head' : 'GL'} ${l.acct} — ${dc.engine.acct(l.acct).name}`));
+          if (!dc.lifecycle && l.party) {
+            if (l.party.startsWith('CUST')) links.push(goto('#/custled?id=' + l.party, `Customer ledger — ${dc.nameOf(l.party)}`));
+            if (l.party.startsWith('VEND')) links.push(goto('#/vendled?id=' + l.party, `Vendor ledger — ${dc.nameOf(l.party)}`));
+            if (l.party.startsWith('BANK') || l.party.startsWith('CASH')) links.push(goto('#/bank?id=' + l.party, `Bank book — ${dc.nameOf(l.party)}`));
           }
         }
-        links.push(goto('#/tb', 'Trial Balance'), goto('#/pnl', 'Profit & Loss'), goto('#/bs', 'Balance Sheet'));
+        links.push(dc.lifecycle
+          ? goto('#/lifecycle?view=timeline', 'Event → Double Entry timeline')
+          : goto('#/tb', 'Trial Balance'), ...(dc.lifecycle ? [] : [goto('#/pnl', 'Profit & Loss'), goto('#/bs', 'Balance Sheet')]));
         bodyEl.innerHTML = `<h4>Drill targets</h4><p>${[...new Set(links)].map(l => `<div style="margin:4px 0">${l}</div>`).join('')}</p>`;
       }
       return;
     }
 
     /* source document drawer */
-    const d = E().docById(id);
+    const d = dc.engine.docById(id);
     if (!d) return;
     titleEl.innerHTML = `<div class="t-kind">${esc(d.module)} · ${esc(d.type)}</div><div class="t-main">${d.id} — ${esc(d.title)}</div>`;
-    const journals = E().journalsForDoc(d.id);
+    const journals = dc.engine.journalsForDoc(d.id);
     const tabs = [['summary', 'Summary'], ['journals', `Journals (${journals.length})`], ['gl', 'GL Impact'], ['related', 'Related & Reports']];
     tabsEl.innerHTML = drawerTabs(tabs, tab);
     const bodyParts = [];
     if (tab === 'summary') {
       bodyParts.push(`<p>${esc(d.description)}</p><div class="kv">
         <dt>Date</dt><dd>${d.date}</dd>
-        ${d.party ? `<dt>Party</dt><dd>${esc(partyName(d.party))}</dd>` : ''}
-        ${d.bank ? `<dt>Bank</dt><dd>${esc(partyName(d.bank))}</dd>` : ''}
+        ${d.party ? `<dt>Party</dt><dd>${esc(dc.nameOf(d.party))}</dd>` : ''}
+        ${d.bank ? `<dt>Bank</dt><dd>${esc(dc.nameOf(d.bank))}</dd>` : ''}
         ${d.amount !== undefined ? `<dt>Amount</dt><dd>${fmt(d.amount)}</dd>` : ''}
         ${d.subtotal !== undefined ? `<dt>Subtotal / VAT / Gross</dt><dd>${fmt(d.subtotal)} / ${fmt(d.vat)} / ${fmt(d.gross)}</dd>` : ''}
         ${d.dueDate ? `<dt>Due date</dt><dd>${d.dueDate}</dd>` : ''}
-        ${d.costCenter ? `<dt>Cost center</dt><dd>${esc(ccName(d.costCenter))}</dd>` : ''}</div>`);
+        ${d.costCenter ? `<dt>Cost center</dt><dd>${esc(dc.costCenterName(d.costCenter))}</dd>` : ''}</div>`);
       if (d.items) {
         const hasPrice = d.items.some(i => i.price !== undefined);
         const hasCost = d.items.some(i => i.cost !== undefined);
@@ -1090,7 +1373,7 @@
         const priceLabel = isPurchase ? 'Purchase price (becomes inventory cost)' : 'Selling price';
         bodyParts.push(`<h4>Items</h4><table class="tbl"><tr><th>Product</th><th class="num">Qty</th>
           ${hasPrice ? `<th class="num">${priceLabel}</th>` : ''}${hasCost ? '<th class="num">Unit cost</th>' : ''}</tr>` +
-          d.items.map(i => `<tr><td>${esc(prodName(i.product))}</td>${num(i.qty || i.qtyReceived)}
+          d.items.map(i => `<tr><td>${esc(dc.productName(i.product))}</td>${num(i.qty || i.qtyReceived)}
             ${hasPrice ? num(i.price) : ''}${hasCost ? num(i.cost) : ''}</tr>`).join('') + `</table>`);
         if (hasCost && !hasPrice) bodyParts.push(
           `<p class="note">Inventory documents move stock at <b>unit cost</b> (what Petra paid), not selling price — this is what drives the COGS/inventory posting. The selling price lives on the commercial documents (demand, invoice). The gap between the two is the gross profit.</p>`);
@@ -1099,19 +1382,33 @@
       }
       if (d.slips) {
         bodyParts.push(`<h4>Payroll slips</h4><table class="tbl"><tr><th>Employee</th><th class="num">Gross</th><th class="num">Net</th></tr>` +
-          d.slips.map(s => `<tr><td>${esc(partyName(s.employee))}</td>${num(s.gross)}${num(s.net)}</tr>`).join('') + `</table>`);
+          d.slips.map(s => `<tr><td>${esc(dc.nameOf(s.employee))}</td>${num(s.gross)}${num(s.net)}</tr>`).join('') + `</table>`);
       }
       if (d.threeWayMatch) {
         const m = d.threeWayMatch;
         bodyParts.push(`<h4>Three-way match <span class="badge ${m.status === 'Matched' ? 'green' : 'red'}">${m.status}</span></h4>
           <table class="tbl"><tr><th>Leg</th><th>Doc</th><th class="num">Qty</th><th class="num">Amount</th></tr>
-          <tr><td>Purchase order</td><td>${docLink(m.po.doc)}</td>${num(m.po.qty)}${num(m.po.amount)}</tr>
-          <tr><td>Goods receipt</td><td>${docLink(m.grn.doc)}</td>${num(m.grn.qty)}<td class="num">—</td></tr>
+          <tr><td>Purchase order</td><td>${dc.docLink(m.po.doc)}</td>${num(m.po.qty)}${num(m.po.amount)}</tr>
+          <tr><td>Goods receipt</td><td>${dc.docLink(m.grn.doc)}</td>${num(m.grn.qty)}<td class="num">—</td></tr>
           <tr><td>Vendor bill</td><td>${d.id}</td>${num(m.bill.qty)}${num(m.bill.amount)}</tr></table>`);
+      }
+      if (d.depositSlip) {
+        const s = d.depositSlip;
+        bodyParts.push(`<h4>Deposit evidence <span class="badge ${s.status === 'Verified' ? 'green' : 'amber'}">${esc(s.status)}</span></h4>
+          <dl class="kv"><dt>Document</dt><dd>${esc(s.id)}</dd><dt>Bank</dt><dd>${esc(dc.nameOf(s.bank))}</dd>
+          <dt>Amount</dt><dd>${fmt(s.amount)}</dd><dt>Uploaded</dt><dd>${esc(s.uploadedAt)} by ${esc(s.uploadedBy)}</dd>
+          <dt>Verified</dt><dd>${esc(s.verifiedAt)} by ${esc(s.verifiedBy)}</dd></dl>`);
+      }
+      if (d.paymentSchedule) {
+        const s = d.paymentSchedule;
+        bodyParts.push(`<h4>Payment schedule</h4><dl class="kv">
+          <dt>Planned date</dt><dd>${esc(s.plannedDate)}</dd><dt>Planned amount</dt><dd>${fmt(s.plannedAmount)}</dd>
+          <dt>Schedule status</dt><dd><span class="badge">${esc(s.status)}</span></dd>
+          <dt>Approval</dt><dd><span class="badge amber">${esc(s.approvalStatus)}</span></dd></dl>`);
       }
       if (d.allocations) {
         bodyParts.push(`<h4>Settlement allocation</h4><table class="tbl"><tr><th>Applied to</th><th class="num">Amount</th></tr>` +
-          d.allocations.map(a => `<tr><td>${docLink(a.doc)}</td>${num(a.amount)}</tr>`).join('') + `</table>`);
+          d.allocations.map(a => `<tr><td>${dc.docLink(a.doc)}</td>${num(a.amount)}</tr>`).join('') + `</table>`);
       }
       if (d.approvals) {
         bodyParts.push(`<h4>Approval trail</h4><table class="tbl"><tr><th>Role</th><th>User</th><th>Action</th><th>At</th></tr>` +
@@ -1119,7 +1416,7 @@
       }
     } else if (tab === 'journals') {
       bodyParts.push(journals.length
-        ? journals.map(j => `<h4>${jLink(j.id)} · ${esc(j.vno)} · ${j.date}</h4><p class="note">${esc(j.narration)}</p>${journalLinesTable(j)}`).join('')
+        ? journals.map(j => `<h4>${dc.journalLink(j.id)} · ${esc(j.vno)} · ${j.date}</h4><p class="note">${esc(j.narration)}</p>${journalLinesTable(j, context)}`).join('')
         : `<p class="empty">No direct GL posting (pre-accounting document — e.g. demand, PO or GRN under accrual-at-bill policy).</p>`);
     } else if (tab === 'gl') {
       const agg = new Map();
@@ -1129,25 +1426,27 @@
       }
       bodyParts.push(agg.size
         ? `<h4>Net GL impact of this document</h4><table class="tbl"><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>` +
-        [...agg.entries()].map(([code, v]) => `<tr><td>${glLink(code, code + ' — ' + E().acct(code).name)}</td>${num(v.dr)}${num(v.cr)}</tr>`).join('') + `</table>`
+        [...agg.entries()].map(([code, v]) => `<tr><td>${dc.accountLink(code, code + ' — ' + dc.engine.acct(code).name)}</td>${num(v.dr)}${num(v.cr)}</tr>`).join('') + `</table>`
         : `<p class="empty">No GL impact.</p>`);
     } else {
       const rel = [];
-      (d.links || []).forEach(l => rel.push(docLink(l)));
+      (d.links || []).forEach(l => rel.push(dc.docLink(l)));
       bodyParts.push(`<h4>Linked documents</h4><p>${rel.join(' ') || '<span class="empty">none</span>'}</p>`);
       const reports = [];
-      if (d.type === 'invoice' || d.type === 'credit-note' || d.type === 'receipt') {
+      if (dc.lifecycle) {
+        reports.push(goto('#/lifecycle?view=timeline', 'Event → Double Entry timeline'));
+      } else if (d.type === 'invoice' || d.type === 'credit-note' || d.type === 'receipt') {
         reports.push(goto('#/custled?id=' + d.party, 'Customer ledger'), goto('#/araging', 'AR aging'),
           goto('#/outstanding', 'Credit exposure'), goto('#/pnl', 'P&L'), goto('#/vat', 'VAT register'));
       }
-      if (d.type === 'bill' || d.type === 'ap-payment' || d.type === 'po' || d.type === 'grn') {
+      if (!dc.lifecycle && (d.type === 'bill' || d.type === 'ap-payment' || d.type === 'po' || d.type === 'grn')) {
         reports.push(goto('#/vendled?id=' + (d.party || 'VEND-001'), 'Vendor ledger'), goto('#/apaging', 'AP aging'), goto('#/vat', 'VAT register'));
       }
-      if (d.type === 'gatepass' || d.type === 'adjustment' || d.type === 'grn') reports.push(goto('#/inventory', 'Inventory valuation'));
-      if (d.type === 'payroll-run' || d.type === 'salary-payment') reports.push(goto('#/payroll', 'Payroll'), goto('#/pnl', 'P&L'));
-      if (d.type === 'vat-close') reports.push(goto('#/vat', 'VAT register & return'));
-      if (d.bank) reports.push(goto('#/bank?id=' + d.bank, 'Bank book'), goto('#/cf', 'Cash Flow'));
-      reports.push(goto('#/tb', 'Trial Balance'), goto('#/bs', 'Balance Sheet'));
+      if (!dc.lifecycle && (d.type === 'gatepass' || d.type === 'adjustment' || d.type === 'grn')) reports.push(goto('#/inventory', 'Inventory valuation'));
+      if (!dc.lifecycle && (d.type === 'payroll-run' || d.type === 'salary-payment')) reports.push(goto('#/payroll', 'Payroll'), goto('#/pnl', 'P&L'));
+      if (!dc.lifecycle && d.type === 'vat-close') reports.push(goto('#/vat', 'VAT register & return'));
+      if (!dc.lifecycle && d.bank) reports.push(goto('#/bank?id=' + d.bank, 'Bank book'), goto('#/cf', 'Cash Flow'));
+      if (!dc.lifecycle) reports.push(goto('#/tb', 'Trial Balance'), goto('#/bs', 'Balance Sheet'));
       bodyParts.push(`<h4>Report impact / drill targets</h4>${[...new Set(reports)].map(r => `<div style="margin:4px 0">${r}</div>`).join('')}`);
     }
     bodyEl.innerHTML = bodyParts.join('');
@@ -1229,7 +1528,7 @@
 
   /* ============================== global events ============================== */
   document.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-doc],[data-journal],[data-goto],[data-csv],[data-tab],#drawer-close,#drawer-backdrop,#print-drawer,#close-period-btn,#reopen-period-btn,#ch-print');
+    const t = ev.target.closest('[data-doc],[data-journal],[data-event-select],[data-goto],[data-csv],[data-tab],#drawer-close,#drawer-backdrop,#print-drawer,#close-period-btn,#reopen-period-btn,#ch-print');
     if (!t) return;
     if (t.id === 'drawer-close' || t.id === 'drawer-backdrop') return closeDrawer();
     if (t.id === 'print-drawer') {
@@ -1254,20 +1553,30 @@
     if (t.dataset.tab && state.drawer) { state.drawer.tab = t.dataset.tab; renderDrawer(); return; }
     if (t.dataset.csv) {
       const rows = csvSets[t.dataset.csv];
-      if (rows) exportCSV(`petra-${t.dataset.csv}-${P()}.csv`, rows);
+      if (rows) exportCSV(`petra-${t.dataset.csv}-${t.dataset.csv.startsWith('lifecycle') ? '2026-07' : P()}.csv`, rows);
       return;
     }
-    if (t.dataset.doc) { ev.stopPropagation(); openDrawer('doc', t.dataset.doc); return; }
-    if (t.dataset.journal) { ev.stopPropagation(); openDrawer('journal', t.dataset.journal); return; }
+    if (t.dataset.doc) { ev.stopPropagation(); openDrawer('doc', t.dataset.doc, 'summary', t.dataset.context); return; }
+    if (t.dataset.journal) { ev.stopPropagation(); openDrawer('journal', t.dataset.journal, 'summary', t.dataset.context); return; }
+    if (t.dataset.eventSelect) { setLifecycleParams({ event: t.dataset.eventSelect }); return; }
     if (t.dataset.goto) { closeDrawer(); location.hash = t.dataset.goto; }
   });
 
   document.addEventListener('change', (ev) => {
     const id = ev.target.id;
+    if (id === 'lifecycle-search') {
+      state.lifecycleSearch = ev.target.value;
+      render();
+      return;
+    }
+    if (id === 'lifecycle-module') { setLifecycleParams({ module: ev.target.value, event: '' }); return; }
+    if (id === 'lifecycle-status') { setLifecycleParams({ status: ev.target.value, event: '' }); return; }
+    if (id === 'lifecycle-account') { setLifecycleParams({ acct: ev.target.value, event: '' }); return; }
     if (id === 'gl-acct') location.hash = '#/gl?acct=' + ev.target.value;
     if (id === 'cust-select') location.hash = '#/custled?id=' + ev.target.value;
     if (id === 'vend-select') location.hash = '#/vendled?id=' + ev.target.value;
     if (id === 'bank-select') location.hash = '#/bank?id=' + ev.target.value;
+    if (id === 'bankrec-select') location.hash = '#/bankrec?id=' + ev.target.value;
     if (id === 'emp-select') location.hash = '#/payroll?emp=' + ev.target.value;
     if (id === 'budget-version') location.hash = '#/budget?v=' + ev.target.value;
     if (id === 'challan-inv') location.hash = '#/challan?inv=' + ev.target.value;
@@ -1281,7 +1590,7 @@
     }
   });
 
-  window.addEventListener('hashchange', () => { closeDrawer(); render(); });
+  window.addEventListener('hashchange', () => { setNavOpen(false); closeDrawer(); render(); });
 
   /* topbar */
   const periodSelect = document.getElementById('period-select');
@@ -1301,6 +1610,12 @@
       : 'Accounts role: full module access.');
   });
   document.getElementById('new-jv-btn').addEventListener('click', openJvModal);
+  document.getElementById('nav-toggle').addEventListener('click', () =>
+    setNavOpen(!document.body.classList.contains('nav-open')));
+  document.getElementById('nav-backdrop').addEventListener('click', () => setNavOpen(false));
+  document.getElementById('sidebar').addEventListener('click', (event) => {
+    if (event.target.closest && event.target.closest('.nav-item')) setNavOpen(false);
+  });
   document.getElementById('reset-btn').addEventListener('click', () => {
     try { localStorage.removeItem(LS.journals); localStorage.removeItem(LS.periods); localStorage.removeItem(LS.challan); } catch (e) { }
     state.userJournals = []; state.periodOverrides = {};

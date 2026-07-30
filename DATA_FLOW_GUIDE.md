@@ -34,6 +34,10 @@ GET /accounts/1100                AR control account with computed balance
 GET /trialBalance                 derived: must total 1314500 = 1314500
 GET /profitAndLoss  /balanceSheet  /cashFlow  /ratios  /reconciliation
 GET /lineageEdges?from=INV-001    the drill-down graph, machine-readable
+GET /lifecycleEvents              57 July business events with before/after head balances
+GET /lifecycleJournals            54 generated journals for the lifecycle
+GET /lifecyclePostingRules        65-event accounting rule catalog
+GET /lifecycleClosing/2026-07     locked July closing-position proof
 ```
 
 ## 1. The mental model (event sourcing)
@@ -68,6 +72,28 @@ Why does it work? Because every journal balances, the identity
 `Assets = Liabilities + Equity (+ Revenue − Expenses)` can never break — it's the invariant the
 whole system rides on.
 
+### Event-first lifecycle visualizer
+
+`PetraLifecycleData` is an isolated BDT 10,00,000 July scenario. It never mutates the reconciled
+May/June dataset. `eventTimeline('2026-07')` processes the 57 business events in sequence and
+returns, for every event:
+
+- source documents and generated journals;
+- `posting`, `reversal`, or `non-posting` classification;
+- debit/credit totals and the balance invariant;
+- each affected head's normal-side balance before, change, and after;
+- cash, AR, AP, inventory, profit, assets, liabilities, equity, and Trial Balance after the event.
+
+The key distinction is recognition versus settlement. A matched vendor bill creates Inventory,
+VAT Input, and AP. Paying that bill later debits AP and credits Bank — it does **not** create the
+purchase or expense a second time. Likewise, physical fulfilment creates COGS/Inventory while the
+credit invoice creates AR/Sales/VAT. The UI groups linked journals under one business event without
+collapsing those accounting triggers.
+
+The final derived position is: Bank 7,26,175; Petty Cash 20,000; AR 2,08,895; AP 35,000;
+Inventory 1,17,000; VAT payable 6,270; profit 90,300; and Trial Balance
+16,09,770 debit = 16,09,770 credit.
+
 ## 2. The month as a pipeline — 14 steps
 
 For each step: **event → posting rule → what changed → query it**. Same order as the in-app tour.
@@ -87,7 +113,7 @@ For each step: **event → posting rule → what changed → query it**. Same or
 | 11 | Salary disbursement `SALPAY-2026-05` | JE-013 | Dr Salary Payable 1,10,000 (clear debt), Cr Bank. Expense was step 10; this is only settlement | `/glLines?acct=2210` — nets to 0 |
 | 12 | Bank charge `BANKCHG-001` | JE-014 | Dr Bank Charge 1,200, Cr Bank (auto-posted) | `/bankLedgers/BANK-CBL-001` → 4,90,800 |
 | 13 | VAT close `VATCLOSE-2026-05` | JE-015 | Dr VAT Output 25,500 (zero it), Cr VAT Input 16,500 (zero it), Cr Net VAT Payable 9,000 — the return amount | `/vatRegister`, `/accounts/2120` |
-| 14 | **Month close** — no journal | — | 9 reconciliation gates, then the period is locked (writes rejected) | `/reconciliation` — all `pass: true` |
+| 14 | **Month close** — no journal | — | Reconciliation gates (including imported bank-statement matching), then the period is locked (writes rejected) | `/reconciliation` — all `pass: true` |
 
 ## 3. Term index — where the data comes from, what impacts it
 

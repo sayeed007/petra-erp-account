@@ -130,6 +130,42 @@
       return { bank, opening: led.opening, rows: led.rows.map(r => ({ ...r, inflow: r.dr, outflow: r.cr })), closing: led.closing };
     }
 
+    function bankReconciliation(bankId, periodId) {
+      const led = bankLedger(bankId, periodId);
+      const statement = (data.bankStatements || []).find(s => s.bank === bankId && s.period === periodId);
+      if (!statement) {
+        const pass = led.rows.length === 0;
+        return {
+          bank: led.bank, statement: null, bookOpening: led.opening, bookClosing: led.closing,
+          statementClosing: null, difference: 0, rows: [], unmatchedBook: led.rows,
+          unmatchedStatement: [], pass,
+          detail: pass ? 'No bank movement in the period; no statement matching required.' : 'Bank activity exists but no statement has been imported.'
+        };
+      }
+
+      const statementJournalIds = new Set(statement.lines.map(l => l.journal).filter(Boolean));
+      const bookJournalIds = new Set(led.rows.map(r => r.jid));
+      const rows = statement.lines.map(line => {
+        const book = led.rows.find(r => r.jid === line.journal);
+        const statementAmount = (line.inflow || 0) - (line.outflow || 0);
+        const bookAmount = book ? (book.inflow || 0) - (book.outflow || 0) : null;
+        return {
+          ...line, book,
+          matched: !!book && Math.abs(statementAmount - bookAmount) < 0.005
+        };
+      });
+      const unmatchedBook = led.rows.filter(r => !statementJournalIds.has(r.jid));
+      const unmatchedStatement = rows.filter(r => !r.matched || !bookJournalIds.has(r.journal));
+      const difference = led.closing - statement.closingBalance;
+      const pass = Math.abs(difference) < 0.005 && unmatchedBook.length === 0 && unmatchedStatement.length === 0;
+      return {
+        bank: led.bank, statement, bookOpening: led.opening, bookClosing: led.closing,
+        statementClosing: statement.closingBalance, difference, rows,
+        unmatchedBook, unmatchedStatement, pass,
+        detail: pass ? 'Book and statement balances agree; every movement is matched.' : 'Resolve balance differences and unmatched movements.'
+      };
+    }
+
     function employeeLedger(empId, periodId) {
       const p = period(periodId);
       const rows = [];
@@ -182,13 +218,17 @@
         .map(a => ({ code: a.code, name: a.name, amount: amounts.get(a.code) || 0 }))
         .filter(r => r.amount !== 0);
       const sum = rows => rows.reduce((s, r) => s + r.amount, 0);
-      const revenue = section('revenue'), salesReturn = section('salesReturn'),
-        cogs = section('cogs'), opex = section('opex');
+      const revenue = section('revenue'), otherIncome = section('otherIncome'),
+        salesReturn = section('salesReturn'), cogs = section('cogs'), opex = section('opex');
       const grossRevenue = sum(revenue), returns = sum(salesReturn),
         netSales = grossRevenue - returns, totalCogs = sum(cogs),
-        grossProfit = netSales - totalCogs, totalOpex = sum(opex),
-        netProfit = grossProfit - totalOpex;
-      return { revenue, salesReturn, cogs, opex, grossRevenue, returns, netSales, totalCogs, grossProfit, totalOpex, netProfit };
+        grossProfit = netSales - totalCogs, totalOtherIncome = sum(otherIncome),
+        totalOpex = sum(opex), netProfit = grossProfit + totalOtherIncome - totalOpex;
+      return {
+        revenue, otherIncome, salesReturn, cogs, opex,
+        grossRevenue, returns, netSales, totalCogs, grossProfit,
+        totalOtherIncome, totalOpex, netProfit
+      };
     }
 
     // Cumulative net profit through period end (for BS equity).
@@ -207,7 +247,11 @@
     function balanceSheet(periodId) {
       const map = balances(periodId);
       const rows = t => data.accounts.filter(a => a.type === t)
-        .map(a => { const b = map.get(a.code) || { dr: 0, cr: 0 }; return { code: a.code, name: a.name, group: a.group, amount: a.normal === 'dr' ? b.dr - b.cr : b.cr - b.dr }; })
+        .map(a => {
+          const b = map.get(a.code) || { dr: 0, cr: 0 };
+          const natural = a.normal === 'dr' ? b.dr - b.cr : b.cr - b.dr;
+          return { code: a.code, name: a.name, group: a.group, amount: natural * (a.bsSign || 1) };
+        })
         .filter(r => r.amount !== 0);
       const assets = rows('asset'), liabilities = rows('liability'), equityAccts = rows('equity');
       const earnings = cumulativeEarnings(periodId);
@@ -347,7 +391,11 @@
           for (const it of d.items || []) {
             if (it.product !== prod.id) continue;
             if (d.type === 'gatepass') events.push({ ref: d.id, date: d.date, desc: 'Issue to customer (COGS)', qtyIn: 0, qtyOut: it.qty, valueIn: 0, valueOut: it.qty * it.cost });
-            else if (d.type === 'bill') events.push({ ref: d.id, date: d.date, desc: 'Purchase receipt', qtyIn: it.qty, qtyOut: 0, valueIn: it.qty * it.price, valueOut: 0 });
+            else if (d.type === 'bill' || d.type === 'landed-cost') events.push({
+              ref: d.id, date: d.date,
+              desc: d.type === 'landed-cost' ? 'Imported landed-cost receipt' : 'Purchase receipt',
+              qtyIn: it.qty, qtyOut: 0, valueIn: it.qty * it.price, valueOut: 0
+            });
             else if (d.type === 'credit-note') events.push({ ref: d.id, date: d.date, desc: 'Sales return restock', qtyIn: it.qty, qtyOut: 0, valueIn: it.qty * it.cost, valueOut: 0 });
             else if (d.type === 'adjustment') events.push({ ref: d.id, date: d.date, desc: 'Damage write-off', qtyIn: 0, qtyOut: it.qty, valueIn: 0, valueOut: it.qty * it.cost });
           }
@@ -360,6 +408,89 @@
       const glValue = data.accounts.filter(a => a.inventory)
         .reduce((s, a) => s + balanceOf(a.code, periodId), 0);
       return { perProduct, totalValue, glValue, reconciled: Math.abs(totalValue - glValue) < 0.005 };
+    }
+
+    /* ---------- event-to-double-entry timeline ---------- */
+
+    function eventTimeline(periodId) {
+      const p = period(periodId);
+      const running = new Map();
+      const raw = code => running.get(code) || { dr: 0, cr: 0 };
+      const normalBalance = code => {
+        const a = acct(code), b = raw(code);
+        if (!a) return 0;
+        return a.normal === 'dr' ? b.dr - b.cr : b.cr - b.dr;
+      };
+      const snapshot = () => {
+        let cash = 0, inventory = 0, assets = 0, liabilities = 0, capital = 0, earnings = 0;
+        let tbDr = 0, tbCr = 0;
+        for (const a of data.accounts) {
+          const b = raw(a.code);
+          const netDr = b.dr - b.cr;
+          if (netDr > 0) tbDr += netDr;
+          else tbCr += -netDr;
+          const natural = a.normal === 'dr' ? netDr : -netDr;
+          if (a.cash) cash += natural;
+          if (a.inventory) inventory += natural;
+          if (a.type === 'asset') assets += natural * (a.bsSign || 1);
+          if (a.type === 'liability') liabilities += natural;
+          if (a.type === 'equity') capital += natural;
+          if (a.pnl) earnings += a.normal === 'cr' ? natural : -natural;
+        }
+        return {
+          cash, ar: normalBalance('1100'), ap: normalBalance('2000'), inventory,
+          vatPayable: normalBalance('2120'),
+          payrollLiabilities: ['2210', '2220', '2230', '2240'].reduce((s, c) => s + normalBalance(c), 0),
+          profit: earnings, assets, liabilities, equity: capital + earnings,
+          trialBalanceDr: tbDr, trialBalanceCr: tbCr
+        };
+      };
+
+      const rows = [];
+      const ordered = (data.events || []).filter(e => e.date >= p.start && e.date <= p.end)
+        .slice().sort((a, b) => a.step - b.step);
+      for (const event of ordered) {
+        const eventJournals = (event.journalIds || []).map(id => journalById(id)).filter(Boolean);
+        const aggregate = new Map();
+        for (const j of eventJournals) {
+          for (const l of j.lines) {
+            const v = aggregate.get(l.acct) || { dr: 0, cr: 0 };
+            v.dr += l.dr || 0;
+            v.cr += l.cr || 0;
+            aggregate.set(l.acct, v);
+          }
+        }
+        const before = new Map([...aggregate.keys()].map(code => [code, normalBalance(code)]));
+        for (const j of eventJournals) {
+          for (const l of j.lines) {
+            const b = raw(l.acct);
+            running.set(l.acct, { dr: b.dr + (l.dr || 0), cr: b.cr + (l.cr || 0) });
+          }
+        }
+        const lines = [...aggregate.entries()].map(([code, value]) => {
+          const a = acct(code);
+          const after = normalBalance(code);
+          return {
+            acct: code, account: a.name, accountType: a.type,
+            statement: a.pnl ? 'Profit & Loss' : 'Balance Sheet',
+            dr: value.dr, cr: value.cr,
+            balanceBefore: before.get(code) || 0,
+            change: after - (before.get(code) || 0),
+            balanceAfter: after
+          };
+        });
+        const totalDr = lines.reduce((s, l) => s + l.dr, 0);
+        const totalCr = lines.reduce((s, l) => s + l.cr, 0);
+        rows.push({
+          ...event,
+          documents: (event.docIds || []).map(id => docById(id)).filter(Boolean),
+          journals: eventJournals,
+          lines, totalDr, totalCr,
+          balanced: Math.abs(totalDr - totalCr) < 0.005,
+          snapshotAfter: snapshot()
+        });
+      }
+      return rows;
     }
 
     /* ---------- ratios ---------- */
@@ -458,6 +589,13 @@
       const cashGl = data.accounts.filter(a => a.cash).reduce((s, a) => s + balanceOf(a.code, periodId), 0);
       push('cashflow', 'Cash Flow closing equals bank/cash GL', cashGl, cf.closing, Math.abs(cf.closing - cashGl) < 0.005);
 
+      const bankRecons = data.banks.filter(b => b.kind === 'bank').map(b => bankReconciliation(b.id, periodId));
+      const failedBankRecons = bankRecons.filter(r => !r.pass);
+      push('bank-reconciliation', 'Bank books reconcile to imported statements', 'all bank accounts matched',
+        failedBankRecons.length ? failedBankRecons.map(r => r.bank.name).join(', ') : 'all matched',
+        failedBankRecons.length === 0,
+        bankRecons.map(r => `${r.bank.name}: ${r.detail}`).join(' '));
+
       const bs = balanceSheet(periodId);
       push('bs', 'Balance Sheet balances (A = L + E)', bs.totalAssets, bs.totalLiabilities + bs.totalEquity, bs.balanced);
 
@@ -524,10 +662,10 @@
     return {
       data, journals, acct, docById, journalById, period, periodOf,
       journalTotals, balances, balanceOf, periodMovement, ledger,
-      customerLedger, vendorLedger, bankLedger, employeeLedger,
+      customerLedger, vendorLedger, bankLedger, bankReconciliation, employeeLedger,
       trialBalance, profitAndLoss, balanceSheet, cashFlow,
       arAging, apAging, creditExposure, vatRegister,
-      inventoryMovement, ratios, budgetVsActual,
+      inventoryMovement, eventTimeline, ratios, budgetVsActual,
       reconciliationChecks, validateJournal, buildJournal, journalsForDoc
     };
   }

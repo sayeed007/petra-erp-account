@@ -42,6 +42,10 @@ a:hover { text-decoration: underline; }
 }
 .brand-text { font-size: 15px; font-weight: 600; }
 .brand-text small { font-weight: 400; opacity: .8; margin-left: 6px; font-size: 11.5px; }
+.nav-toggle {
+  display: none; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.35);
+  border-radius: 6px; background: transparent; color: #fff; font-size: 18px; cursor: pointer;
+}
 .topbar-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .topbar-controls label { font-size: 11.5px; opacity: .9; display: flex; align-items: center; gap: 5px; }
 .topbar-controls select {
@@ -69,6 +73,7 @@ a:hover { text-decoration: underline; }
 .nav-item.active { background: var(--blue-light); border-left-color: var(--blue); font-weight: 600; color: var(--blue); }
 
 #content { flex: 1; padding: 18px 22px 60px; min-width: 0; }
+#nav-backdrop { display: none; }
 
 /* ---------- cards / sections ---------- */
 .page-title { margin: 0 0 4px; font-size: 19px; font-weight: 650; }
@@ -240,8 +245,124 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 .empty { color: var(--muted); font-style: italic; padding: 10px 0; }
 .note { font-size: 11.5px; color: var(--muted); }
 
+/* ---------- event-to-double-entry lifecycle ---------- */
+.lifecycle-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px;
+}
+.lifecycle-principle { padding-bottom: 10px; }
+.lifecycle-flow {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 650;
+}
+.lifecycle-flow span {
+  border: 1px solid var(--line); background: var(--blue-light); color: var(--blue-dark);
+  border-radius: 6px; padding: 6px 9px;
+}
+.lifecycle-flow b { color: var(--muted); }
+.lifecycle-principle .note { margin: 10px 0 0; }
+.lifecycle-filters { align-items: flex-end; margin: 0; }
+.lifecycle-filters label:first-child { min-width: 220px; flex: 1 1 220px; }
+.lifecycle-filters input, .lifecycle-filters select { min-width: 150px; }
+.lifecycle-selected { border-left: 4px solid var(--blue); }
+.impact-strip {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0;
+}
+.impact-strip-item {
+  display: inline-flex; flex-direction: column; gap: 2px;
+  min-width: 190px; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--bg); font-variant-numeric: tabular-nums;
+}
+.lifecycle-snapshot {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding-top: 8px; border-top: 1px solid var(--line);
+}
+.lifecycle-snapshot span {
+  border-right: 1px solid var(--line); padding-right: 10px;
+  font-size: 11.5px; color: var(--muted);
+}
+.lifecycle-snapshot span:last-child { border-right: 0; }
+.lifecycle-snapshot b { color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 3px; }
+.lifecycle-table { min-width: 1500px; }
+.lifecycle-table th { position: sticky; top: 0; z-index: 2; }
+.lifecycle-table tr.lifecycle-event { cursor: pointer; }
+.lifecycle-table tr.lifecycle-event.selected td,
+.lifecycle-table tr.lifecycle-control.selected td { background: var(--blue-light); }
+.lifecycle-table .lifecycle-step { background: var(--bg); font-size: 15px; }
+.lifecycle-table td[rowspan] { border-right: 1px solid var(--line); }
+.lifecycle-control td {
+  background: #f7fafc; border-bottom: 2px solid var(--line);
+  color: var(--muted); font-size: 11px;
+}
+.event-title-btn {
+  appearance: none; border: 0; padding: 0; margin: 0; background: transparent;
+  color: var(--blue); font: inherit; font-weight: 650; text-align: left; cursor: pointer;
+}
+.event-title-btn:hover { text-decoration: underline; }
+.lifecycle-dr { color: var(--blue-dark); }
+.lifecycle-cr { color: var(--amber); }
+.lifecycle-catalog { min-width: 1120px; }
+.section-title { margin: 24px 0 10px; font-size: 16px; }
+
+/* ---------- responsive shell ---------- */
+@media (max-width: 900px) {
+  #topbar {
+    height: auto; min-height: 52px; padding: 8px 12px; flex-wrap: wrap;
+    align-items: center; gap: 8px;
+  }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand-text small { display: none; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .topbar-controls {
+    order: 2; width: 100%; flex: 1 0 100%; flex-wrap: wrap; overflow: visible;
+    padding-bottom: 2px;
+  }
+  .topbar-controls > * { flex: 0 0 auto; }
+  .topbar-controls label { white-space: nowrap; }
+  #layout { min-height: calc(100vh - 96px); }
+  #sidebar {
+    position: fixed; inset: 0 auto 0 0; z-index: 75; width: 280px; max-width: 86vw;
+    max-height: none; transform: translateX(-105%); transition: transform .2s ease-out;
+    box-shadow: 8px 0 28px rgba(20,40,60,.24); padding-top: 12px;
+  }
+  body.nav-open { overflow: hidden; }
+  body.nav-open #sidebar { transform: translateX(0); }
+  #nav-backdrop {
+    position: fixed; inset: 0; z-index: 70; border: 0; background: rgba(20,40,60,.42);
+    cursor: pointer;
+  }
+  body.nav-open #nav-backdrop { display: block; }
+  #content { width: 100%; padding: 16px 14px 48px; }
+  .grid.cols-2, .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tbl-wrap { width: 100%; overscroll-behavior-inline: contain; }
+  .tbl-wrap > table.tbl { min-width: 680px; }
+  .card { min-width: 0; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 12.5px; }
+  #topbar { padding-inline: 10px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-text { font-size: 14px; }
+  .topbar-controls select { max-width: 170px; }
+  #new-jv-btn small { display: none; }
+  #reset-btn { display: none; }
+  #content { padding: 14px 10px 40px; }
+  .page-title { font-size: 18px; }
+  .grid.cols-2, .grid.cols-4 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .card { padding: 12px; margin-bottom: 12px; }
+  .kpi { padding: 11px 12px; }
+  .tbl-toolbar { align-items: flex-start; }
+  .voucher-doc { padding: 14px 12px; overflow-x: auto; }
+  .voucher-doc table { min-width: 620px; }
+  .kv { grid-template-columns: 112px minmax(0, 1fr); }
+  #drawer { width: 100vw; max-width: 100vw; }
+  #drawer-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .drawer-tab { white-space: nowrap; }
+  #modal-card { max-width: 100vw; width: 100vw; margin-top: 0; max-height: 100vh; border-radius: 0; }
+}
+
 @media print {
-  #topbar, #sidebar, .tbl-toolbar .right, .btn, #drawer, #drawer-backdrop, .no-print { display: none !important; }
+  #topbar, #sidebar, #nav-backdrop, .tbl-toolbar .right, .btn, #drawer, #drawer-backdrop, .no-print { display: none !important; }
   #content { padding: 0; }
   body { background: #fff; }
   .card { border: none; }
